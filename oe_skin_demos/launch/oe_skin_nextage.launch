@@ -1,0 +1,66 @@
+<launch>
+
+  <arg name="launch_right" default="true" />
+  <arg name="launch_left" default="true" />
+  <arg name="right_middle_pos" if="$(arg launch_right)" />
+  <arg name="right_middle_pos" default="dummy" unless="$(arg launch_right)" />  <!-- cf. https://github.com/ros/ros_comm/issues/440 -->
+  <arg name="left_middle_pos" if="$(arg launch_left)" />
+  <arg name="left_middle_pos" default="dummy" unless="$(arg launch_left)" />  <!-- cf. https://github.com/ros/ros_comm/issues/440 -->
+  <arg name="right_port" default="/dev/ttyACM0" />
+  <arg name="left_port" default="/dev/ttyACM1" />
+
+  <group if="$(arg launch_right)">
+    <include file="$(find amazing_hand_driver)/launch/amazing_hand.launch">
+      <arg name="namespace" value="right_hand" />
+      <arg name="middle_pos" value="$(arg right_middle_pos)" />
+      <arg name="side" value="1" />
+      <arg name="port" value="$(arg right_port)" />
+    </include>
+  </group>
+
+  <group if="$(arg launch_left)">
+    <include file="$(find amazing_hand_driver)/launch/amazing_hand.launch">
+      <arg name="namespace" value="left_hand" />
+      <arg name="middle_pos" value="$(arg left_middle_pos)" />
+      <arg name="side" value="2" />
+      <arg name="port" value="$(arg left_port)" />
+    </include>
+  </group>
+
+  <!-- Pose is expressed in the sensor plane; set cell sizes to the actual pitch [m]. -->
+  <node pkg="oe_skin_demos" type="pressure_rod_pose.py"
+        name="pressure_rod_pose" output="screen">
+    <remap from="~input" to="/sensor/pressure" />
+    <param name="cell_size_x" value="0.0008" />
+    <param name="cell_size_y" value="0.0008" />
+  </node>
+
+  <!-- Visualize pressure distribution -->
+  <node pkg="jsk_topic_tools" type="array_to_heatmap.py"
+        name="pressure_heatmap" output="screen">
+    <remap from="~input" to="/sensor/pressure" />
+    <param name="min_value" value="0" />
+    <param name="max_value" value="200" />
+  </node>
+  <node name="image_view_pressure_heatmap"
+        pkg="rqt_gui" type="rqt_gui"
+        args="--perspective-file $(find oe_skin_demos)/config/pressure_heatmap.perspective"
+        respawn="true" />
+
+  <!-- Visualize shear direction -->
+  <node pkg="jsk_topic_tools" type="array_to_heatmap.py"
+        name="direction_heatmap" output="screen">
+    <remap from="~input" to="/sensor/direction" />
+    <param name="min_value" value="0" />
+    <param name="max_value" value="360" />
+  </node>
+
+  <!-- Visualize real temperature -->
+  <node pkg="jsk_topic_tools" type="array_to_heatmap.py"
+        name="real_temperature_heatmap" output="screen">
+    <remap from="~input" to="/sensor/real_temperature" />
+    <param name="min_value" value="40" />
+    <param name="max_value" value="50" />
+  </node>
+
+</launch>

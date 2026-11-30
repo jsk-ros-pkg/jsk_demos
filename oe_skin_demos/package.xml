@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>oe_skin_demos</name>
+  <version>0.0.1</version>
+  <description>Demos using OE-skin</description>
+
+  <maintainer email="pazeshun3682@gmail.com">Shun Hasegawa</maintainer>
+  <author email="pazeshun3682@gmail.com">Shun Hasegawa</author>
+
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>amazing_hand_driver</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>jsk_topic_tools</exec_depend>
+  <exec_depend>nextage_tutorials</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>roseus</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>rqt_gui</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+
+  <export>
+  </export>
+</package>
