@@ -1,0 +1,15 @@
+repositories:
+  # https://github.com/pollen-robotics/AmazingHand/pull/46
+  AmazingHand:
+    type: git
+    url: https://github.com/pazeshun/AmazingHand.git
+    version: amazing_hand_ros_compat
+  rtmros_nextage:
+    type: git
+    url: https://github.com/tork-a/rtmros_nextage.git
+    version: indigo-devel
+  # https://github.com/start-jsk/rtmros_tutorials/pull/628
+  rtmros_tutorials:
+    type: git
+    url: https://github.com/Michi-Tsubaki/rtmros_tutorials.git
+    version: jsk-nextage

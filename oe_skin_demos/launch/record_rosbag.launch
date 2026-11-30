@@ -1,0 +1,34 @@
+<launch>
+  <arg name="filename" />
+  <node name="rosbag_record"
+        pkg="rosbag" type="record"
+        args="-b 0
+              /tf
+              /tf_static
+              /joint_states
+
+              /lhsensor
+              /lhsensor_cop
+              /off_lhsensor
+              /ref_lhsensor
+              /rhsensor
+              /rhsensor_cop
+              /off_rhsensor
+              /ref_rhsensor
+
+              /left/camera_info
+              /left/image_raw/compressed
+
+              /right_hand/joint_states
+
+              /sensor/excel_name
+              /sensor/pressure
+              /sensor/shear
+              /sensor/direction
+              /sensor/temperature
+              /sensor/real_temperature
+
+              /pressure_rod_pose/output
+              -O $(arg filename)">
+  </node>
+</launch>
