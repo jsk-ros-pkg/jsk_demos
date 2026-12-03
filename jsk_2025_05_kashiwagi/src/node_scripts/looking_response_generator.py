@@ -13,7 +13,6 @@ class LookingResponseGenerator:
         rospy.init_node("looking_response_generator")
 
         self.cur_state = "unknown"
-        self.descriptions = []
         self.generated = False
 
         self.path_to_pkg = rospkg.RosPack().get_path(
@@ -69,7 +68,6 @@ class LookingResponseGenerator:
 
         if new_state != self.cur_state:
             self.cur_state = new_state
-            self.descriptions = []
             self.generated = False
 
             rospy.loginfo("State: %s", new_state)
@@ -81,33 +79,19 @@ class LookingResponseGenerator:
         if self.generated:
             return
 
-        self.descriptions.append(msg.data)
+        self.generated = True
+        self.generate_response(msg.data)
 
-        rospy.loginfo(
-            "Description: %d/5",
-            len(self.descriptions)
-        )
-
-        if len(self.descriptions) == 5:
-            self.generated = True
-            self.generate_response()
-
-    def generate_response(self):
-        observations = "\n".join(
-            f"{i+1}. {desc}"
-            for i, desc in enumerate(self.descriptions)
-        )
-
+    def generate_response(self, observation):
         prompt = f"""
-        以下はカメラで5回観察した結果です。
+        以下はカメラで1回観察した結果です。
 
         【観察結果】
-        {observations}
+        {observation}
 
-        5回の観察結果から、実際に見えていそうなものや
+        この観察結果から、実際に見えていそうなものや
         状況を判断してください。
 
-        - 複数回出てくる物体や状況を優先してください。
         - VLMの誤認識の可能性も考慮してください。
         - 確信が持てないものは断定しないでください。
 
