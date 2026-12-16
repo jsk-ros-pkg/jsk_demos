@@ -1,0 +1,33 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from g1_animation_interfaces/action/Animate.action
+// generated code does not contain a copyright notice
+
+
+module g1_animation_interfaces {
+  module action {
+    @verbatim (language="comment", text=
+      "Play a named upper-body animation (waist + arms) on the G1." "\n"
+      "A new goal preempts the running animation. Names: see g1_animation/animations.py")
+    struct Animate_Goal {
+      string name;
+
+      @verbatim (language="comment", text=
+        "playback speed multiplier, 0 -> 1.0")
+      float speed;
+
+      @verbatim (language="comment", text=
+        "seconds; only used by looping animations (talking, laughing, crying, angry), 0 -> default")
+      float duration;
+    };
+    struct Animate_Result {
+      boolean success;
+
+      string message;
+    };
+    struct Animate_Feedback {
+      string name;
+
+      float progress;
+    };
+  };
+};

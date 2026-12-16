@@ -1,0 +1,66 @@
+{
+  "type_description_msg": {
+    "type_description": {
+      "type_name": "g1_animation_interfaces/action/Animate_GetResult_Response",
+      "fields": [
+        {
+          "name": "status",
+          "type": {
+            "type_id": 2,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": ""
+          },
+          "default_value": ""
+        },
+        {
+          "name": "result",
+          "type": {
+            "type_id": 1,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": "g1_animation_interfaces/action/Animate_Result"
+          },
+          "default_value": ""
+        }
+      ]
+    },
+    "referenced_type_descriptions": [
+      {
+        "type_name": "g1_animation_interfaces/action/Animate_Result",
+        "fields": [
+          {
+            "name": "success",
+            "type": {
+              "type_id": 15,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "message",
+            "type": {
+              "type_id": 17,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          }
+        ]
+      }
+    ]
+  },
+  "type_hashes": [
+    {
+      "type_name": "g1_animation_interfaces/action/Animate_GetResult_Response",
+      "hash_string": "RIHS01_e3050006137eda4d8fee5b456fa568e29b9ebb8f2c66718b384e7178958b12b6"
+    },
+    {
+      "type_name": "g1_animation_interfaces/action/Animate_Result",
+      "hash_string": "RIHS01_0f8178bf3f4a30d4dc2eae9eee16270cd1de7c4d6141ba3bf53fdf62d37b88b2"
+    }
+  ]
+}

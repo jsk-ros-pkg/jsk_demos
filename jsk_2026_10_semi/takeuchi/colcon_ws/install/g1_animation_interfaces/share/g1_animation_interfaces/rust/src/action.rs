@@ -1,0 +1,1 @@
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_rs/g1_animation_interfaces/rust/src/action.rs

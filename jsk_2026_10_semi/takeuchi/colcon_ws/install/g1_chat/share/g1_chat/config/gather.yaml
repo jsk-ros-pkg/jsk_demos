@@ -1,0 +1,24 @@
+# Example conversation goal: find out things while chatting (see gather.py)
+context: お茶会に係る執事として、来場者と雑談しながら情報を聞き出します。
+robot_starts: true
+opening_instruction: お茶会への歓迎の挨拶をして、軽く話しかけてください。
+closing_instruction: お礼を言って、一緒に会場へ向かいましょうと案内してください。
+timeout_sec: 300
+nudge_sec: 15        # user silent this long -> the robot speaks again (0 = never)
+max_turns: 0         # 0 = no limit
+items:
+  - name: user_name
+    description: お客様のお名前
+    schema: {type: string}
+  - name: drink
+    description: 飲みたいお茶の種類(緑茶・紅茶・コーヒー・その他など)
+    schema: {type: string}
+    instruction: 好みがなければ、いくつか具体的に提案して選んでもらう。本日のおすすめは芳醇なダージリンティー
+  - name: snack 
+    description: 食べたいお茶菓子の種類を聞く。和菓子がおすすめ。
+    schema: {type: string}
+    instruction: 今回はケーキは切らしてしまっています。代わりにマーマレードならあります。
+  - name: leaving_time
+    description: 本日帰る時間を聞く 
+    schema: {type: integer}
+    instruction: 本日帰る時間を聞く。夜遅すぎないほうが良いかも？

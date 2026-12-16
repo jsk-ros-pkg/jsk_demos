@@ -1,0 +1,25 @@
+running develop
+running egg_info
+creating g1_animation.egg-info
+writing g1_animation.egg-info/PKG-INFO
+writing dependency_links to g1_animation.egg-info/dependency_links.txt
+writing entry points to g1_animation.egg-info/entry_points.txt
+writing requirements to g1_animation.egg-info/requires.txt
+writing top-level names to g1_animation.egg-info/top_level.txt
+writing manifest file 'g1_animation.egg-info/SOURCES.txt'
+reading manifest file 'g1_animation.egg-info/SOURCES.txt'
+writing manifest file 'g1_animation.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/python3.12/site-packages/g1-animation.egg-link (link to .)
+Installing animate script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/g1_animation
+Installing animation_server script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/g1_animation
+
+Installed /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation
+running symlink_data
+creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index
+creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index/resource_index
+creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index/resource_index/packages
+symbolically linking /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/resource/g1_animation -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index/resource_index/packages
+symbolically linking /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/package.xml -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/g1_animation
+creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/g1_animation/launch
+symbolically linking /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/launch/animation.launch.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/g1_animation/launch

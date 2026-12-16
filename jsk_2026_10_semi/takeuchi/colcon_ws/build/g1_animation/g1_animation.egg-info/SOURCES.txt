@@ -1,0 +1,15 @@
+package.xml
+setup.cfg
+setup.py
+g1_animation/__init__.py
+g1_animation/animations.py
+g1_animation/server.py
+g1_animation.egg-info/PKG-INFO
+g1_animation.egg-info/SOURCES.txt
+g1_animation.egg-info/dependency_links.txt
+g1_animation.egg-info/entry_points.txt
+g1_animation.egg-info/requires.txt
+g1_animation.egg-info/top_level.txt
+g1_animation.egg-info/zip-safe
+launch/animation.launch.py
+resource/g1_animation

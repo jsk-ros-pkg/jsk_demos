@@ -1,0 +1,129 @@
+[0.153s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'g1_chat']
+[0.153s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=14, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['g1_chat'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7e22b6ebfb30>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7e22b6e08680>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7e22b6e08680>>, mixin_verb=('build',))
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.207s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws'
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.207s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extensions ['ignore', 'ignore_ament_install']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extension 'ignore'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extension 'ignore_ament_install'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extensions ['colcon_pkg']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extension 'colcon_pkg'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extensions ['colcon_meta']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extension 'colcon_meta'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extensions ['ros']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/g1_chat) by extension 'ros'
+[0.248s] DEBUG:colcon.colcon_core.package_identification:Package 'src/g1_chat' with type 'ros.ament_python' and name 'g1_chat'
+[0.248s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.249s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.249s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.249s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.249s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.275s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.275s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.279s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 475 installed packages in /opt/ros/jazzy
+[0.282s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'cmake_args' from command line to 'None'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'cmake_target' from command line to 'None'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'cmake_clean_cache' from command line to 'False'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'cmake_clean_first' from command line to 'False'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'cmake_force_configure' from command line to 'False'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'ament_cmake_args' from command line to 'None'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'catkin_cmake_args' from command line to 'None'
+[0.356s] Level 5:colcon.colcon_core.verb:set package 'g1_chat' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.357s] DEBUG:colcon.colcon_core.verb:Building package 'g1_chat' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat', 'merge_install': False, 'path': '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat', 'symlink_install': False, 'test_result_base': None}
+[0.357s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.358s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.359s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat' with build type 'ament_python'
+[0.359s] Level 1:colcon.colcon_core.shell:create_environment_hook('g1_chat', 'ament_prefix_path')
+[0.362s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.362s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/hook/ament_prefix_path.ps1'
+[0.363s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/hook/ament_prefix_path.dsv'
+[0.364s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/hook/ament_prefix_path.sh'
+[0.365s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.365s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.721s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat'
+[0.722s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.722s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.734s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: build, build_py, bdist_dumb, upload_docs, bdist_wheel, install_scripts, check, bdist_egg, build_clib, bdist_rpm, saveopts, upload, init_catalog, install_headers, rotate, dist_info, build_ext, install_data, build_scripts, setopt, symlink_data, test, extract_messages, install_lib, alias, easy_install, egg_info, compile_catalog, install, register, update_catalog, bdist, nosetests, develop, clean, editable_wheel, install_egg_info, sdist
+[1.736s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build
+[2.650s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build
+[2.652s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/g1_chat build --build-base /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build install --record /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/install.log --install-scripts $base/lib/g1_chat --single-version-externally-managed install_data --force
+[3.510s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/g1_chat build --build-base /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build install --record /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/install.log --install-scripts $base/lib/g1_chat --single-version-externally-managed install_data --force
+[3.516s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat' for CMake module files
+[3.517s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat' for CMake config files
+[3.519s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib'
+[3.520s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/bin'
+[3.520s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/pkgconfig/g1_chat.pc'
+[3.520s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages'
+[3.521s] Level 1:colcon.colcon_core.shell:create_environment_hook('g1_chat', 'pythonpath')
+[3.521s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/hook/pythonpath.ps1'
+[3.522s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/hook/pythonpath.dsv'
+[3.523s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/hook/pythonpath.sh'
+[3.524s] Level 1:colcon.colcon_core.environment:checking '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/bin'
+[3.524s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(g1_chat)
+[3.525s] INFO:colcon.colcon_core.shell:Creating package script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/package.ps1'
+[3.527s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/package.dsv'
+[3.527s] INFO:colcon.colcon_core.shell:Creating package script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/package.sh'
+[3.528s] INFO:colcon.colcon_core.shell:Creating package script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/package.bash'
+[3.529s] INFO:colcon.colcon_core.shell:Creating package script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/package.zsh'
+[3.530s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/colcon-core/packages/g1_chat)
+[3.531s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[3.531s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[3.532s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[3.532s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[3.542s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[3.542s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[3.542s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[3.566s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[3.566s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/local_setup.ps1'
+[3.568s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/_local_setup_util_ps1.py'
+[3.570s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/setup.ps1'
+[3.571s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/local_setup.sh'
+[3.572s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/_local_setup_util_sh.py'
+[3.573s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/setup.sh'
+[3.574s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/local_setup.bash'
+[3.575s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/setup.bash'
+[3.576s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/local_setup.zsh'
+[3.577s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/setup.zsh'

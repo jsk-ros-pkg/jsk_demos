@@ -1,0 +1,35 @@
+[1.304s] Invoking command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/g1_chat build --build-base /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build install --record /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/install.log --install-scripts $base/lib/g1_chat --single-version-externally-managed install_data
+[1.738s] running egg_info
+[1.769s] writing ../../build/g1_chat/g1_chat.egg-info/PKG-INFO
+[1.770s] writing dependency_links to ../../build/g1_chat/g1_chat.egg-info/dependency_links.txt
+[1.770s] writing entry points to ../../build/g1_chat/g1_chat.egg-info/entry_points.txt
+[1.770s] writing requirements to ../../build/g1_chat/g1_chat.egg-info/requires.txt
+[1.771s] writing top-level names to ../../build/g1_chat/g1_chat.egg-info/top_level.txt
+[1.833s] reading manifest file '../../build/g1_chat/g1_chat.egg-info/SOURCES.txt'
+[1.835s] writing manifest file '../../build/g1_chat/g1_chat.egg-info/SOURCES.txt'
+[1.835s] running build
+[1.835s] running build_py
+[1.835s] copying g1_chat/gather.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat
+[1.835s] copying g1_chat/schema.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat
+[1.835s] copying g1_chat/chat_node.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat
+[1.835s] running install
+[1.845s] running install_lib
+[1.877s] copying /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat/gather.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat
+[1.877s] copying /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat/schema.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat
+[1.878s] copying /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat/chat_node.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat
+[1.878s] byte-compiling /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat/gather.py to gather.cpython-312.pyc
+[1.881s] byte-compiling /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat/schema.py to schema.cpython-312.pyc
+[1.882s] byte-compiling /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat/chat_node.py to chat_node.cpython-312.pyc
+[1.886s] running install_data
+[1.886s] copying package.xml -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat
+[1.887s] copying launch/chat.launch.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/launch
+[1.887s] creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/config
+[1.887s] copying config/gather.yaml -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/config
+[1.887s] running install_egg_info
+[1.920s] removing '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat-0.1.0-py3.12.egg-info' (and everything under it)
+[1.921s] Copying ../../build/g1_chat/g1_chat.egg-info to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat-0.1.0-py3.12.egg-info
+[1.922s] running install_scripts
+[2.134s] Installing chat_cli script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/g1_chat
+[2.134s] Installing chat_node script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/g1_chat
+[2.134s] writing list of installed files to '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/install.log'
+[2.178s] Invoked command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_chat' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/g1_chat build --build-base /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build install --record /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/install.log --install-scripts $base/lib/g1_chat --single-version-externally-managed install_data

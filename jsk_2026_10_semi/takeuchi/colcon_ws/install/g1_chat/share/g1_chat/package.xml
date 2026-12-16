@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>g1_chat</name>
+  <version>0.1.0</version>
+  <description>Voice chat for the G1: /speech_to_text -> Gemini -> /robotsound_jp</description>
+  <maintainer email="uamea1987@gmail.com">mech-user</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-jsonschema</exec_depend>
+  <exec_depend>sound_play_msgs</exec_depend>
+  <exec_depend>speech_recognition_msgs</exec_depend>
+  <exec_depend>g1_animation</exec_depend>
+  <exec_depend>g1_animation_interfaces</exec_depend>
+  <!-- pip: google-genai python-dotenv -->
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

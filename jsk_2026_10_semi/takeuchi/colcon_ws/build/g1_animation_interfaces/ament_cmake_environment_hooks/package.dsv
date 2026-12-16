@@ -1,0 +1,4 @@
+source;share/g1_animation_interfaces/local_setup.bash
+source;share/g1_animation_interfaces/local_setup.dsv
+source;share/g1_animation_interfaces/local_setup.sh
+source;share/g1_animation_interfaces/local_setup.zsh

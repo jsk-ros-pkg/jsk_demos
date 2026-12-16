@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: g1-chat
+Version: 0.1.0
+Summary: Voice chat for the G1 (Gemini)
+Maintainer: mech-user
+Maintainer-email: uamea1987@gmail.com
+License: BSD-3-Clause
+Provides-Extra: test
