@@ -17,3 +17,9 @@ src/node_scripts/sing/jsmel_wavs/
 src/node_scripts/sing/JSMel/
 src/node_scripts/sing/my_songs/*.mp3
 src/node_scripts/sing/my_songs/*.wav
+src/node_scripts/sing/my_songs/abc_notations/
+data/kashiwagi_song_idle.mp3
+data/kashiwagi_song_yusha.mp3
+data/kashiwagi_song_lulu.mp3
+data/kashiwagi_song_senbonzakura.mp3
+data/kashiwagi_song_chiikawa.mp3
