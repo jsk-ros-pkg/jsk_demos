@@ -1,0 +1,13 @@
+# Play a named upper-body animation (waist + arms) on the G1.
+# A new goal preempts the running animation. Names: see g1_animation/animations.py
+string name
+# playback speed multiplier, 0 -> 1.0
+float32 speed
+# seconds; only used by looping animations (talking, laughing, crying, angry), 0 -> default
+float32 duration
+---
+bool success
+string message
+---
+string name
+float32 progress
