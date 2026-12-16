@@ -162,6 +162,8 @@ class VLMNode:
             "keep_alive": "30m",
             "options": {
                 "num_predict": 32,
+                # 既定の 262144 だとメモリを約32GB使い、他のローカルLLMと同居できない
+                "num_ctx": 4096,
                 "temperature": 0
             }
         }
