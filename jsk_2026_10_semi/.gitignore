@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# colcon build artifacts
+colcon_ws/build/
+colcon_ws/install/
+colcon_ws/log/
+
+# Large downloaded models
+vosk-model-*/
