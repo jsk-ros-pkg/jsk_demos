@@ -33,7 +33,23 @@
 
 音源（`my_songs/` の mp3・wav）と JSMel のデータは、著作権や配布条件のためリポジトリに入っていません。
 
-### 1. JSMel をダウンロードする
+### 1. 録音済みの曲をダウンロードする
+
+JSK の人は、[Google Drive のフォルダ](https://drive.google.com/drive/folders/1tResZlqayJv39ZyZa3Ft__fi7lW4hE3V?usp=sharing)から `my_songs/` の音源をダウンロードできます（アクセス権のある Google アカウントでのログインが必要です）。
+
+ダウンロードした mp3・wav を、`my_songs/` の直下に置きます。著作権のある曲を含むので、JSK の外に公開・再配布しないでください。
+
+```
+sing/
+└── my_songs/
+    ├── my_songs.json            # リポジトリに入っている
+    ├── kashiwagi_song_idle.mp3
+    └── ...
+```
+
+音源がない曲は、自動的に歌う候補から外れます。
+
+### 2. JSMel をダウンロードする
 
 [JSMel](https://doi.org/10.17632/xhb9nkfwvh.4) は、現代の日本で広く知られている960曲の旋律を集めた、研究用のデータセットです（松永理恵ほか、2026年）。歌詞と伴奏は含まれません。
 
@@ -71,7 +87,7 @@ sing/
 
 JSMel がないと、録音済みの曲しか歌えません。
 
-### 2. VOICEVOX Engine を起動する
+### 3. VOICEVOX Engine を起動する
 
 歌唱に対応した [VOICEVOX Engine](https://github.com/VOICEVOX/voicevox_engine) を使います。`talking_game-iory.launch` を使うときは自動で起動するので、この手順は不要です。
 
@@ -79,7 +95,7 @@ JSMel がないと、録音済みの曲しか歌えません。
 docker run --rm -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.04-latest
 ```
 
-### 3. LLM を用意する
+### 4. LLM を用意する
 
 曲名の推測に、[Ollama](https://ollama.com) で動くローカル LLM を使います。
 
@@ -87,7 +103,7 @@ docker run --rm -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.0
 ollama pull gemma4:12b
 ```
 
-### 4. 動作を確認する
+### 5. 動作を確認する
 
 ```bash
 # 浦島太郎（O009）を合成し、jsmel_wavs/ に保存する
