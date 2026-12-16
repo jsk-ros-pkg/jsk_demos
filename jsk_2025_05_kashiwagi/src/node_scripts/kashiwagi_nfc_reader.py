@@ -45,6 +45,8 @@ class NFCReader:
                 next_state = "free_talk:happy"
             elif self.cur_kashiwagi_state == "propose_game:playing":
                 next_state = "propose_game:happy"
+            elif self.cur_kashiwagi_state == "singing:listening_turn":
+                next_state = "singing:happy"
             else:
                 return
 

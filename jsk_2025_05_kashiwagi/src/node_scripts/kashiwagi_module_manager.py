@@ -64,6 +64,12 @@ class ModuleManager:
             "atekko:preparing_speech": (225, 255, 40),
             "atekko:speaking_turn": (0, 225, 78),
             "atekko:happy": (255, 110, 243),
+            "singing:starting": (225, 110, 243),
+            "singing:listening_turn": (255, 255, 40),
+            "singing:thinking_turn": (255, 110, 243),
+            "singing:singing": (255, 35, 140),
+            "singing:speaking_turn": (0, 225, 78),
+            "singing:happy": (255, 110, 243),
         }
 
         self.cheek_led_color_map = {
@@ -105,6 +111,10 @@ class ModuleManager:
             "atekko:preparing_speech": (225, 40, 40),
             "atekko:speaking_turn": (225, 35, 140),
             "atekko:happy": (255, 110, 243),
+            "singing:starting": (225, 110, 243),
+            "singing:singing": (255, 35, 140),
+            "singing:speaking_turn": (255, 130, 255),
+            "singing:happy": (255, 110, 243),
         }
 
         self.eye_map = {
@@ -149,6 +159,12 @@ class ModuleManager:
             "atekko:hint_waiting": "normal",
             "atekko:happy": "happy",
             "atekko:thinking_turn": "normal",
+            "singing:starting": "happy",
+            "singing:listening_turn": "blink",
+            "singing:thinking_turn": "normal",
+            "singing:speaking_turn": "normal",
+            "singing:singing": "happy",
+            "singing:happy": "happy",
         }
 
         rospy.Subscriber('/kashiwagi_state', String, self.state_callback, queue_size=1)

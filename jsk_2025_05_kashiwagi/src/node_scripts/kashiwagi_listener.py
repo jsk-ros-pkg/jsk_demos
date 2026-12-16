@@ -11,9 +11,27 @@ from sound_play.libsoundplay import SoundClient
 
 # ここから追加 import --------------------
 import json
+import threading
 from datetime import datetime
 import os
 # ここまで追加 --------------------------
+import jsmel_singer
+from song_guesser import LOAD_TIMEOUT, guess_song
+from song_selector import (find_requested_song, has_hint, is_random_request, is_requested,
+                           load_jsmel_songs, load_songs)
+
+# VOICEVOX が読み間違えやすい曲名の読み
+SPOKEN_TITLES = {
+    "lulu": "るる",
+    "好きすぎて滅": "すきすぎてめつ",
+    "赤鼻のトナカイ": "あかはなのトナカイ",
+    "鳩": "はと",
+    "千本桜": "せんぼんざくら",
+    "Happy birthday to you": "ハッピーバースデー",
+    "しょうじょう寺のたぬきばやし": "しょうじょうじのたぬきばやし",
+    "あんた方何処さ": "あんたがたどこさ",
+    "大きな古時計": "おおきなふるどけい",
+}
 
 
 class Listener:
@@ -33,6 +51,7 @@ class Listener:
         self.after_speech_req_state = None
         self.during_speech_req_state = None
         self.is_updated = False
+        threading.Thread(target=self.warm_up_song_llm, daemon=True).start()
         rospy.loginfo("Launching listener node ....")
         rospy.spin()
 
@@ -81,6 +100,113 @@ class Listener:
         else:
             return False
 
+    def set_state(self, new_state):
+        try:
+            self.set_state_srv(new_state)
+        except rospy.ServiceException as e:
+            rospy.logerr(f"Service call failed: {e}")
+
+    def load_all_songs(self):
+        """(録音済みの曲, JSMel の曲). 毎回読み込むので、曲を追加しても再起動は不要."""
+        sing_dir = f"{self.path_to_pkg}/src/node_scripts/sing"
+        songs = load_songs(f"{sing_dir}/my_songs/my_songs.json")
+        return songs, load_jsmel_songs(f"{sing_dir}/jsmel_songs.json", songs)
+
+    @staticmethod
+    def llm_candidates(songs, jsmel_songs):
+        """有名でない JSMel の曲は候補が増えすぎるので、別名を登録した曲だけを渡す."""
+        return songs + [s for s in jsmel_songs if s["readings"]]
+
+    def warm_up_song_llm(self):
+        """LLM の読み込みは遅いので、最初のリクエストより前に済ませる."""
+        try:
+            guess_song("歌って", self.llm_candidates(*self.load_all_songs()), timeout=LOAD_TIMEOUT)
+            rospy.loginfo("Song LLM is ready")
+        except Exception as e:
+            rospy.logerr(f"Song LLM is not available: {e}")
+
+    def find_song(self, spoken_word):
+        """(曲, 歌う前のせりふ) を返す. 歌のリクエストでなければ (None, None).
+
+        曲名がはっきりしていればすぐ決め、あいまいなら LLM に推測させる.
+        """
+        try:
+            songs, jsmel_songs = self.load_all_songs()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            rospy.logerr(f"Failed to load songs: {e}")
+            return None, None
+
+        song, is_sure = find_requested_song(spoken_word, songs, jsmel_songs)
+        if is_sure:
+            return song, None
+
+        in_singing_mode = self.cur_kashiwagi_state.startswith("singing:")
+        if has_hint(spoken_word):
+            if is_requested(spoken_word):
+                self.set_state("singing:thinking_turn")
+            try:
+                action, guessed, requested = guess_song(spoken_word, self.llm_candidates(songs, jsmel_songs))
+                rospy.loginfo(f"Song guess: {spoken_word} -> {action}, {requested}, {guessed and guessed['title']}")
+                if action == "unknown":
+                    # 候補に渡していない JSMel の曲なら歌える
+                    exact, is_sure = find_requested_song(requested, songs, jsmel_songs)
+                    if is_sure:
+                        return exact, None
+                if action == "none":
+                    song = None
+                else:
+                    title = SPOKEN_TITLES.get(guessed["title"], guessed["title"])
+                    return guessed, {"unknown": ["うーん、まだその曲知らないかも。", f"代わりに、{title}、歌うね。"],
+                                     "mood": [f"じゃあ、{title}、歌うね。"]}.get(action)
+            except Exception as e:  # 通信エラーなどでは、これまでどおり言葉の一致で選ぶ
+                rospy.logerr(f"Failed to guess song: {e}")
+
+        if song is None and in_singing_mode and is_random_request(spoken_word):
+            song = random.choice(songs) if songs else None
+        return song, None
+
+    def prepare_song(self, song):
+        """再生するファイルのパスを返す. JSMel の曲は、なければ VOICEVOX で作る."""
+        if "jsmel_id" not in song:
+            return song["path"]
+        rospy.loginfo(f"JSMel song: {song['title']} ({song['jsmel_id']})")
+        if not jsmel_singer.wav_path(song["jsmel_id"]).is_file():
+            # 合成に10秒ほどかかる. 考え中の声は kashiwagi_speaker が出す
+            self.set_state("singing:thinking_turn")
+        try:
+            return jsmel_singer.synthesize(song["jsmel_id"])
+        except Exception as e:  # エンジン停止などで listener ごと止めない
+            rospy.logerr(f"Failed to synthesize {song['title']}: {e}")
+            return None
+
+    def say(self, text):
+        try:
+            speech_file = jsmel_singer.speak(text)
+        except Exception as e:  # せりふが作れなくても歌う
+            rospy.logerr(f"Failed to speak: {e}")
+            return
+        self.set_state("singing:speaking_turn")
+        self.during_speech_req_state = None
+        self.after_speech_req_state = None
+        self.play_sound_file(speech_file)
+
+    def start_song(self, song, announcement=None):
+        """歌い終わったら singing:listening_turn に戻り、次の曲名を待つ."""
+        announcement = announcement or []
+        for text in announcement[:-1]:
+            self.say(text)
+        self.sound_file = self.prepare_song(song)
+        if self.sound_file:
+            for text in announcement[-1:]:
+                self.say(text)
+            self.during_speech_req_state = "singing:singing"
+            # 考え中の声が歌に重ならないよう、再生前に状態を変える
+            self.set_state("singing:singing")
+        else:
+            self.during_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_hmm.wav"
+        self.after_speech_req_state = "singing:listening_turn"
+
     # ここから追加: state & spoken_word ログ関数 --------------------
     def log_state_and_speech(self, state_str, spoken_word):
         """
@@ -109,6 +235,23 @@ class Listener:
         rospy.loginfo(msg.transcript[0])
         spoken_word = msg.transcript[0]
         print(spoken_word)
+        # 「いいよ」の直後に曲名を言われることも多いので、starting でも受け付ける
+        is_singing_mode = self.cur_kashiwagi_state in ["singing:starting", "singing:listening_turn", "singing:happy"]
+        is_thanks = self.is_mentioned(spoken_word, ["ありがとう", "ありがと"])
+        is_sing_request = (self.cur_kashiwagi_state == "daily:normal" and not is_thanks
+                           and self.is_mentioned(spoken_word, ["歌って", "うたって", "歌おう", "歌を聞", "歌を聴", "歌聞", "歌聴"]))
+        is_end = (is_singing_mode and not self.is_mentioned(spoken_word, ["歌って", "うたって"])
+                  and (self.is_mentioned(spoken_word, ["おわり", "終わり", "おしまい"])
+                       or (self.is_mentioned(spoken_word, ["さようなら", "さよなら", "またね", "バイバイ", "ばいばい"])
+                           and not self.is_mentioned(spoken_word, ["歌"]))))
+        song, announcement = None, None
+        # 挨拶や感想には、LLM を待たずにすぐ返事をする
+        is_greeting = (self.is_mentioned(spoken_word, ["かわいい", "可愛い", "すごい", "上手", "じょうず", "人気", "こんにち", "おはよう", "やっほー", "ヤッホー"])
+                       and not self.is_mentioned(spoken_word, ["歌って", "うたって", "がいい", "聞きたい", "聴きたい", "お願い"]))
+        if (is_sing_request or is_singing_mode) and not (is_thanks or is_end or is_greeting):
+            song, announcement = self.find_song(spoken_word)
+            if song is None and is_singing_mode:
+                self.set_state("singing:listening_turn")  # 考え中のままにしない
 
         if self.cur_kashiwagi_state == "idle" and self.is_mentioned(spoken_word, ["おはよう", "起きて", "おきて", "掟", "起き", "柏木さん", "柏", "柏木", "押上", "押上さん", "西脇", "芦屋駅", "ピッピ"]):
             self.during_speech_req_state = "daily:waking_up"
@@ -125,6 +268,65 @@ class Listener:
         #     self.after_speech_req_state = "daily:happy"
         #     self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_yotei_12_10.wav"
             
+############ singing モード
+        # 「また歌って」「歌って、お願い」などが挨拶と判定されないよう、daily の挨拶より先に見る
+        elif is_sing_request and song:
+            self.start_song(song, announcement)
+
+        elif is_sing_request:
+            self.during_speech_req_state = "singing:starting"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_singing_start.wav"
+
+        elif is_end and self.is_mentioned(spoken_word, ["おわり", "終わり", "おしまい"]):
+            self.during_speech_req_state = "daily:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_tanoshikattane.wav"
+
+        elif is_end:
+            self.during_speech_req_state = "daily:goodbye"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_matane.wav"
+
+        elif is_singing_mode and song:
+            self.start_song(song, announcement)
+
+        elif is_singing_mode and is_thanks:
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_arigato.wav"
+
+        elif is_singing_mode and self.is_mentioned(spoken_word, ["かわいい", "可愛い", "すごい", "上手", "じょうず", "人気"]):
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_ehehe.wav"
+
+        elif is_singing_mode and self.is_mentioned(spoken_word, ["こんにちは", "こんにち"]):
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_konnichiwa.wav"
+
+        elif is_singing_mode and self.is_mentioned(spoken_word, ["おはよう"]):
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_ohayou.wav"
+
+        elif is_singing_mode and self.is_mentioned(spoken_word, ["やっほー", "ヤッホー"]):
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_yahho.wav"
+
+        elif is_singing_mode and self.is_mentioned(spoken_word, ["柏木さん", "柏", "柏木", "押上", "押上さん", "西脇さん", "西脇", "芦屋駅", "うさぎさん"]):
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_yonda.wav"
+
+        elif is_singing_mode and self.is_mentioned(spoken_word, ["ピッピ"]):
+            self.during_speech_req_state = "singing:happy"
+            self.after_speech_req_state = None
+            self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_pippidayo.wav"
+
+############ daily モード
         elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["さようなら", "さよなら", "またね", "また", "さよう", "バイバイ", "ばいばい"]):
             self.during_speech_req_state = "daily:goodbye"
             self.after_speech_req_state = None
@@ -440,120 +642,6 @@ class Listener:
 ######################
 
             
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["どんぐり", "ドングリ", "ころころ", "コロコロ"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_donguri.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["雪やこんこん"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_yuki.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["でんでん"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_katatsumuri.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["桃太郎"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_momotaro.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["アイドル"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_idle.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["仰げば尊"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_aogeba.mp3"
-            self.sound_file = song
-            
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["ぽっぽ"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_hato.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["君が代"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_kimigayo.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["勇者"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_yusha.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["ルル", "ルール", "るる"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_lulu.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["夜遊び", "YOASOBI", "ヨアソビ", "yoasobi"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            songs = [f"{self.path_to_pkg}/data/kashiwagi_song_idle.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_yusha.mp3"
-            ]
-            self.sound_file = random.choice(songs)
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["千本桜"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_senbonzakura.mp3"
-            self.sound_file = song
-        
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["７つの子", "七つの子", "7つの子", "カラスの歌", "からすの歌", "帰りの歌"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_nanatsunoko.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["ちいかわ", "ちーから", "ちいから"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_chiikawa.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["ジングルベル"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            song = f"{self.path_to_pkg}/data/kashiwagi_song_jingle.mp3"
-            self.sound_file = song
-
-        elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["歌", "歌って"]):
-            self.during_speech_req_state = "daily:singing"
-            self.after_speech_req_state = "daily:happy"
-            songs = [f"{self.path_to_pkg}/data/kashiwagi_song_yuki.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_donguri.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_katatsumuri.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_momotaro.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_hato.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_aogeba.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_sakura.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_usagi.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_kimigayo.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_idle.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_yusha.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_lulu.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_nanatsunoko.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_senbonzakura.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_chiikawa.mp3",
-                     f"{self.path_to_pkg}/data/kashiwagi_song_jingle.mp3"
-            ]
-            self.sound_file = random.choice(songs)
-
         elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["声変えて", "違う声"]):
             self.during_speech_req_state = "daily:singing"
             self.after_speech_req_state = "daily:happy"

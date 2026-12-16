@@ -58,6 +58,9 @@ class KashiwagiSpeaker:
                 wav_file = f"{self.path_to_pkg}/data/kashiwagi_kitayo.wav"
             elif self.cur_state == "atekko:thinking_turn":
                 wav_file = f"{self.path_to_pkg}/data/kashiwagi_fumufumu.wav"
+            elif self.cur_state == "singing:thinking_turn":
+                wav_file = f"{self.path_to_pkg}/data/kashiwagi_fumufumu.wav"
+                self.last_play_time = time.time()
             elif self.cur_state == "move:approaching_person":
                 wav_file = f"{self.path_to_pkg}/data/kashiwagi_yoisho.wav"
                 self.last_play_time = time.time()
@@ -85,6 +88,10 @@ class KashiwagiSpeaker:
                 "interval": 8.0,
             },
             "propose_game:thinking_turn": {
+                "wav": thinking_wav_file,
+                "interval": 8.0,
+            },
+            "singing:thinking_turn": {
                 "wav": thinking_wav_file,
                 "interval": 8.0,
             },

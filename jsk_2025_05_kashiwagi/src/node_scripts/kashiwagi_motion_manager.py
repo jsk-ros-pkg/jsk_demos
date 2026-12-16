@@ -44,6 +44,8 @@ class MotionManager:
                 kashiwagi_utils.speaking_mode()
             elif self.current_kashiwagi_state == "daily:singing":
                 kashiwagi_utils.speaking_mode()
+            elif self.current_kashiwagi_state in ["singing:singing", "singing:speaking_turn"]:
+                kashiwagi_utils.speaking_mode()
             elif self.current_kashiwagi_state == "talking_game:listening_turn":
                 kashiwagi_utils.breath_mode_and_look_at_direction(self.neck_yaw_angle)
             elif self.current_kashiwagi_state == "katakanashi:playing":
@@ -51,6 +53,8 @@ class MotionManager:
             elif self.current_kashiwagi_state == "shiritori:listening_turn":
                 kashiwagi_utils.breath_mode_and_look_at_direction(self.neck_yaw_angle)
             elif self.current_kashiwagi_state == "free_talk:listening_turn":
+                kashiwagi_utils.breath_mode_and_look_at_direction(self.neck_yaw_angle)
+            elif self.current_kashiwagi_state == "singing:listening_turn":
                 kashiwagi_utils.breath_mode_and_look_at_direction(self.neck_yaw_angle)
             elif self.current_kashiwagi_state == "propose_game:playing":
                 kashiwagi_utils.breath_mode_and_look_at_direction(self.neck_yaw_angle)
@@ -61,6 +65,8 @@ class MotionManager:
             elif self.current_kashiwagi_state == "katakanashi:thinking_turn":
                 kashiwagi_utils.thinking_mode()
             elif self.current_kashiwagi_state == "free_talk:thinking_turn":
+                kashiwagi_utils.thinking_mode()
+            elif self.current_kashiwagi_state == "singing:thinking_turn":
                 kashiwagi_utils.thinking_mode()
             elif self.current_kashiwagi_state == "shiritori:thinking_turn":
                 kashiwagi_utils.thinking_mode()
