@@ -29,20 +29,74 @@
 2. 「虹 歌って」「くまさんに出会うやつ」のように決まらないときは、LLM に推測させます。
 3. LLM が使えないときは、1 で見つかった曲か、ランダムな曲を歌います。
 
-## 準備
+## 環境構築
 
-次のものは著作権や配布条件のため、リポジトリに入っていません。
+音源（`my_songs/` の mp3・wav）と JSMel のデータは、著作権や配布条件のためリポジトリに入っていません。
 
-| 置き場所 | 内容 |
-|---|---|
-| `my_songs/*.mp3`, `*.wav` | 録音済みの曲。ない曲は自動的に候補から外れる |
-| `JSMel/` | JSMel の `Metadata_JSMel.xlsx` と `Public domain melodies/`。ないと JSMel の曲は歌えない |
+### 1. JSMel をダウンロードする
 
-合成には VOICEVOX Engine（歌唱対応版）、推測には [Ollama](https://ollama.com) が必要です。
+[JSMel](https://doi.org/10.17632/xhb9nkfwvh.4) は、現代の日本で広く知られている960曲の旋律を集めた、研究用のデータセットです（松永理恵ほか、2026年）。歌詞と伴奏は含まれません。
+
+- 公開されているのは、全960曲の曲名などの一覧と、著作権が切れた曲（パブリックドメイン）の旋律です。このシステムではそのうち546曲を使います。
+- それ以外の曲の旋律は、研究者が申請して契約を結ばないと使えません。
+- 1曲は2つのテキストファイルでできています。行が音符に対応します。
+
+| ファイル | 内容 | 例 |
+|---|---|---|
+| `P_A002.txt` | 音の高さ。休符は `rest` | `A4`, `B4` |
+| `D_A002.txt` | 音の長さ。4分音符が1 | `1.000`, `0.500` |
+
+この README があるディレクトリ（`src/node_scripts/sing/`）で、次を実行します。
+
+```bash
+curl -L -o JSMel.zip "https://data.mendeley.com/public-api/zip/xhb9nkfwvh/download/4"
+unzip -q JSMel.zip -d JSMel_tmp
+mv JSMel_tmp/*/ JSMel
+rmdir JSMel_tmp && rm JSMel.zip
+```
+
+ブラウザで[配布ページ](https://data.mendeley.com/datasets/xhb9nkfwvh/4)の「Download All」から取得しても同じです。その場合は、展開したフォルダの名前を `JSMel` に変えてここに置きます。次の形になれば完了です。
+
+```
+sing/
+└── JSMel/
+    ├── Metadata_JSMel.xlsx
+    └── Public domain melodies/
+        ├── A/
+        │   ├── P_A002.txt
+        │   ├── D_A002.txt
+        │   └── ...
+        └── ...
+```
+
+JSMel がないと、録音済みの曲しか歌えません。
+
+### 2. VOICEVOX Engine を起動する
+
+歌唱に対応した [VOICEVOX Engine](https://github.com/VOICEVOX/voicevox_engine) を使います。`talking_game-iory.launch` を使うときは自動で起動するので、この手順は不要です。
+
+```bash
+docker run --rm -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+```
+
+### 3. LLM を用意する
+
+曲名の推測に、[Ollama](https://ollama.com) で動くローカル LLM を使います。
 
 ```bash
 ollama pull gemma4:12b
 ```
+
+### 4. 動作を確認する
+
+```bash
+# 浦島太郎（O009）を合成し、jsmel_wavs/ に保存する
+python3 ../jsmel_singer.py O009
+```
+
+WAV ファイルのパスが表示されれば成功です。
+
+### 設定
 
 | 環境変数 | 既定値 | 内容 |
 |---|---|---|
@@ -50,7 +104,24 @@ ollama pull gemma4:12b
 | `SONG_LLM_MODEL` | `ollama_chat/gemma4:12b` | 推測に使う LLM。`azure/<deployment>` にすると Azure を使う（発話が外部に送られる） |
 | `LOCAL_LLM_URL` | `http://localhost:11434` | Ollama の URL |
 
-VLM（`vlm_vision_description_publisher.py`）と同時に動かすため、VLM の `num_ctx` は 4096 にしています。大きくするとメモリが足りなくなることがあります。
+## 歌声の作り方
+
+歌詞つきの歌は、次のどちらかで作ります。
+
+**Web で作る:** [WEB版VOICEVOX（歌唱）](https://www.voicevox.su-shiki.com/song)（非公式）で、ひらがなの歌詞から楽譜を作り、音の高さと長さを直して合成し、MP3 を保存します。操作は[使い方](https://webapp.wiki/projects/erlang/wiki/song)にあります。
+
+**手元で作る:** 同じサイトの [tts.quest/abc 記法](https://webapp.wiki/projects/erlang/wiki/Abc-memo1)の一部に対応したスクリプトを使います。合成は手元の VOICEVOX Engine で行い、Web サイトには接続しません。
+
+```bash
+# song.txt から song.wav を作る（BPM 120）
+python3 abc_notation_to_voicevox_song_wav.py song.txt ずんだもん-ノーマル 120
+```
+
+`song.txt` には「ひらがな + 音名 + 長さ」を空白で区切って書きます。`z` は休符です。
+
+```
+どC1 れD1 みE2 z1
+```
 
 ## 曲を追加する
 
@@ -90,15 +161,22 @@ JSMel の曲のテンポは全曲共通です（`jsmel_singer.py` の `BPM`）�
 | `jsmel_to_abc_notation.py` | JSMel の曲を歌わせるコマンド。`jsmel_singer.py` からも使う |
 | `abc_notation_to_voicevox_song_wav.py` | 歌詞つきの ABC 譜を歌わせるコマンド |
 
-```bash
-# 例: 浦島太郎（O009）を合成し、jsmel_wavs/ に保存する
-python3 ../jsmel_singer.py O009
-# 例: 歌詞つきの譜面 song.txt から song.wav を作る（BPM 120）
-python3 abc_notation_to_voicevox_song_wav.py song.txt ずんだもん-ノーマル 120
-```
+## 出典と利用条件
 
-## クレジットと注意
+### JSMel
 
-- 音声合成: VOICEVOX:ずんだもん。公開や配布をするときは、VOICEVOX とキャラクターの利用規約を確認してください。
-- 旋律データ: JSMel（関連する登録: [10.5281/zenodo.18955594](https://doi.org/10.5281/zenodo.18955594)）。利用条件は入手元で確認してください。
-- 市販曲などの音源は、リポジトリに追加しないでください。自分で合成した歌でも、曲や歌詞の著作権は残ります。
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) です。出典を示せば非営利で使えます。`jsmel_songs.json` と `song_list.md` は、JSMel の曲名一覧をもとに、曲の選別・別名の追加・分類をしたものです。
+
+- データ: Matsunaga, R., Ishimoto, T., Hartono, P., & Abe, J. (2026). *JSMel: A Dataset of 960 Song Melodies Widely Shared in Contemporary Japan*. Mendeley Data, V4. https://doi.org/10.17632/xhb9nkfwvh.4
+- 論文: Matsunaga, R., Ishimoto, T., Hartono, P., & Abe, J. (2026). JSMel: A dataset of 960 song melodies widely shared in contemporary Japan. *Data in Brief*, 66, 112869. https://doi.org/10.1016/j.dib.2026.112869
+
+### VOICEVOX
+
+音声は **VOICEVOX:ずんだもん** です。動画や展示などで使うときも、このクレジットを表示してください。
+
+- [VOICEVOX ソフトウェア利用規約](https://voicevox.hiroshiba.jp/term/)
+- [ずんだもん 音源利用規約](https://zunko.jp/con_ongen_kiyaku.html)
+
+### 曲の著作権
+
+合成した歌でも、もとの曲と歌詞の著作権は残ります。市販曲などの音源は、リポジトリに追加しないでください。
