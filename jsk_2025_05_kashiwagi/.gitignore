@@ -12,3 +12,8 @@ src/node_scripts/kashiwagi_state_log.json
 src/node_scripts/katakana_explanation_record.json
 src/node_scripts/shiritori_record.json
 src/node_scripts/propose_game/propose_game_word_card.json
+src/node_scripts/sing/jsmel_wavs/
+# 著作権・配布条件のため公開しない（用意のしかたは src/node_scripts/sing/README.md）
+src/node_scripts/sing/JSMel/
+src/node_scripts/sing/my_songs/*.mp3
+src/node_scripts/sing/my_songs/*.wav
