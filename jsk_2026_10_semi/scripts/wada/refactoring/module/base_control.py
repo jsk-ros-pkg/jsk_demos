@@ -29,4 +29,4 @@ class BaseController:
 
     def stop(self):
         self.geometry_publisher.publish(Twist())
-        self.show_log("Baseに停止指令を送信しました", "info")
+        self.show_log("Baseに停止指令を送信しました")

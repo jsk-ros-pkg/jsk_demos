@@ -3,30 +3,43 @@
 import time
 import rclpy
 import cv2
+import numpy as np 
 
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import (
+    QoSProfile,
+    ReliabilityPolicy,
+    HistoryPolicy,
+    qos_profile_sensor_data
+)
 from tf2_ros import Buffer, TransformListener
 
 from sensor_msgs.msg import Image as ROSImage,CameraInfo,CompressedImage
 
-from .config import RecogRobotConfig,HandRobotConfig,ArmRobotConfig,BaseRobotConfig,RecogData,RealRobotConfig,RecogData,RobotStatus,StatusParameter,SequenceStep
+from .config import RecogRobotConfig,HandRobotConfig,ArmRobotConfig,BaseRobotConfig,RecogData,RealRobotConfig,RecogData,RobotStatus,StatusParameter,SequenceStep,get_target_pixel
 from .recognition import Recognition
 from .hand_control import HandController
 from .arm_control import ArmController
 from .base_control import BaseController
 from .sequence import SequenceManager
+from .voice import Speak
 
 class GiftTaskNode(Node):
     def __init__(self):
         super().__init__('g1_gift_task')
+        camera_qos = QoSProfile(
+            depth=1,
+            reliability=ReliabilityPolicy.BEST_EFFORT,
+            history=HistoryPolicy.KEEP_LAST
+        )
         self.show_mode()
         self.status = RobotStatus.SEARCH
         self.recognition = Recognition(self.show_log, self.status)
         self.hand_controller = HandController(self.show_log, self)
         self.arm_controller = ArmController(self.show_log, self)
         self.base_controller = BaseController(self.show_log, self)
-        self.sequence = SequenceManager(self.arm_controller,self.hand_controller, self.base_controller, self.show_log)
+        self.sequence = SequenceManager(self.arm_controller,self.hand_controller, self.base_controller, self.show_log,self.start_find_gift,self.update_find_gift)
+        #self.speaker = Speak(self)
         self.recog_result: RecogData = None
         self.recog_timer = self.create_timer
 
@@ -35,18 +48,22 @@ class GiftTaskNode(Node):
         self.image_info_msg = None
         self.recognition_data: RecogData = None
 
-        self.subscriptions_depth = self.create_subscription(ROSImage, '/head_camera/d435/depth/image_rect_raw', self.get_depth_image, qos_profile_sensor_data)
-        self.subscriptions_image = self.create_subscription(CompressedImage, '/head_camera/d435/color/image_raw/compressed', self.get_image, qos_profile_sensor_data)
+        self.subscriptions_depth = self.create_subscription(CompressedImage, '/head_camera/d435/depth/image_rect_raw/compressedDepth', self.get_depth_image, qos_profile_sensor_data)
+        self.subscriptions_image = self.create_subscription(CompressedImage, '/head_camera/d435/color/image_raw/compressed', self.get_image, camera_qos)
         self.subscriptions_image_info = self.create_subscription(CameraInfo, '/head_camera/d435/color/camera_info', self.get_image_info, qos_profile_sensor_data)
+
 
         #self.recognition_timer = self.create_timer(RecogRobotConfig.recog_interval, self.recog_timer_callback)
         #self.status_timer = self.create_timer(RealRobotConfig.status_execute_timer_interval,self.status_callback)
         self.control_phase ="RECOGNIZE"
         self.phase_deadline = 0.0 
         self.recognition_wait_sec = 0.5
-        self.move_duration_sec = 1.0
+        self.move_duration_sec = 0.8
         # 50msごとに実行フェーズを監視
         self.control_timer = self.create_timer(0.05, self.control_callback)
+        #self.control_timer = self.create_timer(0.05, lambda: None)
+
+        self.last_logged_status = None
 
 
         self.action_watchdog_timer = self.create_timer(0.1,self.check_action_timeout)
@@ -68,18 +85,56 @@ class GiftTaskNode(Node):
         self.was_near_bag = False
         self.was_near_gift = False
         self.was_aligned = False
+
+        self.find_gift_phase = "RECOGNIZE"
+        self.find_gift_deadline = 0.0
+        self.find_gift_start_time = None
+
         if RealRobotConfig.debug_mode:
             self.cap = cv2.VideoCapture(RealRobotConfig.debug_camera_id)
             if not self.cap.isOpened():
                 raise RuntimeError("Webカメラを開けません")
 
+        #self.speaker.speak("こんにちは")
+
     def get_depth_image(self, msg):
-        self.depth_image_msg = msg
+        if "16UC1" not in msg.format or "rvl" in msg.format.lower():
+            self.get_logger().error(f"未対応のDepth形式: {msg.format}")
+            return
+        # 圧縮Depth固有の12byteのヘッダーを除去
+        compressed = np.frombuffer(
+            bytes(msg.data)[12:],
+            dtype=np.uint8
+        )
+        # PNGを16bit深度画像に復元
+        depth = cv2.imdecode(
+            compressed,
+            cv2.IMREAD_UNCHANGED
+        )
+        if depth is None or depth.dtype != np.uint16 or depth.ndim != 2:
+            self.get_logger().error("Depth画像の復元に失敗")
+            return
+        # 既存のROSImage形式に変換
+        depth_msg = ROSImage()
+        depth_msg.header = msg.header
+        depth_msg.height = depth.shape[0]
+        depth_msg.width = depth.shape[1]
+        depth_msg.encoding = "16UC1"
+        depth_msg.is_bigendian = 0
+        depth_msg.step = depth.shape[1] * 2
+        depth_msg.data = depth.astype("<u2", copy=False).tobytes()
+        self.depth_image_msg = depth_msg
         self.last_depth_time = time.monotonic()
+        self.get_logger().info(
+            f"Depth画像受信: {len(msg.data)} bytes",
+            throttle_duration_sec=1.0
+        )
 
     def get_image(self, msg):
         self.image_msg = msg
         self.last_image_time = time.monotonic()
+        if self.status is not RobotStatus.GRASP:
+            self.get_logger().info("RGB画像を受信しました",throttle_duration_sec=1.0)
 
     def get_image_info(self, msg):
         self.image_info_msg = msg
@@ -88,16 +143,34 @@ class GiftTaskNode(Node):
     def check_camera_timeout(self):
         now = time.monotonic()
         if RealRobotConfig.debug_mode:
-            return (self.last_image_time is not None and self.image_info_msg is not None and now - self.last_image_time<= RecogRobotConfig.camera_timeout_sec)
+            return (
+                self.last_image_time is not None
+                and self.image_info_msg is not None
+                and now - self.last_image_time
+                <= RecogRobotConfig.camera_timeout_sec
+            )
         if self.last_image_time is None:
+            self.show_log("RGB画像未受信", "warn")
             return False
         if self.last_depth_time is None:
+            self.show_log("Depth画像未受信", "warn")
             return False
         if self.image_info_msg is None:
+            self.show_log("CameraInfo未受信", "warn")
             return False
-        if (now - self.last_image_time> RecogRobotConfig.camera_timeout_sec):
+        image_elapsed = now - self.last_image_time
+        depth_elapsed = now - self.last_depth_time
+        if image_elapsed > RecogRobotConfig.camera_timeout_sec:
+            self.show_log(
+                f"RGB timeout: {image_elapsed:.3f} sec",
+                "error"
+            )
             return False
-        if (now - self.last_depth_time> RecogRobotConfig.depth_timeout_sec):
+        if depth_elapsed > RecogRobotConfig.depth_timeout_sec:
+            self.show_log(
+                f"Depth timeout: {depth_elapsed:.3f} sec",
+                "error"
+            )
             return False
         return True
 
@@ -111,13 +184,14 @@ class GiftTaskNode(Node):
             logger.warning(message)
         elif level == "error":
             logger.error(message)
+            #self.speaker.speak(message)
         elif RealRobotConfig.show_debug == True and level=="debug":
             logger.info(message)
         else:
             logger.debug(message)
 
 
-    def recog_timer_callback(self):
+    def recog_timer_callback(self, target = "Bag"):
         if RealRobotConfig.get_camera == False:
             return
         self.show_log("recog_timerが動いています")
@@ -140,7 +214,7 @@ class GiftTaskNode(Node):
             self.image_info_msg.height = frame.shape[0]
             self.last_image_time = time.monotonic()
             self.last_camera_info_time = self.last_image_time
-        result = self.recognition.recog_processor(self.image_info_msg,self.image_msg,self.depth_image_msg, self.status)
+        result = self.recognition.recog_processor(self.image_info_msg,self.image_msg,self.depth_image_msg, self.status,target = target)
         if result is None:
             self.recognition_data = None
             self.base_controller.stop()
@@ -148,7 +222,9 @@ class GiftTaskNode(Node):
         self.recognition_data = result
 
     def status_log(self):
-            self.show_log(f"現在のstatus: {self.status}","info")
+            if self.last_logged_status != self.status:
+                self.show_log(f"現在のstatus: {self.status}")
+                self.last_logged_status = self.status
             if self.status == RobotStatus.NEAR_APPROACH or self.status == RobotStatus.FINAL_APPROACH:
                 self.show_log(f"near_approach_count: {self.near_approach_count}")
 
@@ -162,6 +238,7 @@ class GiftTaskNode(Node):
         self.get_logger().info(f"rosbag取得: {RealRobotConfig.get_rosbag}")
         self.get_logger().info(f"simモード: {RealRobotConfig.sim}")
         self.get_logger().info(f"画像debugモード: {RealRobotConfig.debug_mode}")
+        self.get_logger().info(f"手動操作モード: {RealRobotConfig.manual_arm_mode}")
 
     def reset_task(self):
         self.can_go_table = False
@@ -193,11 +270,12 @@ class GiftTaskNode(Node):
         else:
             return distance <=threshold - mergin
 
-    def check_aligned_hysteresis(self, pixel_x, image_width):
+    def check_aligned_hysteresis(self, pixel_x, image_width, target="Bag"):
         if pixel_x is None or pixel_x < 0:
             self.was_aligned = False
             return False
-        error = abs(pixel_x - image_width / 2)
+        target_x = get_target_pixel(image_width, target)
+        error = abs(pixel_x - target_x)
         if self.was_aligned:
             aligned = error < (StatusParameter.align_pixel + StatusParameter.align_hysteresis_pixel)
         else:
@@ -217,6 +295,7 @@ class GiftTaskNode(Node):
             return
         if self.image_info_msg is None:
             return
+        
         gift_distance = self.recognition_data.gift_position
         bag_distance = self.recognition_data.bag_position
         pixel_x = self.recognition_data.pixel_average
@@ -230,26 +309,22 @@ class GiftTaskNode(Node):
         else:
             self.near_approach_count = max(0,self.near_approach_count - 1)
         # ④ ヒステリシス付き距離判定
-        self.was_near_gift = self.is_near_hysteresis(gift_distance,StatusParameter.approarch_distance,self.was_near_gift)
         self.was_near_bag = self.is_near_hysteresis(bag_distance,StatusParameter.approarch_distance,self.was_near_bag)
-        near = self.was_near_gift or self.was_near_bag
-        # ⑤ 両方未検出
-        if gift_distance == -1.0 and bag_distance == -1.0:
-            if self.near_sequence_started or self.can_go_table:
-                self.show_log("近距離接近時に目標物を見失いました","error")
-                #self.emergency_stop("近距離接近後に目標物を見失いました")
-                return
+        near = self.was_near_bag
+        # bag未検出
+        if bag_distance == -1.0:
+            self.base_controller.stop()
             self.was_aligned = False
+            self.was_near_bag = False
+            if self.near_sequence_started or self.can_go_table:
+                self.emergency_stop("接近中にbagを見失いました")
+                return
             self.change_status(RobotStatus.SEARCH)
             return
         # ⑥ 位置合わせ判定
-        aligned = self.check_aligned_hysteresis(pixel_x,self.image_info_msg.width)
+        aligned = self.check_aligned_hysteresis(pixel_x,self.image_info_msg.width, target = "Bag")
         if not aligned:
             self.change_status(RobotStatus.ALIGN)
-            return
-        # ⑦ Bagのみ検出
-        if gift_distance == -1.0:
-            self.change_status(RobotStatus.BAG_APPROACH)
             return
         # ⑧ 遠距離
         if not near:
@@ -260,16 +335,11 @@ class GiftTaskNode(Node):
             self.change_status(RobotStatus.NEAR_APPROACH)
             return
         # ⑩ 最終接近・把持判定
-        gift_at_target = self.is_near(gift_distance,StatusParameter.target_distance)
         bag_at_target = self.is_near(bag_distance,StatusParameter.target_distance)
-        if gift_at_target or bag_at_target:
+        if bag_at_target:
             self.change_status(RobotStatus.GRASP)
         else:
             self.change_status(RobotStatus.FINAL_APPROACH)
-
-
-
-
 
     def emergency_stop(self, reason):
         if self.status == RobotStatus.ERROR:
@@ -282,9 +352,6 @@ class GiftTaskNode(Node):
         for side in ("right", "left"):
             if self.hand_controller.is_moving[side]:
                 self.hand_controller.cancel_goal(side)
-
-
-
 
     def close(self):
         self.show_log("ロボットの終了処理を開始します", "info")
@@ -342,7 +409,10 @@ class GiftTaskNode(Node):
         elif self.status == RobotStatus.BAG_APPROACH:
             self.base_controller.move(BaseRobotConfig.walk_speed, 0.0, 0.0, 0.0, 0.0, 0.0)
         elif self.status == RobotStatus.ALIGN:
-            self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz = BaseRobotConfig.rotate_speed if self.recognition_data.last_see_direction - self.image_info_msg.width/2 < 0 else -1.0 * BaseRobotConfig.rotate_speed)
+            target_x = get_target_pixel(self.image_info_msg.width, target="Bag")
+            pixel_x = self.recognition_data.pixel_average
+            rz = (BaseRobotConfig.rotate_speed if pixel_x < target_x else -BaseRobotConfig.rotate_speed)
+            self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz=rz)
         elif self.status == RobotStatus.APPROACH or self.status == RobotStatus.FINAL_APPROACH:
             self.base_controller.move(BaseRobotConfig.walk_speed, 0.0, 0.0, 0.0, 0.0, 0.0)
         elif self.status == RobotStatus.NEAR_APPROACH:
@@ -410,7 +480,7 @@ class GiftTaskNode(Node):
         # ① 画像認識
         if self.control_phase == "RECOGNIZE":
             self.base_controller.stop()
-            self.recog_timer_callback()
+            self.recog_timer_callback(target = "Bag")
             if self.status == RobotStatus.ERROR:
                 return
             self.control_phase = "WAIT"
@@ -438,8 +508,93 @@ class GiftTaskNode(Node):
             self.base_controller.stop()
             # 次の認識へ
             self.control_phase = "RECOGNIZE"
-                    
-                
+
+    def start_find_gift(self):
+        self.base_controller.stop()
+        self.find_gift_phase = "RECOGNIZE"
+        self.find_gift_deadline = 0.0
+        self.find_gift_start_time = time.monotonic()
+        self.recognition_data = None
+        # bagの最終認識方向を引き継がない
+        self.recognition.last_see_direction = (self.image_info_msg.width / 2 if self.image_info_msg is not None else 0.0)
+        self.show_log("giftへの自動接近を開始します", "info")
+
+    def update_find_gift(self):
+        now = time.monotonic()
+        if self.status == RobotStatus.ERROR:
+            self.base_controller.stop()
+            return "FAILED"
+        # タイムアウト
+        if (now - self.find_gift_start_time > StatusParameter.gift_search_timeout):
+            self.base_controller.stop()
+            self.show_log("gift探索タイムアウト", "error")
+            return "FAILED"
+        # カメラ通信確認
+        if not self.check_camera_timeout():
+            self.base_controller.stop()
+            return "FAILED"
+        # ① 画像認識
+        if self.find_gift_phase == "RECOGNIZE":
+            self.base_controller.stop()
+            self.recognition_data = None
+            self.recog_timer_callback(target="Gift")
+            if self.status == RobotStatus.ERROR:
+                return "FAILED"
+            if self.recognition_data is None:
+                return "RUNNING"
+            self.find_gift_phase = "WAIT"
+            self.find_gift_deadline = (time.monotonic() + self.recognition_wait_sec)
+            return "RUNNING"
+        # ② 停止後に移動方向を決定
+        elif self.find_gift_phase == "WAIT":
+            if now < self.find_gift_deadline:
+                return "RUNNING"
+            data = self.recognition_data
+            if data is None:
+                self.base_controller.stop()
+                self.find_gift_phase = "RECOGNIZE"
+                return "RUNNING"
+            distance = data.gift_position
+            pixel_x = data.pixel_average
+            center_x = self.image_info_msg.width / 2
+            target_x = get_target_pixel(self.image_info_msg.width, target="Gift")
+            rotate_speed = BaseRobotConfig.rotate_speed
+            # giftが見つからない場合は旋回
+            if distance == -1.0:
+                rz = (rotate_speed if data.last_see_direction <= center_x else -rotate_speed)
+                self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz)
+            # Depth取得失敗
+            elif distance is None or distance <= 0.0:
+                self.base_controller.stop()
+                self.find_gift_phase = "RECOGNIZE"
+                return "RUNNING"
+            # giftが画面中央にない
+            elif abs(pixel_x - target_x) > StatusParameter.align_pixel:
+                rz = (rotate_speed if pixel_x < target_x else -rotate_speed)
+                self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz)
+            # giftが中央にあり、目標距離に到達
+            elif distance <= StatusParameter.target_distance:
+                self.base_controller.stop()
+                self.show_log("giftへの接近が完了しました","info")
+                return "FINISHED"
+            # giftが中央にあるので前進
+            else:
+                self.base_controller.move(
+                    BaseRobotConfig.walk_speed, 0.0, 0.0, 0.0, 0.0, 0.0)
+            self.find_gift_phase = "MOVE"
+            self.find_gift_deadline = (time.monotonic() + BaseRobotConfig.manual_move_duration)
+            return "RUNNING"
+
+        # ③ 一定時間移動したら停止
+        elif self.find_gift_phase == "MOVE":
+            if now < self.find_gift_deadline:
+                return "RUNNING"
+            self.base_controller.stop()
+            self.find_gift_phase = "RECOGNIZE"
+            return "RUNNING"
+        self.base_controller.stop()
+        return "FAILED"
+
 
 
 
@@ -455,7 +610,7 @@ def main(args=None):
     except Exception as e:
         if node is not None:
             node.get_logger().error(f"予期しないエラー: {e}")
-            raise
+        raise
     finally:
         if node is not None:
             try:

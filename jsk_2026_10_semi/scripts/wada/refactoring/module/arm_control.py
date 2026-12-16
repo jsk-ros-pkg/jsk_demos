@@ -5,6 +5,8 @@ import time
 from rclpy.action import ActionClient
 from .config import ArmRobotConfig,RealRobotConfig
 from rclpy.duration import Duration
+from tf2_ros import Buffer, TransformListener, TransformException
+from rclpy.time import Time
 
 from sensor_msgs.msg import JointState
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -33,6 +35,24 @@ class ArmController:
         self.goal_start_time = None
         self.goal_response_pending = False
         self.cancel_sent = False
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(self.tf_buffer, self.node)
+
+    def get_hand_pose(self, side):
+        if side == "right":
+            frame = "R_hand_base_link"
+        elif side == "left":
+            frame = "L_hand_base_link"
+        else:
+            return None
+        try:
+            transform = self.tf_buffer.lookup_transform("pelvis",frame,Time())
+            t = transform.transform.translation
+            q = transform.transform.rotation
+            return {"position": [t.x, t.y, t.z], "orientation": [q.x, q.y, q.z, q.w]}
+        except TransformException as e:
+            self.show_log(f"TF取得失敗: {e}", "warn")
+            return None
 
     def joint_state_callback(self, msg):
         self.current_joints.update(zip(msg.name, msg.position))

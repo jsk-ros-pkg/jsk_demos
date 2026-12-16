@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
+import torch
 
+torch.set_num_threads(2)
+torch.set_num_interop_threads(1)
 from ultralytics import YOLO
 import cv2
 import io
 import numpy as np
 from PIL import Image as PILImage
-from .config import RecogRobotConfig,RecogData,RealRobotConfig,DebugConfig
+from .config import RecogRobotConfig,RecogData,RealRobotConfig,DebugConfig,StatusParameter,get_target_pixel
 
 class pixel:
     width: int = 0
@@ -30,6 +33,28 @@ class Recognition:
         self.pixel_average = 0
         self.last_see_direction = 0
         self.show_log = show_log
+        # __init__
+        self.last_processed_image = None
+        # Tracking関連
+        self.track_ids = {
+            0: None,  # Gift
+            1: None,  # Bag
+        }
+        self.track_lost_count = {
+            0: 0,
+            1: 0,
+        }
+        self.track_lost_limit = 5
+        self.new_track_confidence = 0.4
+        # Depth関連パラメータ
+        self.depth_roi_ratio = 0.5
+        self.depth_outlier_threshold = 0.10  # [m]
+        self.depth_min_valid_ratio = 0.2
+
+        # デバッグ情報
+        self.depth_valid_ratio = 0.0
+        self.depth_median = None
+        self.depth_std = None
         if RealRobotConfig.debug_mode:
             cv2.namedWindow("YOLO Detection")
             cv2.createTrackbar("Gift Distance (cm)","YOLO Detection",200, 300,lambda x: None)
@@ -56,25 +81,46 @@ class Recognition:
 
     #画像認識して、どこにgiftオブジェクトがあるか
     def check_object_pos_in_pixel(self):
-        self.show_log("画像認識して、どこにgiftオブジェクトがあるか確認する関数を起動します")
-        max_conf_for_gift = -1.0
-        max_conf_for_bag = -1.0
         if self.yolo_result is None:
-            self.show_log("yoloからの認識情報がないため、bagの位置は見つかりませんでした")
             return None
-        for box in self.yolo_result.boxes:
-            #giftだったとき
-            if int(box.cls[0].item()) == 0:
-                conf = float(box.conf[0].item())
-                if conf > max_conf_for_gift:
-                    max_conf_for_gift = conf
-                    self.nearest_gift = box
-            # bagだったとき
-            if int(box.cls[0].item()) == 1:
-                conf = float(box.conf[0].item())
-                if conf > max_conf_for_bag:
-                    max_conf_for_bag = conf
-                    self.nearest_bag = box
+        for class_id in [0, 1]:
+            candidates = []
+            for box in self.yolo_result.boxes:
+                if int(box.cls[0].item()) != class_id:
+                    continue
+                if box.id is None:
+                    continue
+                candidates.append(box)
+            selected_box = None
+            current_id = self.track_ids[class_id]
+            #既存のTracking IDを優先
+            if current_id is not None:
+                for box in candidates:
+                    track_id = int(box.id[0].item())
+                    if track_id == current_id:
+                        selected_box = box
+                        break
+                if selected_box is None:
+                    self.track_lost_count[class_id] += 1
+                    if self.track_lost_count[class_id] \
+                            < self.track_lost_limit:
+                        continue
+                    # 一定期間見失ったら追跡解除
+                    self.track_ids[class_id] = None
+                    self.track_lost_count[class_id] = 0
+            #新規オブジェクトの探索
+            if selected_box is None:
+                valid_candidates = [box for box in candidates if float(box.conf[0].item())>= self.new_track_confidence]
+                if not valid_candidates:
+                    continue
+                selected_box = max(valid_candidates, key=lambda box: float(box.conf[0].item()))
+            #Tracking情報を保存
+            self.track_ids[class_id] = int(selected_box.id[0].item())
+            self.track_lost_count[class_id] = 0
+            if class_id == 0:
+                self.nearest_gift = selected_box
+            elif class_id == 1:
+                self.nearest_bag = selected_box
 
     #画像認識関連情報のcleanup
     def check_object_clean_up(self):
@@ -83,6 +129,18 @@ class Recognition:
         self.gift_distance = 0.0
         self.bag_distance = 0.0
         self.pixel_average = 0.0
+
+    def get_depth_image(self):
+        msg = self.camera_depth_msg
+        if msg is None:
+            return None
+        if msg.encoding != "16UC1":
+            self.show_log(f"未対応のencoding: {msg.encoding}","warn")
+            return None
+        dtype = np.dtype(">u2" if msg.is_bigendian else "<u2")
+        depth = np.ndarray(shape=(msg.height, msg.width),dtype=dtype,buffer=bytes(msg.data),strides=(msg.step, 2))
+        # mm -> m
+        return depth.astype(np.float32) / 1000.0
 
     # 画像のあるpixelにおける距離を求める
     def get_depth(self, x, y):
@@ -111,27 +169,163 @@ class Recognition:
     #def 加重平均用
     def weighted_average(self,w,h,i,j):
         #マンハッタン距離で逆重み付けする
-        return w/2+h/2 - abs(w/2-i)-abs(h/2-j)
+        return w/2+h/2 - abs(w/4-i) - abs(h/4-j)
 
     #画像の対象範囲ないのpixelの平均距離を取得する
-    def get_average_distance(self,x,y,w,h):
-        ave_distance,valid_count= 0.0 ,0.0
-        if self.camera_depth_msg is None:
-            self.show_log("depth画像が取得できていません")
+    def get_average_distance(self, x, y, w, h, image=None):
+        self.depth_valid_ratio = 0.0
+        self.depth_median = None
+        self.depth_std = None
+        depth = self.get_depth_image()
+        if depth is None:
             return None
-        for i in range(int(w/2)):
-            for j in range(int(h/2)):
-                if self.get_depth(int(x + i - w/4), int(y + j - h/4)) is not None:
-                    ave_distance +=self.get_depth(int(x + i - w/4), int(y + j - h/4)) * self.weighted_average(w,h,i,j) 
-                    valid_count+=self.weighted_average(w,h,i,j)
-                else:
-                    continue
-        if valid_count==0:
-            self.show_log("有効なDepthデータが取得できませんでした","warn")
+        height, width = depth.shape
+        #1. Depth参照領域を決定
+        ratio = self.depth_roi_ratio
+        x1 = max(0, int(x - w * ratio / 2))
+        x2 = min(width, int(x + w * ratio / 2))
+        y1 = max(0, int(y - h * ratio / 2))
+        y2 = min(height, int(y + h * ratio / 2))
+        if x1 >= x2 or y1 >= y2:
             return None
-        ave_distance /= valid_count
-        self.show_log(f"相対位置は{ave_distance}となりました")
-        return ave_distance
+        roi = depth[y1:y2, x1:x2]
+        #2. 有効なDepthを抽出
+        valid_mask = (
+            (roi > 0)
+            & (roi >= self.depth_min_distance / 1000.0)
+            & (roi <= self.depth_max_dinstace / 1000.0)
+        )
+        if not np.any(valid_mask):
+            return None
+        #3. Depth中央値の計算
+        median = np.median(roi[valid_mask])
+        self.depth_median = float(median)
+        # 4. 外れ値除去
+        inlier_mask = (valid_mask & (np.abs(roi - median) <= self.depth_outlier_threshold))
+        self.depth_valid_ratio = (np.count_nonzero(inlier_mask) / roi.size)
+        # 5. 中心重視の重み付け
+        yy, xx = np.ogrid[y1:y2, x1:x2]
+        weights = (w / 2 + h / 2 - np.abs(xx - x) - np.abs(yy - y))
+        weights = np.maximum(weights, 0.0)
+        # 6. デバッグ画像への描画
+        if image is not None:
+            self.draw_depth_filter(image,x1, y1, x2, y2,valid_mask,inlier_mask,weights)
+        # 7. 有効データ数の確認
+        if self.depth_valid_ratio < self.depth_min_valid_ratio:
+            self.show_log("有効なDepthデータが少なすぎます","warn")
+            return None
+        # 8. 加重平均
+        valid_weights = weights[inlier_mask]
+        valid_depth = roi[inlier_mask]
+        if np.sum(valid_weights) <= 0:
+            return None
+        distance = np.average(valid_depth,weights=valid_weights)
+        self.depth_std = float(np.std(valid_depth))
+        return float(distance)
+
+    def gamma_correction(self, image, gamma=2.1):
+        table = np.array([((i / 255.0) ** gamma) * 255 for i in range(256)], dtype=np.uint8)
+        return cv2.LUT(image, table)
+    
+    def clahe_correction(self, image):
+        lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
+        l, a, b = cv2.split(lab)
+
+        clahe = cv2.createCLAHE(clipLimit=2.0,tileGridSize=(8, 8))
+        l = clahe.apply(l)
+        lab = cv2.merge((l, a, b))
+        return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+
+    def draw_depth_filter(self, image, x1, y1, x2, y2, valid_mask, inlier_mask, weights):
+        roi = image[y1:y2, x1:x2]
+        if roi.shape[:2] != weights.shape:
+            return
+        overlay = roi.copy()
+        # Depth取得失敗：紫
+        overlay[~valid_mask] = (180, 0, 180)
+        # 外れ値：赤
+        outlier_mask = valid_mask & ~inlier_mask
+        overlay[outlier_mask] = (0, 0, 255)
+        # 有効なDepth：重みに応じた緑色
+        max_weight = np.max(weights)
+        if max_weight > 0:
+            normalized = np.clip(weights / max_weight * 255, 0, 255).astype(np.uint8)
+            overlay[inlier_mask] = (0, 0, 0)
+            overlay[:, :, 1][inlier_mask] = (normalized[inlier_mask])
+        # 半透明で合成
+        image[y1:y2, x1:x2] = cv2.addWeighted(roi, 0.45, overlay, 0.55, 0)
+        # Depth参照領域
+        cv2.rectangle(image, (x1, y1), (x2 - 1, y2 - 1), (255, 255, 255), 1)
+        cv2.putText(image, f"Valid: {self.depth_valid_ratio:.1%}", (x1, y2 + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+        cv2.putText(image, f"Median: {self.depth_median:.3f}m", (x1, y2 + 40), cv2.FONT_HERSHEY_SIMPLEX, 0.5,(0, 255, 0), 1)
+
+    def draw_alignment_guides(self, image, target):
+        if not RecogRobotConfig.show_alignment_guides:
+            return image
+        h, w = image.shape[:2]
+        # 制御側と同じ画像幅を使用
+        if self.camera_info_msg is None:
+            return image
+        if self.camera_info_msg.width != w:
+            return image
+        tolerance = StatusParameter.align_pixel
+        # OpenCVの色指定はBGR
+        colors = {"Bag": (255, 120, 0), "Gift": (0, 165, 255),}
+        # 画像中央線
+        center_x = w // 2
+        cv2.line(image,(center_x, 0),(center_x, h - 1),(180, 180, 180),1,cv2.LINE_AA)
+        for name in ("Bag", "Gift"):
+            target_x = get_target_pixel(w, name)
+            color = colors[name]
+            if not 0 <= target_x < w:
+                continue
+            # 現在の制御対象かどうか
+            active = name == target
+            # 許容範囲
+            left_x = max(0, target_x - tolerance)
+            right_x = min(w - 1, target_x + tolerance)
+            # 目標位置の縦線
+            cv2.line(image, (target_x, 0), (target_x, h - 1), color, 3 if active else 1, cv2.LINE_AA)
+            # 許容範囲の境界線
+            for x in (left_x, right_x):
+                cv2.line(image, (x, 0), (x, h - 1), color, 1, cv2.LINE_AA)
+            # 画面下部にラベルを表示
+            text = f"{name}: {target_x} +/-{tolerance}"
+            if active:
+                text += " [ACTIVE]"
+            font = cv2.FONT_HERSHEY_SIMPLEX
+            font_scale = 0.5
+            thickness = 1
+            (text_w, text_h), _ = cv2.getTextSize(text, font, font_scale, thickness)
+            text_x = max(0, min(target_x - text_w // 2, w - text_w - 5))
+            text_y = h - (40 if name == "Bag" else 15)
+            # ラベル背景
+            cv2.rectangle(image, (text_x - 2, text_y - text_h - 4), (text_x + text_w + 2, text_y + 5), (30, 30, 30), -1)
+
+            cv2.putText(image,text,(text_x, text_y),font,font_scale,color,thickness,cv2.LINE_AA)
+        return image
+    
+    def draw_weight_map(self, image, weight_map):
+        # 距離計算に使用されたピクセルのみ
+        mask = weight_map > 0
+        if not np.any(mask):
+            return image
+        min_weight = weight_map[mask].min()
+        max_weight = weight_map[mask].max()
+        # 0～255に正規化
+        normalized = np.zeros_like(weight_map, dtype=np.uint8)
+        if max_weight > min_weight:
+            normalized[mask] = ((weight_map[mask] - min_weight) / (max_weight - min_weight)* 255).astype(np.uint8)
+        else:
+            normalized[mask] = 127
+        # ヒートマップ生成
+        heatmap = cv2.applyColorMap(normalized,cv2.COLORMAP_JET)
+        # 元画像との合成
+        alpha = 0.55
+        blended = cv2.addWeighted(image, 1.0 - alpha,heatmap, alpha,0)
+        # 距離計算に使用された領域だけ描画
+        image[mask] = blended[mask]
+        return image
 
     def format_distance(self, distance):
         if distance is None:
@@ -151,19 +345,38 @@ class Recognition:
             cv2.putText(image,text,(20, 40 + i * 35),cv2.FONT_HERSHEY_SIMPLEX,0.65,(0, 255, 0),2,cv2.LINE_AA)
         return image
 
-    def recog_processor(self,camera_info_msg, camera_image_msg, camera_depth_msg,status):
+    def draw_target_box(self, image, box):
+        if box is None:
+            return image
+        x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+        track_id = (int(box.id[0].item()) if box.id is not None else -1)
+        conf = float(box.conf[0].item())
+        cv2.rectangle(image,(x1, y1),(x2, y2),(0, 255, 0),3)
+        cv2.putText(image,f"TARGET ID:{track_id} CONF:{conf:.2f}",(x1, max(20, y1 - 25)),cv2.FONT_HERSHEY_SIMPLEX,0.6,(0, 255, 0),2)
+        return image
+
+    def recog_processor(self,camera_info_msg, camera_image_msg, camera_depth_msg,status,target = "Bag",process_keyboard=True):
         self.status = status
         self.camera_info_msg = camera_info_msg
         self.camera_image_msg = camera_image_msg
         self.camera_depth_msg = camera_depth_msg
         try:
-            image = PILImage.open(io.BytesIO(bytes(self.camera_image_msg.data))).convert("RGB")
-            results = self.yolo_model.predict(source=image,verbose =False,conf=0.6)
-            #results = self.yolo_model.track(source=image,persist=True,conf=RecogRobotConfig.recog_min_confidence,tracker=RecogRobotConfig.tracker,verbose=False)
+            # 圧縮RGB画像をOpenCV形式に変換
+            compressed = np.frombuffer(bytes(self.camera_image_msg.data),dtype=np.uint8)
+            image = cv2.imdecode(compressed,cv2.IMREAD_COLOR)
+            if image is None:
+                raise ValueError("RGB画像の復元に失敗しました")
+            if target == "Gift":
+                inference_image = self.gamma_correction(image)
+            else:
+                inference_image = image
+            #results = self.yolo_model.predict(source=image,verbose =False,conf=0.15)
+            results = self.yolo_model.track(source=inference_image,persist=True,conf=RecogRobotConfig.recog_min_confidence,iou=0.4,tracker=RecogRobotConfig.tracker,verbose=False)
             self.yolo_result = results[0]
         except Exception as e:
             self.show_log(f"物体の位置推定に失敗しました: {e}","error")
             return None
+
         #カメラが使い物になるかを確認
         if not RealRobotConfig.debug_mode:
             if not self.check_image_depth_camera():
@@ -175,35 +388,32 @@ class Recognition:
         #オブジェクトの位置を確認
         self.check_object_pos_in_pixel()
 
-        if self.nearest_gift != None:
-            xb, yb, wb, hb = self.nearest_gift.xywh[0].tolist()
-            self.pixel_average += xb
+        if target == "Gift":
+            target_box = self.nearest_gift
+        elif target == "Bag":
+            target_box = self.nearest_bag
+        else:
+            raise ValueError(f"不明な認識対象: {target}")
+
+        distance = -1.0
+        if target_box != None:
+            self.draw_target_box(image, target_box)
+            xb, yb, wb, hb = target_box.xywh[0].tolist()
+            self.pixel_average = xb
+            self.last_see_direction = xb
             if RealRobotConfig.debug_mode == True:
-                self.gift_distance = self.get_debug_distance("Gift")
+                distance = self.get_debug_distance(target.capitalize())
             else:
-                self.gift_distance = self.get_average_distance(xb, yb, wb, hb)
+                distance = self.get_average_distance(xb, yb, wb, hb,image = image)
+            if target == "Gift":
+                self.gift_distance = distance
+            elif target == "Bag":
+                self.bag_distance = distance
         else:
-            self.gift_distance = -1.0
-
-        if self.nearest_bag != None:
-            xb, yb, wb, hb = self.nearest_bag.xywh[0].tolist()
-            self.pixel_average += xb
-            if RealRobotConfig.debug_mode == True:
-                self.bag_distance = self.get_debug_distance("Bag")
-            else:
-                self.bag_distance = self.get_average_distance(xb, yb, wb, hb)
-        else:
-            self.bag_distance = -1.0
-
-        if self.gift_distance != -1.0 and self.bag_distance != -1.0:
-            self.pixel_average /= 2.0
-            self.last_see_direction = self.pixel_average
-
-        elif self.gift_distance == -1.0 and self.bag_distance == -1.0:
-            self.last_see_direction = self.last_see_direction
-            self.pixel_average = -1.0
-        else:
-            self.last_see_direction = self.pixel_average
+            if target == "Gift":
+                self.gift_distance = distance
+            elif target == "Bag":
+                self.bag_distance = distance
         
         result = RecogData(self.gift_distance, self.bag_distance, self.pixel_average, self.last_see_direction)        
         self.show_log(f"gift: {self.format_distance(self.gift_distance)}, bag: {self.format_distance(self.bag_distance)}, pixel: {self.format_distance(self.pixel_average)}","info")
@@ -249,9 +459,11 @@ class Recognition:
                 self.pixel_average = -1.0
         result = RecogData(self.gift_distance, self.bag_distance, self.pixel_average, self.last_see_direction)
         """
+        self.draw_alignment_guides(image, target)
         self.draw_status(image,self.status,result.gift_position,result.bag_position)
         cv2.imshow("YOLO Detection", image)
-        cv2.waitKey(1)
+        if process_keyboard:
+            cv2.waitKey(1)
         return result
 
             
