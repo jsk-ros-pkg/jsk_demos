@@ -27,6 +27,7 @@
   <exec_depend>riberry_startup</exec_depend>
   <exec_depend>sound_play</exec_depend>
   <exec_depend>audio_common_msgs</exec_depend>
+  <exec_depend>yamnet_ros</exec_depend>
   <exec_depend>gstreamer1.0</exec_depend>
   <exec_depend>python3-gi</exec_depend>
 

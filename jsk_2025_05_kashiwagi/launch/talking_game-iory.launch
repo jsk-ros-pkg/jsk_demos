@@ -194,6 +194,16 @@
   <!-- card interaction -->
   <node pkg="jsk_2025_05_kashiwagi" type="kashiwagi_card_interaction.py" name="kashiwagi_card_interaction" output="screen"/>
 
+  <!-- laughter: YAMNet が笑い声を聞いたら, 柏木さんも笑い返す -->
+  <!-- /aec/output は人の笑い声まで弱めるので, 生のマイク音を使う.
+       $(arg audio_topic) は柏木さんが話している間 (/is_speaking) は流れないので, 自分の笑い声には反応しない -->
+  <include file="$(find yamnet_ros)/launch/yamnet_ros.launch">
+    <arg name="audio_topic" value="$(arg audio_topic)"/>
+    <arg name="detection_threshold" value="0.3"/>
+  </include>
+  <rosparam param="/yamnet_ros/target_labels">["laughter", "giggle", "chuckle", "belly laugh"]</rosparam>
+  <node pkg="jsk_2025_05_kashiwagi" type="kashiwagi_laughter_reactor.py" name="kashiwagi_laughter_reactor" output="screen"/>
+
   <!-- propose game trigger -->
   <node pkg="jsk_2025_05_kashiwagi" type="propose_game_speech_trigger.py" name="propose_game_speech_trigger" output="screen"/>
 
