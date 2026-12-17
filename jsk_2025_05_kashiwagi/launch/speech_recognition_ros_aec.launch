@@ -89,7 +89,7 @@
        the robot talks. -->
   <node name="speech_recognition"
         pkg="ros_speech_recognition" type="speech_recognition_node.py"
-        respawn="true" output="screen">
+        respawn="true" respawn_delay="10" output="screen">
     <rosparam subst_value="true">
       audio_topic: /aec/output
       <!-- voice_topic: $(arg voice_topic) -->
