@@ -3,6 +3,7 @@ import rospy
 import actionlib
 import random
 import sys, os, rospkg
+import glob
 from speech_recognition_msgs.msg import SpeechRecognitionCandidates
 from std_msgs.msg import String
 from jsk_2025_05_kashiwagi.srv import SetKashiwagiState
@@ -32,6 +33,11 @@ SPOKEN_TITLES = {
     "あんた方何処さ": "あんたがたどこさ",
     "大きな古時計": "おおきなふるどけい",
 }
+
+# 「笑って」と言われたら笑う状態. 笑っている間は <mode>:laugh になり, 笑い終わったら元の状態に戻る
+LAUGH_REQUEST_STATES = ["daily:normal", "talking_game:listening_turn", "katakanashi:playing", "shiritori:listening_turn",
+                        "propose_game:playing", "atekko:theme_waiting", "atekko:hint_waiting", "atekko:ready_to_speak",
+                        "move:staying"]
 
 
 class Listener:
@@ -325,6 +331,18 @@ class Listener:
             self.during_speech_req_state = "singing:happy"
             self.after_speech_req_state = None
             self.sound_file = f"{self.path_to_pkg}/data/kashiwagi_pippidayo.wav"
+
+############ 「笑って」と言われたら笑う
+        elif self.cur_kashiwagi_state in LAUGH_REQUEST_STATES and self.is_mentioned(spoken_word, ["笑って", "わらって"]):
+            laughter_files = glob.glob(f"{self.path_to_pkg}/data/kashiwagi_laughter_*.wav")
+            if laughter_files:
+                self.during_speech_req_state = self.cur_kashiwagi_state.split(":")[0] + ":laugh"
+                self.after_speech_req_state = self.cur_kashiwagi_state
+                self.sound_file = random.choice(laughter_files)
+            else:
+                self.during_speech_req_state = None
+                self.after_speech_req_state = None
+                self.sound_file = None
 
 ############ daily モード
         elif self.cur_kashiwagi_state == "daily:normal" and self.is_mentioned(spoken_word, ["さようなら", "さよなら", "またね", "また", "さよう", "バイバイ", "ばいばい"]):
