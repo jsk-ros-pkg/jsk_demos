@@ -8,6 +8,7 @@
   <arg name="audio_info_topic" default="/audio_info" doc="Selected audio info topic" />  
   <arg name="language" default="ja-JP"/>
   <arg name="self_cancellation" default="false"/>
+  <arg name="free_talk" default="dspy" doc="free talk mode: dspy (kashiwagi_free_talk.py) or realtime (OpenAI Realtime API, free_talk_realtime.launch)" />
   
   <param name="robot_name" value="kashiwagi" />
 
@@ -189,7 +190,9 @@
 
   <!-- free talk -->
   <!-- <node pkg="jsk_2025_05_kashiwagi" type="kashiwagi_free_talk-iory.py" name="kashiwagi_free_talk" output="screen"/> -->
-  <node pkg="jsk_2025_05_kashiwagi" type="kashiwagi_free_talk.py" name="kashiwagi_free_talk" output="screen"/>
+  <node pkg="jsk_2025_05_kashiwagi" type="kashiwagi_free_talk.py" name="kashiwagi_free_talk" output="screen"
+        if="$(eval free_talk == 'dspy')"/>
+  <include file="$(find jsk_2025_05_kashiwagi)/launch/free_talk_realtime.launch" if="$(eval free_talk == 'realtime')" />
 
   <!-- speech filter -->
   <node pkg="jsk_2025_05_kashiwagi" type="speech_filter.py" name="speech_filter" output="screen"/>
