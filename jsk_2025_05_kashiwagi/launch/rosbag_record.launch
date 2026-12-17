@@ -16,8 +16,13 @@
 	      /atekko_my_question
 	      /atekko_theme
 	      /audio
+	      /audio_info
+	      /audio_play/audio
 	      /audio_volume
+	      /cheek/led_blink_time
+	      /cheek/led_duration
 	      /cheek/led_mode
+	      /cheek/led_rainbow_delta_hue
 	      /cheek/led_rgb
 	      /command_joint_state
 	      /current_joint_states
@@ -34,6 +39,7 @@
 	      /is_speeching
 	      /joint_states
 	      /kashiwagi_state
+	      /kashiwagi_realtime_free_talk/input_audio
 	      /katakana_theme_word
 	      /left/eye_display/eye_status
 	      /left/eye_display/look_at
@@ -45,6 +51,15 @@
 	      /qr_data
 	      /qr_distance
 	      /qr_position
+	      /realtime/cancel
+	      /realtime/input_text
+	      /realtime/input_transcript
+	      /realtime/input_transcript_delta
+	      /realtime/interrupt
+	      /realtime/output_audio_info
+	      /realtime/output_text
+	      /realtime/output_text_delta
+	      /realtime/speaking
 	      /respeaker_node/parameter_descriptions
 	      /respeaker_node/parameter_updates
 	      /right/eye_display/eye_status
@@ -55,6 +70,7 @@
 	      /robotsound_jp/goal
 	      /robotsound_jp/result
 	      /robotsound_jp/status
+	      /robotsound_jp/text
 	      /rosout
 	      /rosout_agg
 	      /rotate_rad
@@ -80,7 +96,9 @@
 	      /ume/led_rainbow_delta_hue
 	      /ume/led_rgb
 	      /velocity_command_joint_state
-	      /vlm/description"
+	      /vlm/description
+	      /yamnet_ros/classification
+	      /yamnet_ros/sound_detection"
 	output="screen" />
 
 </launch>
