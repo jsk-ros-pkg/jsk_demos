@@ -3,12 +3,26 @@ import rospy
 from std_msgs.msg import String
 from jsk_2025_05_kashiwagi.srv import SetKashiwagiState
 
+# 笑い終わったら戻る状態. ふつうは kashiwagi_laughter_reactor が再生後に戻すので, ここは保険.
+LAUGH_RETURN_STATES = {
+    "daily:laugh": "daily:normal",
+    "talking_game:laugh": "talking_game:listening_turn",
+    "katakanashi:laugh": "katakanashi:playing",
+    "shiritori:laugh": "shiritori:listening_turn",
+    "free_talk:laugh": "free_talk:listening_turn",
+    "singing:laugh": "singing:listening_turn",
+}
+# 待ち状態が複数あるモードは, 笑う前の状態に戻す
+LAUGH_TO_PREV_STATES = ["atekko:laugh", "propose_game:laugh", "move:laugh"]
+LAUGH_STATES = list(LAUGH_RETURN_STATES) + LAUGH_TO_PREV_STATES
+
+
 class StateAutoResetter:
     def __init__(self):
         rospy.init_node("kashiwagi_state_resetter")
         rospy.sleep(1)
 
-        self.target_states = ["daily:happy", "daily:waking_up", "daily:goodbye", "daily:time_signal", "talking_game:starting", "talking_game:happy", "move:surprised", "katakanashi:starting", "katakanashi:happy", "move:happy", "move:goal", "shiritori:starting", "shiritori:happy", "free_talk:starting", "free_talk:happy", "propose_game:happy", "propose_game:starting", "atekko:happy", "atekko:starting", "singing:starting", "singing:happy"]
+        self.target_states = ["daily:happy", "daily:waking_up", "daily:goodbye", "daily:time_signal", "talking_game:starting", "talking_game:happy", "move:surprised", "katakanashi:starting", "katakanashi:happy", "move:happy", "move:goal", "shiritori:starting", "shiritori:happy", "free_talk:starting", "free_talk:happy", "propose_game:happy", "propose_game:starting", "atekko:happy", "atekko:starting", "singing:starting", "singing:happy"] + LAUGH_STATES
         self.timeout_duration = rospy.Duration(5.0)  # 5秒
 
         self.cur_state = "unknown"
@@ -55,8 +69,10 @@ class StateAutoResetter:
                 req_state = "daily:normal"
             elif self.cur_state in ["atekko:starting"]:
                 req_state = "atekko:theme_waiting"
-            elif self.cur_state in ["atekko:happy"]:
+            elif self.cur_state in ["atekko:happy"] + LAUGH_TO_PREV_STATES:
                 req_state = self.prev_state
+            elif self.cur_state in LAUGH_RETURN_STATES:
+                req_state = LAUGH_RETURN_STATES[self.cur_state]
 
             elapsed = rospy.Time.now() - self.state_enter_time
             if elapsed >= self.timeout_duration:

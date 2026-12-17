@@ -100,6 +100,8 @@ class MotionManager:
                 kashiwagi_utils.init_pose()
             elif self.current_kashiwagi_state == "move:goal":
                 kashiwagi_utils.patapata_mode()  # 繰り返し実行される
+            elif self.current_kashiwagi_state in ["daily:laugh", "talking_game:laugh", "katakanashi:laugh", "shiritori:laugh", "free_talk:laugh", "singing:laugh", "atekko:laugh", "propose_game:laugh", "move:laugh"]:
+                kashiwagi_utils.patapata_mode()  # 笑っている間, 繰り返し実行される
             self.rate.sleep()
 
 if __name__ == '__main__':
