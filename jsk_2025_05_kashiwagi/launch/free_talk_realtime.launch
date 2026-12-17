@@ -1,0 +1,50 @@
+<launch>
+  <!-- フリートークを OpenAI Realtime API で話す (kashiwagi_free_talk.py の代わり).
+
+       /aec/output ..(free_talk:listening_turn の間だけ)..> kashiwagi_realtime_free_talk ..> realtime (openai_ros)
+       realtime の返答 (テキスト) ..> /robotsound_jp (voicevox_texttospeech.launch の sound_play_jp) で話す
+
+       マイク (ReSpeaker) と VOICEVOX はメインの launch (talking_game-iory.launch など) のものを使うので,
+       ここでは起動しない. 柏木さんの声は sound_play_jp からエコーキャンセルの参照に入る.
+       「おわり」でフリートークを抜けるのは, これまで通り kashiwagi_listener.py (Google の音声認識) が行う. -->
+
+  <!-- the Realtime API: Azure OpenAI (the key in api-key, openai_ros), or OpenAI (wss://api.openai.com/v1/realtime) -->
+  <arg name="url" default="$(optenv KASHIWAGI_REALTIME_URL wss://t-sawada-us2.openai.azure.com/openai/v1/realtime)" />
+  <arg name="key" default="$(optenv AZURE_OPENAI_KEY_2)" />
+  <arg name="model" default="$(optenv KASHIWAGI_REALTIME_MODEL gpt-realtime-2.1)" doc="the deployment of a realtime model (Azure), or the model (OpenAI)" />
+  <arg name="transcription_model" default="gpt-4o-mini-transcribe" doc="the deployment (Azure) of the transcription of the user, which tells when the user has finished (free_talk:thinking_turn)" />
+  <arg name="instructions_file" default="$(find jsk_2025_05_kashiwagi)/config/kashiwagi_realtime_instructions.txt" />
+  <arg name="speaker" default="3" doc="the speaker of VOICEVOX (3: ずんだもん)" />
+  <arg name="audio_topic" default="/aec/output" doc="the audio of the microphone, 16 kHz S16LE mono, after the echo cancellation" />
+  <arg name="vad_threshold" default="0.5" />
+  <arg name="ignore_blank" default="true" doc="no answer to a turn whose transcript is blank (noise), at the cost of waiting for the transcript" />
+  <arg name="log_level" default="info" />
+
+  <node pkg="jsk_2025_05_kashiwagi" type="kashiwagi_realtime_free_talk.py" name="kashiwagi_realtime_free_talk" output="screen">
+    <remap from="~audio_in" to="$(arg audio_topic)" />
+    <remap from="~audio_out" to="/kashiwagi_realtime_free_talk/input_audio" />
+  </node>
+
+  <include file="$(find openai_ros)/launch/realtime.launch">
+    <arg name="url" value="$(arg url)" />
+    <arg name="key" value="$(arg key)" />
+    <arg name="model" value="$(arg model)" />
+    <arg name="transcription_model" value="$(arg transcription_model)" />
+    <arg name="instructions_file" value="$(arg instructions_file)" />
+    <arg name="language" value="ja" />
+    <arg name="microphone" value="none" />
+    <arg name="audio_capture_topic" value="/kashiwagi_realtime_free_talk/input_audio" />
+    <arg name="sample_rate" value="16000" />
+    <arg name="channels" value="1" />
+    <arg name="speech_synthesis" value="voicevox" />
+    <arg name="tts_action" value="/robotsound_jp" />
+    <arg name="voicevox_default_speaker" value="$(arg speaker)" />
+    <arg name="launch_audio_play" value="false" />
+    <arg name="list_audio_devices" value="false" />
+    <arg name="barge_in" value="false" />
+    <arg name="silence_warning" value="0.0" />
+    <arg name="vad_threshold" value="$(arg vad_threshold)" />
+    <arg name="ignore_blank" value="$(arg ignore_blank)" />
+    <arg name="log_level" value="$(arg log_level)" />
+  </include>
+</launch>
