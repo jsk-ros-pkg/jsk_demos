@@ -64,6 +64,9 @@
     <!-- <arg name="device" value="plughw:2,0"/> -->
     <arg name="device" value="uac_demo"/>
   </include>
+  <!-- sound_play_jp (of voicevox_texttospeech.launch) publishes a copy of what it plays, the reference of the echo
+       canceller (speech_recognition_ros_aec.launch with launch_sound_play false) -->
+  <param name="/sound_play_jp/publish_reference" value="true" />
 
   <node name="is_speaking"
         pkg="sound_play" type="is_speaking.py" >
