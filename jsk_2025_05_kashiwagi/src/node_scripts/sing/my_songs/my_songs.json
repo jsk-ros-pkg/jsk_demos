@@ -1,0 +1,146 @@
+{
+  "赤鼻のトナカイ": {
+    "file": "kashiwagi_song_akahana.mp3",
+    "artist": null,
+    "genre": "クリスマス",
+    "readings": ["赤鼻のトナカイ", "あかはなのトナカイ", "あかはなのとなかい", "赤鼻", "トナカイの歌", "トナカイさん", "真っ赤なお鼻"]
+  },
+  "仰げば尊し": {
+    "file": "kashiwagi_song_aogeba.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["仰げば尊し", "仰げば尊", "あおげばとうとし", "あおげば", "卒業の歌", "卒業式の歌"]
+  },
+  "ちいかわ": {
+    "file": "kashiwagi_song_chiikawa.mp3",
+    "artist": null,
+    "genre": "アニメ",
+    "readings": ["ちいかわ", "チイカワ", "ちーかわ", "ちーから", "ちいから", "ちいかわの歌"]
+  },
+  "どんぐりころころ": {
+    "file": "kashiwagi_song_donguri.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["どんぐりころころ", "どんぐり", "ドングリ", "ころころ", "コロコロ"]
+  },
+  "ドラえもん": {
+    "file": "kashiwagi_song_doraemon.wav",
+    "artist": null,
+    "genre": "アニメ",
+    "readings": ["ドラえもん", "どらえもん", "ドラエモン", "ドラえもんの歌", "夢をかなえてドラえもん", "夢を叶えてドラえもん"]
+  },
+  "鳩": {
+    "file": "kashiwagi_song_hato.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["ぽっぽっぽ", "ぽっぽ", "ポッポ", "鳩の歌", "ハトの歌", "はとの歌", "鳩ぽっぽ", "はとぽっぽ"]
+  },
+  "アイドル": {
+    "file": "kashiwagi_song_idle.mp3",
+    "artist": "YOASOBI",
+    "genre": "J-POP",
+    "readings": ["アイドル", "あいどる", "推しの子"]
+  },
+  "ジングルベル": {
+    "file": "kashiwagi_song_jingle.mp3",
+    "artist": null,
+    "genre": "クリスマス",
+    "readings": ["ジングルベル", "じんぐるべる", "ジングルベール", "ジングル"]
+  },
+  "かたつむり": {
+    "file": "kashiwagi_song_katatsumuri.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["かたつむり", "カタツムリ", "でんでん", "でんでんむし", "でんでん虫", "デンデンムシ"]
+  },
+  "君が代": {
+    "file": "kashiwagi_song_kimigayo.mp3",
+    "artist": null,
+    "genre": "国歌",
+    "readings": ["君が代", "きみがよ", "君がよ", "国歌"]
+  },
+  "きょういくばんぐみのテーマ": {
+    "file": "kashiwagi_song_kyoikubangumi.mp3",
+    "artist": null,
+    "genre": null,
+    "readings": ["教育番組", "きょういくばんぐみ"]
+  },
+  "lulu": {
+    "file": "kashiwagi_song_lulu.mp3",
+    "artist": "Mrs. GREEN APPLE",
+    "genre": "J-POP",
+    "readings": ["lulu", "LULU", "Lulu", "ルル", "るる", "ルール"]
+  },
+  "好きすぎて滅": {
+    "file": "kashiwagi_song_metsu.mp3",
+    "artist": "M!LK",
+    "genre": "J-POP",
+    "readings": ["好きすぎて滅", "好きすぎて"]
+  },
+  "桃太郎": {
+    "file": "kashiwagi_song_momotaro.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["桃太郎", "ももたろう", "モモタロウ", "桃太郎さん"]
+  },
+  "七つの子": {
+    "file": "kashiwagi_song_nanatsunoko.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["七つの子", "7つの子", "７つの子", "ななつのこ", "カラスの歌", "からすの歌", "カラスなぜ鳴くの", "帰りの歌"]
+  },
+  "お正月": {
+    "file": "kashiwagi_song_oshougatsu.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["お正月", "おしょうがつ", "もういくつ寝ると", "もういくつねると"]
+  },
+  "さくらさくら": {
+    "file": "kashiwagi_song_sakura.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["さくらさくら", "サクラサクラ", "桜桜", "桜", "さくらの歌"]
+  },
+  "千本桜": {
+    "file": "kashiwagi_song_senbonzakura.mp3",
+    "artist": "黒うさP feat. 初音ミク",
+    "genre": "ボカロ",
+    "readings": ["千本桜", "せんぼんざくら", "センボンザクラ", "千本ざくら"]
+  },
+  "セブンティーン": {
+    "file": "kashiwagi_song_seventeen.wav",
+    "artist": "YOASOBI",
+    "genre": "J-POP",
+    "readings": ["セブンティーン", "せぶんてぃーん", "セブンティン", "セヴンティーン", "seventeen", "Seventeen", "SEVENTEEN"]
+  },
+  "島唄": {
+    "file": "kashiwagi_song_shimanouta.mp3",
+    "artist": "セイレーン",
+    "genre": "アニメ",
+    "readings": ["島唄", "しまうた", "シマウタ", "島歌", "島の歌", "島のうた"]
+  },
+  "高嶺の花子さん": {
+    "file": "kashiwagi_song_takanenohanako.mp3",
+    "artist": "backnumber",
+    "genre": "J-POP",
+    "readings": ["高嶺の花子さん", "高嶺の花子", "たかねのはなこ", "高値の花子", "高根の花子", "花子さん"]
+  },
+  "うさぎ": {
+    "file": "kashiwagi_song_usagi.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["うさぎの歌", "ウサギの歌", "兎の歌", "うさぎうさぎ", "うさぎ うさぎ", "うさぎ 歌って"]
+  },
+  "雪": {
+    "file": "kashiwagi_song_yuki.mp3",
+    "artist": null,
+    "genre": "童謡・唱歌",
+    "readings": ["雪やこんこん", "雪やこんこ", "ゆきやこんこ", "雪の歌", "ゆきの歌"]
+  },
+  "勇者": {
+    "file": "kashiwagi_song_yusha.mp3",
+    "artist": "YOASOBI",
+    "genre": "J-POP",
+    "readings": ["勇者", "ゆうしゃ", "ユウシャ", "フリーレン"]
+  }
+}
