@@ -1,0 +1,1810 @@
+[33mcommit 97149475d0c0675b087b317df0e71269e3e6240b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mjsk_2026_10_semi[m[33m)[m
+Author: Nyomonyomo6543 <216481222+Nyomonyomo6543@users.noreply.github.com>
+Date:   Wed Dec 2 11:30:22 2026 +0900
+
+    リファクタリングしたコードをあげる
+
+[33mcommit a77a1974e94b7012d6b70bad28f53ce9fe916c29[m[33m ([m[1;31mNyomonyomo6543/jsk_2026_10_semi[m[33m)[m
+Author: Nyomonyomo6543 <216481222+Nyomonyomo6543@users.noreply.github.com>
+Date:   Wed Oct 28 18:27:32 2026 +0900
+
+    add check_joint_states.py
+
+[33mcommit af6d167d1b4dccd7002af6c7351b10194fc8c482[m
+Author: mech-user <mech-user@KI00063.jsk.imi.i.u-tokyo.ac.jp>
+Date:   Wed Oct 28 16:33:28 2026 +0900
+
+    add move_for_gift.py
+
+[33mcommit 2d4d0e0fac208199a63a03f559768dadad1a0ea9[m[33m ([m[1;31morigin/jsk_2026_10_semi[m[33m)[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Oct 14 17:25:02 2026 +0900
+
+    Create README.md
+
+[33mcommit 8d86326d279594c66a9800827c4dcf728d87ce6d[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;31mNyomonyomo6543/master[m[33m, [m[1;32mmaster[m[33m)[m
+Merge: 6a285281 514a9633
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Apr 10 11:05:42 2026 +0900
+
+    Merge pull request #1417 from k-okada/fix_ci
+    
+    Fix github action
+
+[33mcommit 514a9633dcd4099d3ce7e45c0e3efb0336e98a1c[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 21:03:34 2026 +0900
+
+    drc_task_common/src/drc_task_common/standing_drill_detector.cpp, drc_task_common/src/drc_task_common/passthrough_car_body.cpp: fix for ROS-O
+
+[33mcommit 0f09df8edf70efa2588c99efcd5cbbe23380c604[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 21:03:04 2026 +0900
+
+    set CATKIN_ENABLE_TESTING in drc_task_common/CMakeLists.txt
+
+[33mcommit 3a07c84f1c45b4edc43a30cf4219ba9f68ec7f38[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 19:25:03 2026 +0900
+
+    add ros-o test
+
+[33mcommit 69d600fbc9b5bc1577bbe2a400f429fcebdd5917[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 16:37:48 2026 +0900
+
+    install snapshot ros key
+
+[33mcommit 2a4cdbe4ff21095f512f38d5a66eb71c63d9fb90[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 16:34:10 2026 +0900
+
+    install ros key
+
+[33mcommit ae0247c1a2d0d880478fb4c4cb5d077dee4d32c1[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 16:31:13 2026 +0900
+
+    update .travis to 0.5.28
+
+[33mcommit c09c0f51a002e040df75813095837b5051294023[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 16:27:26 2026 +0900
+
+    fix github action
+
+[33mcommit da1b7970bfcdf1ed2e1a921b5e22bde13fb67059[m
+Author: Kei <kei.okada@gmail.com>
+Date:   Thu Apr 9 16:27:04 2026 +0900
+
+    update .travis to 0.5.27
+
+[33mcommit 6a285281a190e1cd429402e458e13447219da9ef[m
+Merge: 245addd6 2ad04b71
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Jan 9 10:31:47 2024 +0900
+
+    Merge pull request #1400 from mqcmd196/PR/cleanup_pr2_610_rosinstall
+    
+    [jsk_2013_04_pr2_610] clean up rosinstall because everything is released
+
+[33mcommit 2ad04b7102d502d83f7cdf60d7dcceb5984ce896[m
+Author: Yoshiki Obinata <mqcmd196@hotmail.co.jp>
+Date:   Mon Jan 8 18:48:32 2024 +0900
+
+    [jsk_2013_04_pr2_610] clean up rosinstall because everything is released
+
+[33mcommit 245addd64135a5e37e74559b64682e32fadd1490[m
+Merge: 1cf5f6c6 2b932471
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jan 4 18:00:16 2024 +0900
+
+    Merge pull request #1391 from tkmtnt7000/PR-fix-map-frame-id-noetic
+    
+    [Bugfix] [jsk_maps] Remove a slash from the first character of frame_id because map does not adjust map frame_id in noetic.
+
+[33mcommit 1cf5f6c615c5be82e9e485ca3db21e4395f097d9[m
+Merge: be414496 e05a4146
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jan 4 18:00:05 2024 +0900
+
+    Merge pull request #1399 from mqcmd196/map_viz_rviz
+    
+    add launch rviz option in start_map_eng2.launch
+
+[33mcommit e05a4146f03bdbdc63a4dac3c1f313ab90e0f6aa[m
+Author: Yoshiki Obinata <mqcmd196@hotmail.co.jp>
+Date:   Thu Jan 4 15:41:55 2024 +0900
+
+    add launch rviz option in start_map_eng2.launch
+
+[33mcommit be414496eb25924f7beefb13ce908c317b028c82[m
+Merge: 34e3ccbc 85a066f8
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Dec 5 10:53:41 2023 +0900
+
+    Merge pull request #1366 from knorth55/develop/pr2
+    
+    [WIP] Merge develop/pr2 branch
+
+[33mcommit 85a066f8ecb9b7b0b620e96f1eb4178f936cd803[m
+Merge: 2f5ce6c7 34e3ccbc
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Dec 5 10:33:08 2023 +0900
+
+    Merge branch 'master' into develop/pr2
+
+[33mcommit 34e3ccbca011c708836c1624b6bbe6806f1d0bcd[m
+Merge: ab0360b5 69518a11
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Dec 5 10:30:45 2023 +0900
+
+    Merge pull request #1398 from k-okada/fix_ci_20231128
+    
+    re-install apt keys
+
+[33mcommit 69518a1109b00be5e1d577568d8d34b975c88498[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Nov 30 22:21:40 2023 +0900
+
+    add .travis.rosinstall.noetic, until jsk_planning is released
+
+[33mcommit 7171f7dc1b7f273539cda08888b9a1f99d910fc6[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Nov 30 22:17:47 2023 +0900
+
+    2to3 -w -f except
+
+[33mcommit 03a05b26d631f3303f36e54450d7e3a116516918[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Nov 30 22:17:17 2023 +0900
+
+    2to3 -w -f print
+
+[33mcommit 7452fe67e5785b48eb8155ca108e7b17a1c0df2a[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Nov 30 17:19:20 2023 +0900
+
+    [noetic] use simple boundingbox for :gripper :link, to avoid 'error: float vector expected in (convex-hull-3d ...'
+
+[33mcommit e54a6fd367f3d04898378a5e1537c3394f6f7b18[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Nov 28 13:38:30 2023 +0900
+
+    re-install apt keys
+
+[33mcommit 2f5ce6c7ff7f2087ebc7392cb0ebe33587ff1768[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Mar 27 00:10:00 2023 +0900
+
+    stop snap_map_icp for detect cans demo
+
+[33mcommit 2b6de796a83ba7136abc59b1b06f16deb52b8400[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Sun Mar 26 00:00:51 2023 +0900
+
+    update rwt_teleop html for readability
+
+[33mcommit ab0360b5580e77ca70006ce505497894fe4ac0d2[m
+Merge: 429a1c14 f8cfc757
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Nov 30 09:54:49 2023 +0900
+
+    Merge pull request #1360 from knorth55/update-610-map
+    
+    [jsk_maps] update eng8 610 map
+
+[33mcommit 429a1c14e30df6bd2cb1b819b8b9b63b32d505fa[m
+Merge: eafe654a d3b0841e
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Nov 28 13:23:12 2023 +0900
+
+    Merge pull request #1371 from knorth55/jsk-maps-start-map-empty-world
+    
+    [jsk_maps] rename start_empty_map.launch and standardize as other map launch
+
+[33mcommit eafe654add37932abbbb93da3b52223e202530be[m
+Merge: def425a0 cce163b7
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Nov 28 12:45:42 2023 +0900
+
+    Merge pull request #1367 from knorth55/remove-roseus-deps
+    
+    remove roseus find_package in welcome_to_jsk_fetch
+
+[33mcommit def425a0886ef6b6cab28da0b80a683bd57b5084[m
+Merge: 088b186e 0784118a
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Nov 28 12:42:45 2023 +0900
+
+    Merge pull request #1368 from knorth55/rwt-teleop-jquery-path
+    
+    [rwt_teleop] fix jquery path for rwt_teleop
+
+[33mcommit 2b9324714ce709ae5642f94506e54f6568264cd3[m
+Author: Naoto Tsukamoto <naototukka0413@gmail.com>
+Date:   Tue Oct 24 17:48:16 2023 +0900
+
+    [jsk_maps] Avoid [ WARN] [1698137252.854427175] [/rviz_1698137231719434056]: [Invalid argument /world passed to canTransform argument source_frame in tf2 frame_ids cannot start with a '/' like:
+
+[33mcommit b5296f25c68d40f8acdd7b2a7fc0c22f2d4a7044[m
+Author: Naoto Tsukamoto <naototukka0413@gmail.com>
+Date:   Tue Oct 24 16:19:35 2023 +0900
+
+    [jsk_maps] Remove the first character of slash because noetic client map does not adjust map frame_id
+
+[33mcommit 088b186ea8d02ebda8fee2dc411135f8fd813be1[m
+Merge: 0bf21069 0dbb07f6
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Sep 29 15:11:01 2023 +0900
+
+    Merge pull request #1389 from sktometometo/PR/fix-fetch-dock-position
+    
+    [jsk_maps] Fix fetch_dock_position
+
+[33mcommit 0bf2106980e024773747a924805443615a3e5532[m
+Merge: 52560713 20013688
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Sep 29 15:10:29 2023 +0900
+
+    Merge pull request #1361 from k-okada/publish_scene
+    
+    jsk_maps: add publish_scene.l
+
+[33mcommit 0dbb07f6e7d6b8228f8fb05b4f22dcfedcf830fb[m
+Author: Koki Shinjo <sktometometo@gmail.com>
+Date:   Thu Sep 28 15:20:14 2023 +0900
+
+    [jsk_maps] Fix fetch_dock_position
+
+[33mcommit 525607131711ad9ad1420d7b05e458408a9b70af[m
+Merge: 052341e2 ad2e55a5
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Mar 15 14:07:12 2023 +0900
+
+    Merge pull request #1365 from MiyabiTane/jsk_2022_08_miraikan_demo
+    
+    [WIP] add jsk_2022_08_miraikan_demo
+
+[33mcommit 052341e238a6f2b0e96b3658a624477272bbf541[m
+Merge: 74a2c312 704f236c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Mon Feb 13 23:53:02 2023 +0900
+
+    Merge pull request #1386 from 708yamaguchi/fix-irt-readme
+
+[33mcommit 704f236c909eac11753ad353c575718aeaf60041[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Feb 13 21:22:18 2023 +0900
+
+    [jsk_2013_04_pr2_610] Fix installation README
+
+[33mcommit 74a2c31203af453150a1ea9d159ff5b76dd35179[m
+Merge: 59165664 1a345424
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Nov 24 13:21:23 2022 +0900
+
+    Merge pull request #1381 from knorth55/eng2-map-update
+    
+    [jsk_maps] update eng2 spots
+
+[33mcommit 1a345424a8a5c1ce8288297426a98b822432802d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Nov 22 17:39:36 2022 +0900
+
+    update eng2 spots
+
+[33mcommit 582c950399dd1829b308920f2c5bfc8de440021e[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Nov 22 17:09:27 2022 +0900
+
+    add room73b2-base spot
+
+[33mcommit ad2e55a58a3e864e7700e2b913ce58962b02556b[m
+Merge: 58c1de96 4968527e
+Author: Miyabi Tanemoto <miyabitane@yahoo.co.jp>
+Date:   Tue Nov 22 17:19:16 2022 +0900
+
+    Merge pull request #1 from kochigami/add-contributors-to-readme
+    
+    [jsk_2022_08_miraikan_demo] update README
+
+[33mcommit fb6d421d69beba530deccf47307d6c02dd21f411[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Nov 22 16:57:03 2022 +0900
+
+    fix z in eng2 scene
+
+[33mcommit 4968527efabac426266c14a1e71a52356b2a7715[m
+Author: Kanae Kochigami <kochigami@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Tue Nov 22 16:23:56 2022 +0900
+
+    add contributors
+
+[33mcommit 4ad34c74f9bd1ce712dddcad46ed6c8e15a540f8[m
+Author: Kanae Kochigami <kochigami@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Sat Nov 19 11:34:18 2022 +0900
+
+    added README images
+
+[33mcommit a21ed026e379fae82a08e332caa0b3f8ddf652d6[m
+Author: Kanae Kochigami <kochigami@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Thu Nov 17 15:17:56 2022 +0900
+
+    delete duplicated contents
+
+[33mcommit 82805f61c02741549cefb47f5e6ab59532e9fc0c[m
+Author: Kanae Kochigami <kochigami@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Fri Nov 11 13:33:39 2022 +0900
+
+    update README sentences
+
+[33mcommit 58c1de96177b6b47cf0c30cbb3040a7f46a8c5cc[m
+Author: MiyabiTane <miyabitane@yahoo.co.jp>
+Date:   Fri Nov 11 14:11:02 2022 +0900
+
+    add eyebrows_server
+
+[33mcommit 591656641c2aa8f488388d1a963bad839224f734[m
+Merge: 5b72d25d 6b67a37f
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Nov 11 09:58:09 2022 +0900
+
+    Merge pull request #1374 from knorth55/pr2-fridge-smach-demo
+    
+    [detect_cans_in_fridge_201202] refactor smach version of  fridge demo
+
+[33mcommit 6b67a37f84c30f9a81acc99e45af656062fc984e[m
+Author: Naoto Tsukamoto <naototukka0413@gmail.com>
+Date:   Mon Oct 24 14:02:28 2022 +0900
+
+    add topic related to smach to rosbag
+
+[33mcommit c65711fb9075a153927b11fcced7e900897f10c6[m
+Author: JSK PR2 Users <pr2@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Mon Oct 31 19:58:28 2022 +0900
+
+    load fridge-demo file only when suceeded
+
+[33mcommit 9b905bcc5ac06f0daf27aa5c53d8080d260c2355[m
+Author: JSK PR2 Users <pr2@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Mon Oct 31 19:57:49 2022 +0900
+
+    use eng2-7f-scene for faster require
+
+[33mcommit 884e90f471c4e476dd676caadd6bdfb940808102[m
+Author: JSK PR2 Users <pr2@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Mon Oct 31 18:47:38 2022 +0900
+
+    add inflation-loose for fridge demo
+
+[33mcommit f838963b1bd2f3ab9456fa00f47fc4f45929fbc9[m
+Author: JSK PR2 Users <pr2@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Mon Oct 31 18:30:57 2022 +0900
+
+    move to hand-over-can from move-to-initial-pose
+
+[33mcommit 19585eae6297e6d8a16662541b8ca86735e3a24d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Oct 21 23:51:12 2022 +0900
+
+    separate hand-over from move-to
+
+[33mcommit 669597b5cc5444ae79ce619d17b75fadc16b5315[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Oct 21 20:13:19 2022 +0900
+
+    add finish and finish-failure state for smach_to_mail
+
+[33mcommit f06ac1e18f706e2b13e35148548c7c89c38d1c74[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Oct 21 00:16:48 2022 +0900
+
+    use smach for pick_object app
+
+[33mcommit 746ce51a0b4af1d5148285a1e74df30640094247[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Oct 21 00:12:03 2022 +0900
+
+    rewrite smach of pr2 fridge demo
+
+[33mcommit 4c6de6ad964519f7b6af830ca3c6a5abe392cd5e[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Oct 21 00:11:54 2022 +0900
+
+    comment out unused lines
+
+[33mcommit 9143e7eb82fe2495399f249fe9e855ec95086bfd[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Oct 20 23:24:14 2022 +0900
+
+    move async euslisp codes to one directory
+
+[33mcommit 2f4e1280a490b5b720d83159dce39b2665dca7f4[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Oct 20 23:23:49 2022 +0900
+
+    rename fridge_demo to fridge_demo_async
+
+[33mcommit 4a4af5ea94e453b717d933cb938be548b4d1d2d6[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Oct 20 19:00:26 2022 +0900
+
+    use torso when reaching to can
+
+[33mcommit 5b72d25d237a076059ec205a86710837a7ab920d[m
+Merge: d39f3ac0 8e2ae94f
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Oct 28 09:43:49 2022 +0900
+
+    Merge pull request #1376 from nakane11/map-readme
+    
+    [jsk_maps] Fix improper indentations in README
+
+[33mcommit 8e2ae94f9f3040e6b11a96442cc9dae8e1463bce[m
+Author: Aoi Nakane <nakane@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Thu Oct 27 23:50:44 2022 +0900
+
+    [jsk_maps] Fix improper indentations in README
+
+[33mcommit d39f3ac0785f0caabf60f97f5458c3f6ddc1af1d[m
+Merge: 244be9df 01cba46c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Sun Oct 23 18:19:55 2022 +0900
+
+    Merge pull request #1370 from k-okada/fix_ga
+    
+    specify full version of actions/Checkout for github
+
+[33mcommit 01cba46cc7155f1466c3c83a121af51535b07da9[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Mon Oct 17 21:11:36 2022 +0900
+
+    specify python version and system path when running gen_reconfigure_msg.py
+
+[33mcommit d3b0841ec1ef6bc8d1b99edf434cbdc1de9aee09[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Oct 18 14:57:40 2022 +0900
+
+    add link to keep backward compatibility
+
+[33mcommit 38002e60830a9f821cd3b10451ec5598c73b4127[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Oct 18 14:57:00 2022 +0900
+
+    rename start_empty_map.launch and standardize as other map launch
+
+[33mcommit da2fc967ef34b5098d17642b782200ec68c82280[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Mon Oct 17 13:48:14 2022 +0900
+
+    install python3-rospkg manually
+
+[33mcommit d5b739035881ad4890d4adf1ba81f39340c89d06[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Mon Oct 17 12:59:20 2022 +0900
+
+    drc_task_common does not requires jsk_calibration
+
+[33mcommit e32ca4ba705f3dcdc99c86c652cfa0b77c4ffedd[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Sat Oct 15 00:09:00 2022 +0900
+
+    remove pr2eus/pddl_planner/jsk_ik_server/jsk_calibrarion from find_package(), because they do not have msg/srv file
+
+[33mcommit 4bea8f6ebcf867cded2178945e07019c1c1d1450[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Oct 14 21:39:56 2022 +0900
+
+    .github/workflow/config.yml: do not start xserver on 14.04
+
+[33mcommit eb705ea6e201938e0d52ea769f04b04d193544d1[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Oct 14 21:02:05 2022 +0900
+
+    specify full version of actions/Checkout for github
+    
+    same fix as https://github.com/jsk-ros-pkg/jsk_robot/pull/1643
+
+[33mcommit 0784118a259179416cfe7dbaea9daf91da8a1400[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Oct 14 16:33:50 2022 +0900
+
+    fix jquery path for rwt_teleop
+
+[33mcommit cce163b74d92faec84490b77219d9bef72e29216[m
+Author: JSK PR2 Users <pr2@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Fri Sep 30 19:26:17 2022 +0900
+
+    remove roseus find_package in welcome_to_jsk_fetch
+
+[33mcommit 98e4108a62904848714fe067d006d355e8b9556a[m
+Author: MiyabiTane <miyabitane@yahoo.co.jp>
+Date:   Fri Aug 19 18:09:21 2022 +0900
+
+    add jsk_2022_08_miraikan_demo
+
+[33mcommit 200136881f3300ba1a7cb6a5da246a4da99f90b0[m
+Merge: 2f83e4f6 6ba80334
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jul 6 14:02:39 2022 +0900
+
+    Merge pull request #115 from tkmtnt7000/PR-add-pubscene-to-start-map
+    
+    [jsk_maps] Add publish_scene.l to start_map_eng2.launch to visualize eus model on rviz
+
+[33mcommit 6ba80334de537279133af61773ce3d92f1015286[m
+Author: Naoto Tsukamoto <naototukka0413@gmail.com>
+Date:   Tue Jul 5 21:51:03 2022 +0900
+
+    [jsk_maps] Add publish_scene.l to start_map_eng2.launch to visualize eus model
+
+[33mcommit 2f83e4f6b8295b6854c1a121c156c29aa9826850[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Jul 5 17:13:46 2022 +0900
+
+    udpate map_eng2.rviz to receive rviz/MarkerArray
+
+[33mcommit f04f20f0c37e0ba027b10490cf07f808b77497fb[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Jul 5 17:12:40 2022 +0900
+
+    use marker-array-msg to publish transparent object
+
+[33mcommit 82d81345822bb8129a1262084bcc3e3b96260065[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Tue Jul 5 01:05:45 2022 +0900
+
+    jsk_maps: add publish_scene.l, node to publish building model as a Marker
+
+[33mcommit f8cfc75783e8f27dc611c5885919f20c8161b012[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jun 29 16:31:47 2022 +0900
+
+    update eng8 610 map
+
+[33mcommit 244be9df1bc7b3c711900ce6adb546208e31b207[m
+Merge: bda92ed3 afd9efd6
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Jun 10 12:47:44 2022 +0900
+
+    Merge pull request #1357 from knorth55/update-fridge-demo
+    
+    [detect_cans_in_fridge_201202] update fridge demo
+
+[33mcommit bda92ed3c8e1967ee846d65edc2ccb57a17e1b57[m
+Merge: a9cfae5e 16e953a7
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Jun 10 12:46:25 2022 +0900
+
+    Merge pull request #1358 from knorth55/fix-rwt-teleop
+    
+    [rwt_teleop] fix typo in rwt_teleop.app
+
+[33mcommit a9cfae5e14bb9db298f008d50b67a173a8886975[m
+Merge: c9814e31 f8d12cc7
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Jun 10 12:45:44 2022 +0900
+
+    Merge pull request #1306 from mqcmd196/fix_readme_jskmaps_master
+    
+    add comment at dump-map-info
+
+[33mcommit c9814e315a6909f15969b9deb023728c307c441a[m
+Merge: 82f28af1 c7c43217
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Jun 10 12:45:06 2022 +0900
+
+    Merge pull request #1353 from knorth55/opencv-header-fix
+    
+    [elevator_move_base_pr2] fix opencv for opencv4
+
+[33mcommit f8d12cc76b1f0049df1d131661f428e587647702[m
+Merge: b5c61f1a 82f28af1
+Author: Yoshiki Obinata <27789460+mqcmd196@users.noreply.github.com>
+Date:   Thu Jun 9 23:09:01 2022 +0900
+
+    Merge branch 'master' into fix_readme_jskmaps_master
+
+[33mcommit c7c43217d03a38ea78fc92bae7a68f46a901afd1[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Jun 9 23:08:30 2022 +0900
+
+    use macro for noetic to avoid build error
+
+[33mcommit efcb5d3c99ab30a514ca89e2ccade5025aafdf01[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue May 24 15:07:55 2022 +0900
+
+    use cv::Scalar instead of CV_RGB
+
+[33mcommit 1c203e98ecd32befd22a1aaa63427010b4b062fb[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue May 24 15:07:27 2022 +0900
+
+    fix header for opencv4
+
+[33mcommit 16e953a70ed954c953bb3904e033425996aa9347[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Jun 9 22:51:45 2022 +0900
+
+    fix typo in rwt_teleop.app
+
+[33mcommit afd9efd68f3bb4ae9e33fc674b3e1678bdb8e2d1[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri May 13 02:02:56 2022 +0900
+
+    return nil when pick_object is denied
+
+[33mcommit dfd7cb6df1af74d0f91be05c54f838ebc3814ca9[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri May 13 01:41:05 2022 +0900
+
+    fix edgetpu fps
+
+[33mcommit 9b61feda5c55c0deb135705b006237d10c213425[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri May 13 01:23:37 2022 +0900
+
+    fix BGR and upload result in pick_object app
+
+[33mcommit e1c59ae84a385c526f8d7bda94a3f9b067c2a925[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu May 12 21:48:02 2022 +0900
+
+    set tuckarm for :rarm in pick_object.l
+
+[33mcommit 8b1b220c3912c1daf272037535bd048c6df28f09[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu May 12 21:47:44 2022 +0900
+
+    add tuckarm key in hand-over motion
+
+[33mcommit f38ee5f42404c53b37849266c4293a78796484e4[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Sep 29 15:16:33 2021 +0900
+
+    do not use machine tag
+
+[33mcommit 1d150decad19049bd28d46bebd8a8e3ef04cad1a[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Sat Sep 25 23:21:32 2021 +0900
+
+    launch audio_video_recorder in c2
+
+[33mcommit e8cce405f63b2d2fca648c4912cf2a828ee165fb[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Sat Sep 25 00:20:14 2021 +0900
+
+    set default georgia
+
+[33mcommit b3e2b84ab44b1c200edcee40c3c7048c14f9784b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Sep 24 23:46:15 2021 +0900
+
+    remove roseus in cmake for avoid build failure
+
+[33mcommit 5c570f42f9f3cb36dfee49a8fa6632c9f8ee2698[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Dec 10 18:59:41 2020 +0900
+
+    record video with audio in pick_object app
+
+[33mcommit de105e9d1997c95257058c6ab2960318474f0325[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 22 22:20:31 2020 +0900
+
+    set use-torso nil for pick_object
+
+[33mcommit e485d422efc8ef9be87f02e89688aa856fb2bed9[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 23:14:38 2020 +0900
+
+    record audio in rosbag
+
+[33mcommit ad0d74ff644a376cf7d2caacce7bb4616b84717d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 18:34:03 2020 +0900
+
+    do pick_object demo with base movement
+
+[33mcommit fb4a575c38f0746eeaaea669450e7601213b24f6[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 18:27:06 2020 +0900
+
+    add use-base arg in detect_cans_in_fridge_201202 demo
+
+[33mcommit 769e5d556c8e5fb3150e936b87b8aaabdc3b420e[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 18:23:30 2020 +0900
+
+    move-forward-larm for larm
+
+[33mcommit 792655f643a74f5d46568a5f74c510712d90db04[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 17:46:55 2020 +0900
+
+    use default tuckarm pose
+
+[33mcommit 16c4b88483a98fa9d5ac78fa07fbb8af39d19abd[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 17:46:32 2020 +0900
+
+    refactor motion after opening the fridge door
+
+[33mcommit 8ebde3af6750f0062be11419ad741dfe2febc772[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 16:37:22 2020 +0900
+
+    if use-base update pr2 world pos
+
+[33mcommit 520fd321f2e7573d7f14aa81770988d49b286833[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 16:21:43 2020 +0900
+
+    add use-base arg in open-fridge-door
+
+[33mcommit 9e2a0c1e0c744b5cdc70b3604ad5091d25c33779[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 1 16:14:24 2020 +0900
+
+    fix use-base for open-fridge-door
+
+[33mcommit b6cebab8a7479536f4228b0b98b67f868f4a58fb[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jun 30 12:15:19 2020 +0900
+
+    add use-base option for move-fridge-traj
+
+[33mcommit bdd1b56fcc3c2bd53666a673d04f86a22e3ac96d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Jun 19 19:41:16 2020 +0900
+
+    add plugins in pick_object and pr2_fridge_demo
+
+[33mcommit aff0995b17c29146ef7e94965ae14afc05f021c7[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Jun 19 19:06:45 2020 +0900
+
+    use run-exit in pr2_fridge_main.l
+
+[33mcommit 26ae767dde9d49719a6560c23875c9a813179541[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Jun 19 19:01:11 2020 +0900
+
+    return t when demo is succeeded
+
+[33mcommit 82f28af1c1d0265159ada950e3d15a4a517e06f1[m
+Merge: f76be05e 541ecc58
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 21:21:28 2022 +0900
+
+    Merge pull request #1288 from knorth55/update-readme
+    
+    [detect_cans_in_fridge_201202] update readme
+
+[33mcommit f76be05e02b77e5d6c374906b4a61228e745b179[m
+Merge: 0025468f d69e3800
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 21:21:07 2022 +0900
+
+    Merge pull request #1344 from Kanazawanaoaki/update-73b2-map-20210823
+    
+    [jsk_maps] update 73B2 kitchen map
+
+[33mcommit 0025468f1f2455c77bc166d935ef106cafd59d60[m
+Merge: d3bc292d ba8a253b
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 21:20:07 2022 +0900
+
+    Merge pull request #1337 from knorth55/rwt-teleop
+    
+    add rwt_teleop
+
+[33mcommit d3bc292d7927ba92cd8eda658f9f62482ed67f23[m
+Merge: db0cd65d 6f49bcc6
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 21:19:27 2022 +0900
+
+    Merge pull request #1350 from 708yamaguchi/add-enshu-room
+    
+    Add enshu room to eng2 1f map
+
+[33mcommit db0cd65db119f70564f3678048e30a05468b8fc2[m
+Merge: 78bafd75 cc7da913
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 21:19:08 2022 +0900
+
+    Merge pull request #1352 from iory/fix-map-frame-id
+    
+    [jsk_maps] Frame id cannot start with a '/' in tf2
+
+[33mcommit 78bafd75821ab28c4324fe77a5c8a4c85e6337eb[m
+Merge: e7db8e6c ada44f52
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 21:17:51 2022 +0900
+
+    Merge pull request #1354 from 708yamaguchi/welcome-to-jsk-fetch
+    
+    Update welcome_to_jsk_fetch
+
+[33mcommit 541ecc588978f766d749ee5efb9b88068374770b[m
+Merge: 5b69ee6c e7db8e6c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:13:47 2022 +0900
+
+    Merge branch 'master' into update-readme
+
+[33mcommit ba8a253bdb5fb51361b45f3a0046a11637e71a5a[m
+Merge: da2dae3f e7db8e6c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:13:35 2022 +0900
+
+    Merge branch 'master' into rwt-teleop
+
+[33mcommit d69e3800927bbf60cae901c9c11975dcb5244cd3[m
+Merge: b8bb5b36 e7db8e6c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:13:24 2022 +0900
+
+    Merge branch 'master' into update-73b2-map-20210823
+
+[33mcommit 6f49bcc6fde09eeb2eff30626f1ff43538959dc9[m
+Merge: 6f6688e6 e7db8e6c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:12:52 2022 +0900
+
+    Merge branch 'master' into add-enshu-room
+
+[33mcommit cc7da913b30fcbc0374c5f00058929288e36faa8[m
+Merge: 9a8776d5 e7db8e6c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:12:44 2022 +0900
+
+    Merge branch 'master' into fix-map-frame-id
+
+[33mcommit ada44f52316059113b8b5ea06d4a509c9b7e795a[m
+Merge: 658d2a4e e7db8e6c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:12:31 2022 +0900
+
+    Merge branch 'master' into welcome-to-jsk-fetch
+
+[33mcommit e7db8e6ce02e801c676dc4745f3cd23e293f5254[m
+Merge: 15f860c1 fb3e7e85
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 20:12:18 2022 +0900
+
+    Merge pull request #1356 from k-okada/fix_ci
+    
+    remove Install latest git and work around permission issue
+
+[33mcommit fb3e7e85d0b8bb35f27f615c23b72562bd32893e[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 19:25:47 2022 +0900
+
+    rm /etc/apt/sources.list.d/ubuntu-esm-infra-trusty.list to fix
+    ```
+    Err https://esm.ubuntu.com trusty-infra-security/main amd64 Packages
+      gnutls_handshake() failed: Handshake failed
+    ```
+
+[33mcommit b8bb5b36b19ca0e1bd648425b22003f9cd0f1b67[m
+Merge: 48a5397b 15f860c1
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 18:23:54 2022 +0900
+
+    Merge branch 'master' into update-73b2-map-20210823
+
+[33mcommit da2dae3f617363b31df7c927f839516f7b6d9e82[m
+Merge: f7a5c37e 15f860c1
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 16:52:49 2022 +0900
+
+    Merge branch 'master' into rwt-teleop
+
+[33mcommit 6f6688e6df10b7e697397db1d4f57f0bda009e81[m
+Merge: 28b03945 15f860c1
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 16:52:14 2022 +0900
+
+    Merge branch 'master' into add-enshu-room
+
+[33mcommit 9a8776d56da4ff8bf5307bfbc3df398c12ef6325[m
+Merge: 46b56770 15f860c1
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 16:52:01 2022 +0900
+
+    Merge branch 'master' into fix-map-frame-id
+
+[33mcommit 658d2a4e76b6f7f89b18dcba85310a9a9e56b9e8[m
+Merge: e153077f 15f860c1
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 16:51:29 2022 +0900
+
+    Merge branch 'master' into welcome-to-jsk-fetch
+
+[33mcommit 15f860c1123f6db97a9f6759f653785832816989[m
+Merge: 1e5dc4d8 dc950a91
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 16:51:13 2022 +0900
+
+    Merge pull request #1355 from k-okada/fix_ci
+    
+    update jsk_travis to 0.5.25
+
+[33mcommit dc950a9101e017eeadd1c41adad4ffe3d0d67c4f[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 14:40:19 2022 +0900
+
+    run GA only master branch
+
+[33mcommit f5897af352303ac7f15dd1cf314fc3ffb8890634[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 11:56:46 2022 +0900
+
+    add tset to install jsk_fetch.rosinstall.melodic
+
+[33mcommit 0233ef47c8aff4ff1f9ff16c093f65caec8d84d3[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 11:55:43 2022 +0900
+
+    skip install test for indigo
+
+[33mcommit 5972c7347402204f574e98c8a7f94f877e9bd8fa[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 10:52:46 2022 +0900
+
+    update jsk_fetch.rosinstall directory, due to https://github.com/jsk-ros-pkg/jsk_robot/pull/1148
+
+[33mcommit 17cccd3f14ea05ff7aad0430042986f65f950894[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 10:48:18 2022 +0900
+
+    set noetic as continue-on-error: true, instead of allow_failure
+
+[33mcommit 6f685a80b66eb85bc83b0583b63c00168e7d31a7[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 9 10:19:57 2022 +0900
+
+    add TEST_ROBOT
+
+[33mcommit 87b4df3d9a3e4eb1489fa6e117e8418dd9203e4b[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 22:38:42 2022 +0900
+
+    use sudo -E for add-apt-repository
+
+[33mcommit fcc621cd571497ee6773ca198f3377cd6a8f1150[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 20:21:18 2022 +0900
+
+    install dummy julius deb, because it is too large and takes long time, see https://github.com/jsk-ros-pkg/jsk_3rdparty/issues/118
+
+[33mcommit 6cc5feb735dad5e2017a719c4d8f5a8f59acbff9[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 18:37:32 2022 +0900
+
+    jsk_2013_04_pr2_610/test: add test-demo-plan-indigo.test, indigo need planner_option with &quot;
+
+[33mcommit fee6e38852b6e30a7ec5f708ca56367a1fa0d41f[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 18:31:19 2022 +0900
+
+    jsk_2013_04_pr2_610/test/test-demo-plan.l : not sure why but push-chair did not called
+
+[33mcommit f72887874bc0e408d8b32c0396f18fdb03ec0ba0[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 18:30:47 2022 +0900
+
+    jsk_2013_04_pr2_610/test/test-demo-plan.l : check all action called at least 1 time
+
+[33mcommit 086b826da46b87b9fe21005a5058a9e8f976b527[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 18:14:07 2022 +0900
+
+    jsk_2013_04_pr2_610/test/test-demo-plan.test: add exit_on_finish when calls task_compiler/launch/execute-pddl.launch
+
+[33mcommit bdb327741dee715c8140f9fdb2f64a29d15d33f9[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 16:31:36 2022 +0900
+
+    jsk_2013_04_pr2_610/test/test-demo-plan.test: &;quot did not work on melodic
+
+[33mcommit 84d5a987791cdc920257fb3d186e3149d3aa5b78[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 16:07:20 2022 +0900
+
+    elevator_move_base_pr2/CMakeLists.txt: check if eusmodel_detection_elevator-panels-eng2.launch exists before starting test/test-button-light.launch
+
+[33mcommit dd3082606abb48c8e3f1fda1585e7d85c5fc0d55[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Wed Jun 8 11:07:21 2022 +0900
+
+    https://github.com/jsk-ros-pkg/jsk_demos/pull/1150 changed config location, but forget to add cmake file
+
+[33mcommit 7bb59216a113f210eddd892e870c8321b8128ad8[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Jun 7 20:13:38 2022 +0900
+
+    add Github Action
+
+[33mcommit e153077fd52bd0a670065365cfcf50f9c6771558[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Tue Jun 7 21:10:33 2022 +0900
+
+    [welcome_to_jsk_fetch] Remove debug print
+
+[33mcommit e7acb628daf58e4e8fe564d4915fce035953e09b[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Jun 7 18:28:46 2022 +0900
+
+    update jsk_travis to 0.5.25
+    
+    ```
+    Downloading/unpacking dlib
+      Cannot fetch index base URL https://pypi.python.org/simple/
+      Could not find any downloads that satisfy the requirement dlib
+    Cleaning up...
+    No distributions at all found for dlib
+    Storing debug log for failure in /root/.pip/pip.log
+    The command '/bin/sh -c pip install -U dlib' returned a non-zero code: 1
+    + set +x
+    ```
+    https://app.travis-ci.com/github/jsk-ros-pkg/jsk_demos/jobs/572664677
+
+[33mcommit bcebdb63b1d1945ffc6c5c022fb4c99060fba9e4[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 15:56:40 2022 +0900
+
+    [welcome_to_jsk_fetch] Update README.md about RViz on the fetch's back monitor
+
+[33mcommit b6bdd741788d1a1cf26681e3b660f28ea97ca775[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 15:54:02 2022 +0900
+
+    [welcome_to_jsk_fetch] Launch rviz by default
+
+[33mcommit f4d68a84dc609c2b96eab0b0266e54d5dfd804d8[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Tue Jun 7 16:25:49 2022 +0900
+
+    [welcome_to_jsk_fetch] Remove morphology, which is unreleased
+
+[33mcommit d5557fd824d7434785559bcb4914e9d4a21ea9d6[m
+Merge: fd1626ef 0dc33720
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 19:16:59 2022 +0900
+
+    Merge pull request #7 from iory/welcome-to-jsk-fetch
+
+[33mcommit 0dc337200615842b506db9fb5ba655e4b8774b8c[m
+Merge: cd04a824 03c60ec6
+Author: Iori Yanokura <ab.ioryz@gmail.com>
+Date:   Mon Jun 6 15:26:19 2022 +0900
+
+    Merge pull request #3 from 708yamaguchi/add-record-option
+    
+    [welcome_to_jsk_fetch] Add rosbag record option to guide.launch
+
+[33mcommit 03c60ec6259fdc9171d64cd6ec159fa089f44abe[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 15:17:06 2022 +0900
+
+    [welcome_to_jsk_fetch] Update README about rosinstall
+
+[33mcommit 63b6cc6251c1357261b298d265282b59612f601a[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 15:12:49 2022 +0900
+
+    [welcome_to_jsk_fetch] Add rosinstall
+
+[33mcommit 79d891a53e0a2b67921389af363a6f1210071276[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 15:11:34 2022 +0900
+
+    [welcome_to_jsk_fetch] Update README about rosbag
+
+[33mcommit d7e9e603c208d1d6846518aa129b9f1168cd6180[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Mon Jun 6 15:07:45 2022 +0900
+
+    [welcome_to_jsk_fetch] Add rosbag record option to guide.launch
+
+[33mcommit cd04a824454f100c0bdd194cf487ee00e67149a1[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Mon Jun 6 11:20:48 2022 +0900
+
+    [welcome_to_jsk_fetch] Loose inflation radius for rainy day.
+
+[33mcommit 35d91f2c46cb12d8f933c48c10a2ff8f1c24b318[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 20:19:51 2022 +0900
+
+    [welcome_to_jsk_fetch] Move head
+
+[33mcommit a556093a22d9f882391ad9ff7c9ff4bf3cce42d2[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 20:14:59 2022 +0900
+
+    [welcome_to_jsk_fetch] Don't move head on use people case
+
+[33mcommit 3dc04a85533e8ec120b609aaef71df2afa5d2f72[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 20:12:33 2022 +0900
+
+    [welcome_to_jsk_fetch] Speak when arrived
+
+[33mcommit 1338aa1c92ecd971336cfccb26067a9aa7a955a8[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 20:02:47 2022 +0900
+
+    [welcome_to_jsk_fetch] Fixed bug
+
+[33mcommit aeae40da05674dbc7c02255b6284e609ec22cf8c[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 19:44:47 2022 +0900
+
+    [welcome_to_jsk_fetch] Send move-base-goal if aborted
+
+[33mcommit b71d8e29b4b0164b047e8fd9d73591676fba7322[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 19:14:14 2022 +0900
+
+    [welcome_to_jsk_fetch] Add stop words
+
+[33mcommit 8dc199d6f7413bc512e59785ef402e8844aa2b18[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 19:05:01 2022 +0900
+
+    [welcome_to_jsk_fetch] Add speech recognition result in move-to-wait loop
+
+[33mcommit 6ff5c50690ff2a505ad96b61f0fc63edd3d3aa9c[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 18:47:07 2022 +0900
+
+    [welcome_to_jsk_fetch] Set ret value
+
+[33mcommit 071afa4cec9f7caa6f3004c492bd5a929bc0feba[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 18:43:47 2022 +0900
+
+    [welcome_to_jsk_fetch] Modified move-to-wait
+
+[33mcommit ad6424c61214076ac67eb3e4a800f3bd657023cc[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 18:32:12 2022 +0900
+
+    [welcome_to_jsk_fetch] Create :move-to-wait-once
+
+[33mcommit d7f3eaf57f6416beea060ca0c348e2d4b7c6bf73[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 18:08:40 2022 +0900
+
+    [welcome_to_jsk_fetch] Add fetch-interface-utils for move-to-wait modification
+
+[33mcommit 6948751e3aace7238ca424890adaf647e47364a1[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 17:18:38 2022 +0900
+
+    [welcome_to_jsk_fetch] Make euslisp program required
+
+[33mcommit 02e2ce7a1324dad69b3bdd83677466ae88270802[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 17:18:25 2022 +0900
+
+    [welcome_to_jsk_fetch] Speak guide announce
+
+[33mcommit 75243ef8045bdcb647e022d4254777ae3aaa39f9[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:52:38 2022 +0900
+
+    [welcome_to_jsk_fetch] Enable people pose detection
+
+[33mcommit 685adab3642eb004b23a326392a79377d06fe662[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:50:57 2022 +0900
+
+    [welcome_to_jsk_fetch] Loop
+
+[33mcommit aa4dd9dfd08fbdd8f57183404ae87301f24d8667[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:49:14 2022 +0900
+
+    [welcome_to_jsk_fetch] Fixed typo funccall to funcall
+
+[33mcommit ef7be9ca3f8faeb1c3d71d343abb250ab60f0f29[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:48:24 2022 +0900
+
+    [welcome_to_jsk_fetch] Use people-pose-detection
+
+[33mcommit e435efc37c1893513fb87d3c584bf6e4864d51e2[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:43:01 2022 +0900
+
+    [welcome_to_jsk_fetch] Add one-shot-subscriber with condition
+
+[33mcommit 5ef017cdf9a4f54674b2a2a3078b6c5d08074867[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:27:18 2022 +0900
+
+    [welcome_to_jsk_fetch] Add people pose aggregator
+
+[33mcommit e3b5205df7aa8e3c7de9256e34acfb2f78cbd523[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:06:34 2022 +0900
+
+    [welcome_to_jsk_fetch] Filter 0.0 poses
+
+[33mcommit 136c7b1f475372a2d7a8153e5556cd1e86032b2e[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 16:03:53 2022 +0900
+
+    [welcome_to_jsk_fetch] Add poses publisher
+
+[33mcommit 65c916e30c4cd4ab5696b1bcbd173bf96736d105[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 15:55:39 2022 +0900
+
+    [welcome_to_jsk_fetch] Add depth filter
+
+[33mcommit 1ccebf09df330e6cbec5dfde1ca6e7ed2dcd48b7[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 15:49:28 2022 +0900
+
+    [welcome_to_jsk_fetch] Add people detection
+
+[33mcommit 6df2d29c418d15cee565783d3429eaed352ce090[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 15:27:44 2022 +0900
+
+    [welcome_to_jsk_fetch] Add reset-pose at first
+
+[33mcommit b6656d34172eb21bffa916f809d273872665b983[m
+Author: Aoi Nakane <nakane@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Sun Jun 5 14:43:47 2022 +0900
+
+    Add fetch pull arm
+
+[33mcommit 0b10f998a92b3efcdf320cdefe50f109075acd2c[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Sun Jun 5 14:30:39 2022 +0900
+
+    [welcome_to_jsk_fetch] Add virtual force publisher
+
+[33mcommit fd1626ef6240232e13de3001a10b5ed8c1ac3494[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Sat Jun 4 16:48:05 2022 +0900
+
+    Update README.md
+
+[33mcommit 4c4d765cedcf591f81d861f4ce7daeef570ddc78[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Sat Jun 4 15:42:05 2022 +0900
+
+    [welcome_to_jsk_fetch] Refactor welcome_to_jsk_fetch
+
+[33mcommit 46b567703539c69eeae7bd3d6dfad600ea4e6974[m
+Author: iory <ab.ioryz@gmail.com>
+Date:   Fri May 13 01:45:48 2022 +0900
+
+    [jsk_maps] Frame id cannot start with a '/' in tf2
+
+[33mcommit 28b03945f6f203006384f8088feb159bfceb89bf[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Fri Nov 26 03:07:53 2021 +0900
+
+    Add enshu room to eng2 1f map
+
+[33mcommit f7a5c37e42a5e1feb0d3ef91b5d4de595feac2dc[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Sep 29 15:16:42 2021 +0900
+
+    use decompressed topic name
+
+[33mcommit 37e9251c4e187d909c157e4505afa4190ff68c87[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Sep 29 15:16:33 2021 +0900
+
+    do not use machine tag
+
+[33mcommit 3bc6cc892737cf7c97b06be58cca152b2c52b342[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Sat Sep 25 23:21:32 2021 +0900
+
+    launch audio_video_recorder in c2
+
+[33mcommit 263fa5e5b6369179546f363d6a68b567fd36580b[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Sat Sep 25 23:37:19 2021 +0900
+
+    change topic name to record
+
+[33mcommit a0a2f70fffe84db03802228f3cb1bb8915478902[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Sat Sep 25 20:27:13 2021 +0900
+
+    Record compressed video in rwt_teleop
+
+[33mcommit 562be52edd7be126e18016e891511276a1d84c3a[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Sep 24 21:05:57 2021 +0900
+
+    use raw topic for app plugin recorder
+
+[33mcommit c491b205ae96a35d0ba8d82c1bc4ad0324d6bbcd[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Sep 24 20:58:05 2021 +0900
+
+    use if for while loop
+
+[33mcommit 4e070196ed1ec744c5f9ec5eb66f2c15f85e39ce[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Sep 24 20:56:20 2021 +0900
+
+    use c2 for rwt_teleop screepoint
+
+[33mcommit d40b4f9c65fd21bd0ba3ecdff6d2bea907077ab2[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Thu Sep 23 00:22:48 2021 +0900
+
+    Add start/stop look-at-human button in rwt_teleop
+
+[33mcommit a9866c5f47757723c9d4fe62ae574d211136fcea[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Aug 24 19:58:26 2021 +0900
+
+    update readme
+
+[33mcommit c44b9b4bd5332d5db22006bf3cc90205b578bda7[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Aug 24 18:54:07 2021 +0900
+
+    fix typo in rwt_teleop
+
+[33mcommit 66edb9960bd9349a173c36fcbc4d4b1170181a3b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Aug 24 18:32:31 2021 +0900
+
+    fix typo in rwt_teleop.app
+
+[33mcommit c45ac7a79afd50e28f04dc43c9ae43e4f6e1c624[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Aug 24 18:13:19 2021 +0900
+
+    add app plugins in rwt_teleop
+
+[33mcommit a950aaaa4507b46c80d3b5d52751b9ff13124390[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Aug 24 18:04:40 2021 +0900
+
+    update default topic name
+
+[33mcommit 5402c538f4e321e1141549d77e2402936fbe5fd0[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Aug 24 17:44:06 2021 +0900
+
+    add www in rwt_teleop
+
+[33mcommit 48a5397be8608cb79d74c599efea547e13bff2ce[m
+Author: Kanazawanaoaki <kanazawa@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Mon Aug 23 21:54:05 2021 +0900
+
+    [jsk_maps] update 73B2 kitchen map
+
+[33mcommit 1a917da8a7fe7ec4cf8b51632d7f715ea96bc1dc[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Aug 2 21:27:15 2021 +0900
+
+    remove unused launch
+
+[33mcommit 64a85b98709a434fa619fe919f0a314e75f1c363[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Aug 2 21:12:01 2021 +0900
+
+    fix typo in rwt_teleop
+
+[33mcommit 0a002aa0732aba3097dcc182fc069b67ed8c48c6[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Aug 2 19:44:56 2021 +0900
+
+    add rwt_teleop
+
+[33mcommit 1e5dc4d8a8206922a8dfd431f3128205773d7437[m[33m ([m[1;33mtag: [m[1;33m0.0.5[m[33m)[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Sat Jul 17 20:15:59 2021 +0900
+
+    0.0.5
+
+[33mcommit abc5e4ad5d1cea84637e3625b1a0c044c4d08a39[m
+Author: Kei Okada <kei.okada@gmail.com>
+Date:   Sat Jul 17 20:13:03 2021 +0900
+
+    add CHANGELOG
+
+[33mcommit d97c44fd8d5f04ed5b8c204e850a5bcdf57742c9[m
+Merge: 530076bb 14805437
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Fri Apr 30 19:41:09 2021 +0900
+
+    Merge pull request #1335 from knorth55/update-travis
+    
+    update jsk_travis to 0.5.20
+
+[33mcommit 14805437e59772343a5811ba4bb7f1284fd1ad1d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Apr 29 15:17:25 2021 +0900
+
+    update .travis to 0.5.20
+
+[33mcommit 530076bbf0b596f238478e65ca1a6e3589227484[m
+Merge: 4066a7be ff917b76
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Sat Apr 3 17:16:48 2021 +0900
+
+    Merge pull request #1329 from knorth55/73b2-layout-change
+
+[33mcommit ff917b76f7dd90243f60ea5e0c9ed471154af392[m
+Merge: b773d1b5 4066a7be
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Sat Apr 3 10:32:38 2021 +0900
+
+    Merge branch 'master' into 73b2-layout-change
+
+[33mcommit 4066a7bee49f29d85b9704474a62c94f9d4353e3[m
+Merge: b695e203 84f16302
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Sat Apr 3 10:32:21 2021 +0900
+
+    Merge pull request #1330 from k-okada/jsk_travis_0.5.19
+    
+    update to jsk_travis 0.5.19
+
+[33mcommit 84f163029acf85a4109f2a69d5f3c1c3f502b1ae[m
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Tue Mar 30 16:18:38 2021 +0900
+
+    updaet to jsk_travis 0.5.19
+
+[33mcommit b773d1b58596799aac7390ff38562c516aa5227b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Mar 30 14:23:40 2021 +0900
+
+    add fetch dock2
+
+[33mcommit 5dc0d9563079fe933fc1e69e167513c59b7dbe38[m
+Author: Koki Shinjo <sktometometo@gmail.com>
+Date:   Mon Mar 29 21:12:30 2021 +0900
+
+    [jsk_maps] update 73B2 map
+
+[33mcommit e657650d931e8c4c581bd2fe772431231a4fe919[m
+Author: Shingo Kitagawa <shingogo.5511@gmail.com>
+Date:   Fri Mar 26 20:06:25 2021 +0900
+
+    update fetch15's dock spot
+
+[33mcommit ba2a42bbc489bccbb197ce3f94538d56571fd8f9[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Fri Nov 20 15:18:47 2020 +0900
+
+    Add dock spot for fetch1075
+
+[33mcommit b695e203209682c423da5e7360bd097625bbd374[m
+Merge: 63a91d8e dc7857a5
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Sat Nov 21 14:25:56 2020 +0900
+
+    Merge pull request #1301 from knorth55/change-floor-update
+    
+    [jsk_maps] update change-floor.l to set *tfl* when it is not set
+
+[33mcommit 63a91d8e480e0a024688809c68679aed352a4465[m
+Merge: 58de9297 59d2f35b
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Sat Nov 21 14:24:54 2020 +0900
+
+    Merge pull request #1275 from knorth55/fix-jsk-demo-open-fidge
+    
+    [jsk_demo_common] use :stop-grasp in open fridge
+
+[33mcommit dc7857a53022a6b27c11f40e15fc167928525098[m
+Merge: 0e402b18 58de9297
+Author: Shingo Kitagawa <knorth55@users.noreply.github.com>
+Date:   Tue Nov 17 01:01:59 2020 +0900
+
+    Merge branch 'master' into change-floor-update
+
+[33mcommit 5b69ee6ca404871ac1c85b510a5f86b111b7eadd[m
+Merge: efeb45e6 58de9297
+Author: Shingo Kitagawa <knorth55@users.noreply.github.com>
+Date:   Tue Nov 17 01:01:21 2020 +0900
+
+    Merge branch 'master' into update-readme
+
+[33mcommit 59d2f35b3ed29b5aba5f4533ca1c461664927d1a[m
+Merge: d558164b 58de9297
+Author: Shingo Kitagawa <knorth55@users.noreply.github.com>
+Date:   Tue Nov 17 01:01:08 2020 +0900
+
+    Merge branch 'master' into fix-jsk-demo-open-fidge
+
+[33mcommit 58de9297fd53c5f92f33e4a4adbebfe80cf278c5[m
+Merge: 63772972 00ee819c
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Mon Nov 16 10:03:52 2020 +0900
+
+    Merge pull request #1300 from knorth55/update-maps
+
+[33mcommit 00ee819c0e7d59d6dee3019670615b7458f5e9ef[m
+Author: Kanazawanaoaki <kanazawa@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Fri Nov 13 15:53:28 2020 +0900
+
+    fix slant and fetch place
+
+[33mcommit 7f113a062c46b832bc8b98ee21368fc74078f032[m
+Author: Kanazawanaoaki <kanazawa@jsk.imi.i.u-tokyo.ac.jp>
+Date:   Fri Nov 13 15:14:22 2020 +0900
+
+    update 73b2 kitchen map
+
+[33mcommit 132f111958080cdfcf2cb6e0b8ba7b66cf7ce3e8[m
+Merge: 10f3cdd9 63772972
+Author: Shingo Kitagawa <knorth55@users.noreply.github.com>
+Date:   Fri Nov 13 14:20:24 2020 +0900
+
+    Merge branch 'master' into update-maps
+
+[33mcommit 637729724b5440f838485dcf7c2d401efc362b22[m
+Merge: e8522587 806c68fc
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Mon Oct 26 12:13:00 2020 +0900
+
+    Merge pull request #1313 from mqcmd196/fix_readme
+    
+    edit how to get parameter in 2019 semi
+
+[33mcommit 806c68fcd462cbe2f3968a8fe8e37ae930418222[m
+Author: Yoshiki Obinata <mqcmd196@hotmail.co.jp>
+Date:   Sun Oct 25 18:29:42 2020 +0900
+
+    edit how to get parameter
+
+[33mcommit 10f3cdd9eeed71920914cd5e3320828cd5e1cfb9[m
+Author: obinata <mqcmd196@hotmail.co.jp>
+Date:   Tue Oct 6 22:07:51 2020 +0900
+
+    change 3f-map origin
+
+[33mcommit b5c61f1acba513581ae50b4323da7c458448301f[m
+Author: obinata <mqcmd196@hotmail.co.jp>
+Date:   Tue Oct 6 22:27:58 2020 +0900
+
+    change comment
+
+[33mcommit 2791d2c41975422d0b2a7418f4134d8cf8c0aa0e[m
+Author: obinata <mqcmd196@hotmail.co.jp>
+Date:   Tue Oct 6 22:18:53 2020 +0900
+
+    change comment
+
+[33mcommit 67e89be72142da93fa65727e45c911e856b1090c[m
+Author: obinata <mqcmd196@hotmail.co.jp>
+Date:   Tue Oct 6 21:50:46 2020 +0900
+
+    add comment at dump-map-info
+
+[33mcommit cae5915c8c9de6ae293dcc8d24afffd43c20435b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Oct 1 23:06:32 2020 +0900
+
+    update eng2-3f-0.05_keepout.xcf
+
+[33mcommit 165930210ae31464b440fb8e95874127d4324c84[m
+Author: obinata <mqcmd196@hotmail.co.jp>
+Date:   Thu Oct 1 18:23:31 2020 +0900
+
+    fix the elevator in eng2 3th floor
+
+[33mcommit d6ca2fb285b146f751635a29b8fd5b57f5590c13[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Aug 7 03:54:46 2020 +0900
+
+    remove fetch dock in 73b2
+
+[33mcommit 39d715ebf0929c9885cf681de0aba0365363524d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Aug 7 03:09:25 2020 +0900
+
+    update 73b2 map
+
+[33mcommit 9c860b0ec464c3e405791214ce55a8d15f8b8230[m
+Author: Naoya Yamaguchi <708yamaguchi@gmail.com>
+Date:   Thu Aug 6 01:18:12 2020 +0900
+
+    update eng2 7f maps to add vending machine
+
+[33mcommit 0e402b182c274fcca325f9741fc24ee7129b384b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Jul 10 18:05:45 2020 +0900
+
+    make *tfl* when there is no *tfl*
+
+[33mcommit ade11a216717fd1efb9e6e8f4336341ff9bbfdbe[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Fri Jul 10 18:05:00 2020 +0900
+
+    remove unused mux key
+
+[33mcommit a7e0cc7b6afb5cd8f396b5a841469e2a7ee6bcd8[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Jul 9 19:47:33 2020 +0900
+
+    remap static_map to static_map_keepout
+
+[33mcommit 9c7c5d0eed11f5f24c97e9f925e4761b0339ce3f[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Jul 9 19:44:11 2020 +0900
+
+    publish map_keepout topic
+
+[33mcommit 64a0e42f3e23e96d6d953864b6033c0865b74e37[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 8 10:55:28 2020 +0900
+
+    resize and rotate eng2 8f map
+
+[33mcommit 810fcfe6bdd09b97afa88a97b5ede769d9a8d2f4[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 8 00:16:22 2020 +0900
+
+    set keepout arg default false
+
+[33mcommit 962c596d5ac47d5859b777e492f8ae6610b93dcd[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Wed Jul 8 00:02:20 2020 +0900
+
+    add eng6 and eng8 keepout arg
+
+[33mcommit 4f3b1f4ad6bd4f91505fb1a2cba9a714cafeee13[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 23:52:58 2020 +0900
+
+    add eng8 keepout maps
+
+[33mcommit 4e5ce3a676aeec5bf5454f986dd0ba4989f0a12e[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 23:52:41 2020 +0900
+
+    add eng6 keepout maps
+
+[33mcommit 3b91075425b42421a9858fe239fabdbabfe33475[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 23:20:22 2020 +0900
+
+    update eng2 1f and 2f keepout
+
+[33mcommit dd5625fa8af6bdb5984e955131c9e4c8afb99e01[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 19:09:16 2020 +0900
+
+    remove unnecessary return
+
+[33mcommit 9a1a11dc6a5190cca8864f2d6bc509cc1d8e094c[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 19:08:53 2020 +0900
+
+    use group tag
+
+[33mcommit 7639967cc9f7f2cd19b15c6db34c8cc2b2bbb1f2[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 17:58:59 2020 +0900
+
+    add keepout arg in launch/start_map_eng2.launch
+
+[33mcommit fe6cfc0f5f79493a2daf494a01d1ac4419e52c1b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 17:56:34 2020 +0900
+
+    add eng2 8f keepout
+
+[33mcommit 403d67e5a1c5a90afe1ac9ddb9ca14f0dd1ab7ef[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 17:52:10 2020 +0900
+
+    add eng2/8f keepout map
+
+[33mcommit 0497e302ac238d24d5677f9d9af8e0d8890f1e4b[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 17:49:02 2020 +0900
+
+    add keepout arg for eng2 building
+
+[33mcommit d131e550af4e997c841496c0e7906a7118c10e9d[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 17:08:07 2020 +0900
+
+    generate keepout yaml
+
+[33mcommit 79717e9ba61a76e80c1651d3e473aa412fe262f3[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 17:07:46 2020 +0900
+
+    remove eng2-7f-0.05_keepout.yaml
+
+[33mcommit 36752a1299403fc518c4b9982feb07b8040a6224[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Tue Jul 7 16:19:41 2020 +0900
+
+    update eng2 1f map
+
+[33mcommit 59cc77a794061cd60395fd4de048b945c97dd666[m
+Merge: 7191c9b9 e8522587
+Author: Shingo Kitagawa <knorth55@users.noreply.github.com>
+Date:   Tue Jul 7 00:13:26 2020 +0900
+
+    Merge branch 'master' into update-maps
+
+[33mcommit 7191c9b97becf223157d5dfd1aef0a67b01b5512[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Jul 6 20:59:24 2020 +0900
+
+    update eng2 3f map
+
+[33mcommit f382e8eca934e53fb4eb62b631e8609e2d8b6b29[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Jul 6 20:52:14 2020 +0900
+
+    update eng2 7f map
+
+[33mcommit 7ade0ec88e29c111f9e3b6f05d90baa78a5d29fa[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Jul 6 20:51:44 2020 +0900
+
+    update eng2 2f maps
+
+[33mcommit 162c63943c7ddfff614cff878b926ed1186cd287[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Jul 6 16:42:13 2020 +0900
+
+    remove unnecessary space in jsk_maps/CMakeLists.txt
+
+[33mcommit b21736fc9547012dddf072798c108433f8ac1b61[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Mon Jul 6 16:39:12 2020 +0900
+
+    include jsk_maps/raw_maps/ pgm and xcf in .gitignore
+
+[33mcommit 3d9c78021ff02885db817ad03b8561078939ba2e[m
+Author: Yuto Uchimi <momosama1072@gmail.com>
+Date:   Thu Nov 21 18:36:07 2019 +0900
+
+    Update eng2/7f map
+
+[33mcommit 65358386426d2a3ffd5e0e90f34c11d0dbc4efca[m
+Author: Yuto Uchimi <momosama1072@gmail.com>
+Date:   Wed Nov 13 16:29:44 2019 +0900
+
+    Update eng2/2f map
+
+[33mcommit e8522587cbf78bf0f32554eaa459c5da8f89e3cd[m
+Merge: 008c17dc 758f15e6
+Author: Kei Okada <k-okada@jsk.t.u-tokyo.ac.jp>
+Date:   Thu Jun 25 22:33:42 2020 +0900
+
+    Merge pull request #1298 from knorth55/err-initalpose3d
+    
+    [jsk_maps] use rospy.logerr in initialpose3d
+
+[33mcommit 758f15e63efea1a6af347d118e4c9ddc7d392f48[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Jun 25 17:57:29 2020 +0900
+
+    remove unnecessary ;
+
+[33mcommit 0c85f0511d220ccc0554a514720686928a23cc6c[m
+Author: Shingo Kitagawa <shingogo@hotmail.co.jp>
+Date:   Thu Jun 25 17:57:18 2020 +0900
+
+    use rospy.logerr instead of print

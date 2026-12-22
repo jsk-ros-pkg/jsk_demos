@@ -460,7 +460,7 @@ class Recognition:
         result = RecogData(self.gift_distance, self.bag_distance, self.pixel_average, self.last_see_direction)
         """
         self.draw_alignment_guides(image, target)
-        self.draw_status(image,self.status,result.gift_position,result.bag_position)
+        self.draw_status(image,self.status,self.gift_distance,self.bag_distance)
         cv2.imshow("YOLO Detection", image)
         if process_keyboard:
             cv2.waitKey(1)

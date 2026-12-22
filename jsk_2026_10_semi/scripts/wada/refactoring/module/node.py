@@ -83,6 +83,8 @@ class GiftTaskNode(Node):
         self.camera_ready_once = False
 
         self.was_near_bag = False
+
+        self.has_ever_near_count = 0
         self.was_near_gift = False
         self.was_aligned = False
 
@@ -300,26 +302,33 @@ class GiftTaskNode(Node):
         bag_distance = self.recognition_data.bag_position
         pixel_x = self.recognition_data.pixel_average
         # Depth取得失敗
-        if gift_distance is None or bag_distance is None:
+        if bag_distance is None:
             self.show_log("Depthによる距離計測に失敗しました","error")
             return
         # ③ NEAR_APPROACH用カウンタ
         if self.status in (RobotStatus.NEAR_APPROACH,RobotStatus.FINAL_APPROACH):
             self.near_approach_count += 1
+            self.has_ever_near_count += 1
         else:
             self.near_approach_count = max(0,self.near_approach_count - 1)
         # ④ ヒステリシス付き距離判定
         self.was_near_bag = self.is_near_hysteresis(bag_distance,StatusParameter.approarch_distance,self.was_near_bag)
         near = self.was_near_bag
+        if near:
+            self.has_ever_near_count += 1
         # bag未検出
         if bag_distance == -1.0:
             self.base_controller.stop()
             self.was_aligned = False
             self.was_near_bag = False
             if self.near_sequence_started or self.can_go_table:
-                self.emergency_stop("接近中にbagを見失いました")
+                self.change_status(RobotStatus.APPROACH)
                 return
             self.change_status(RobotStatus.SEARCH)
+            return
+        # 近づきすぎた場合は位置合わせよりも後退を優先
+        if 0.0 < bag_distance < 0.5:
+            self.change_status(RobotStatus.APPROACH)
             return
         # ⑥ 位置合わせ判定
         aligned = self.check_aligned_hysteresis(pixel_x,self.image_info_msg.width, target = "Bag")
@@ -335,7 +344,7 @@ class GiftTaskNode(Node):
             self.change_status(RobotStatus.NEAR_APPROACH)
             return
         # ⑩ 最終接近・把持判定
-        bag_at_target = self.is_near(bag_distance,StatusParameter.target_distance)
+        bag_at_target = 0.5 <= bag_distance <= 0.7
         if bag_at_target:
             self.change_status(RobotStatus.GRASP)
         else:
@@ -403,6 +412,14 @@ class GiftTaskNode(Node):
             self.base_controller.stop()
             return
         self.status_log()
+        if self.recognition_data.bag_position != None or self.recognition_data.bag_position == -1.0:
+            bag_position = self.recognition_data.bag_position
+        else:
+            if self.has_ever_near_count >10:
+                bag_position = 0.3
+            else:
+                self.status = RobotStatus.DONE
+                return
 
         if self.status == RobotStatus.SEARCH:
             self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz = BaseRobotConfig.rotate_speed if self.recognition_data.last_see_direction - self.image_info_msg.width/2 < 0 else -1.0 * BaseRobotConfig.rotate_speed)
@@ -413,8 +430,20 @@ class GiftTaskNode(Node):
             pixel_x = self.recognition_data.pixel_average
             rz = (BaseRobotConfig.rotate_speed if pixel_x < target_x else -BaseRobotConfig.rotate_speed)
             self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz=rz)
-        elif self.status == RobotStatus.APPROACH or self.status == RobotStatus.FINAL_APPROACH:
-            self.base_controller.move(BaseRobotConfig.walk_speed, 0.0, 0.0, 0.0, 0.0, 0.0)
+        elif self.status in (RobotStatus.APPROACH,RobotStatus.FINAL_APPROACH):
+            if bag_position > 0.6:
+                speed = BaseRobotConfig.walk_speed
+
+            elif 0.0 < bag_position <= 0.6:
+                speed = -BaseRobotConfig.walk_speed
+
+            else:
+                speed = 0.0
+
+            self.base_controller.move(
+                speed, 0.0, 0.0, 0.0, 0.0, 0.0
+            )
+            return
         elif self.status == RobotStatus.NEAR_APPROACH:
             if not self.near_sequence_started:
                 if self.near_approach_count < StatusParameter.near_approach_end_threshold:
