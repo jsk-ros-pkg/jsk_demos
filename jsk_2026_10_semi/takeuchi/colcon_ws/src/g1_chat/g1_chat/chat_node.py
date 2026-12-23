@@ -14,6 +14,8 @@
                             sent to Gemini while working on a gather item with `image: true`
   act  /g1_animation/animate  g1_animation_interfaces/Animate (client, called by Gemini
                             function calling: play_animation; see animation.py)
+  pub  /right|left/eye_display/eye_status  std_msgs/String (eye_display expression, set by
+                            Gemini function calling: set_eye_expression; see eyes.py)
 
 Chat: heard text -> Gemini -> reply on /robotsound_jp, one turn at a time.
 Things said while the robot is thinking are merged into the next turn, and
@@ -51,6 +53,7 @@ from std_srvs.srv import Trigger
 import yaml
 
 from .animation import ANIMATION_PROMPT, NAMES, Animator
+from .eyes import DEFAULT_NAMES as EYE_NAMES, DEFAULT_TOPICS as EYE_TOPICS, Eyes
 from .gather import EXTRACT_SYSTEM, GatherSession
 
 SYSTEM_PROMPT = (
@@ -110,6 +113,10 @@ class ChatNode(Node):
         # let Gemini call play_animation (g1_animation action server)
         use_animation = d("animation", True).value
         animation_action = d("animation_action", "/g1_animation/animate").value
+        # let Gemini call set_eye_expression (eye_display eye_status topics)
+        use_eyes = d("eyes", True).value
+        eye_names = d("eye_names", EYE_NAMES).value  # = names: of the eye_asset_file
+        eye_topics = d("eye_topics", EYE_TOPICS).value
         # speech input: "speech_to_text" (SpeechRecognitionCandidates on /speech_to_text),
         # "final" (std_msgs/String on speech/final) or "partial" (speech/partial, from stt.py)
         self.speech_source = d("speech_source", "speech_to_text").value
@@ -127,6 +134,7 @@ class ChatNode(Node):
             self.animator = Animator(self, animation_action)
         elif use_animation:
             self.get_logger().warn("g1_animation not found: replies come without gestures")
+        self.eyes = Eyes(self, eye_names, eye_topics) if use_eyes else None
         self.history = []
         self.mute_until = 0.0
         self.last_activity = time.monotonic()
@@ -409,6 +417,8 @@ class ChatNode(Node):
         parts = [self.system_prompt]
         if self.animator is not None:
             parts.append(ANIMATION_PROMPT)
+        if self.eyes is not None:
+            parts.append(self.eyes.prompt)
         if self.gather is not None:
             parts.append(self.gather.prompt_section())
         return "\n\n".join(parts)
@@ -430,7 +440,7 @@ class ChatNode(Node):
                 image = self.image_part()
         # callables are executed by the SDK (automatic function calling) and the
         # model then continues with its spoken reply
-        tools = [self.animator.tool] if self.animator is not None else None
+        tools = [t.tool for t in (self.animator, self.eyes) if t is not None] or None
         res = self.client.models.generate_content(
             model=self.model,
             contents=self.with_image(self.history, image),

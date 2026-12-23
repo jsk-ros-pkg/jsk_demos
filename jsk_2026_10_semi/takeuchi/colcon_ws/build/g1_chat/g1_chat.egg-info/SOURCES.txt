@@ -13,6 +13,7 @@ config/gather.yaml
 g1_chat/__init__.py
 g1_chat/animation.py
 g1_chat/chat_node.py
+g1_chat/eyes.py
 g1_chat/gather.py
 g1_chat/schema.py
 launch/chat.launch.py

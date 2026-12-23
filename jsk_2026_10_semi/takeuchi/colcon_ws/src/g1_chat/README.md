@@ -77,3 +77,18 @@ talking while it moves. Without the server the tool just answers "unavailable". 
 `animation` (default true), `animation_action`. Build `g1_animation_interfaces` and `g1_animation`
 first (`colcon build --packages-select g1_animation_interfaces g1_animation g1_chat`).
 
+
+## Eye expressions (function calling -> eye_display)
+
+Gemini also gets a `set_eye_expression` tool and picks an eye expression (normal, blink, surprised,
+sleepy, angry, sad, happy) for each reply. It is published as `std_msgs/String` on
+`/right/eye_display/eye_status` and `/left/eye_display/eye_status` and stays until the next one.
+Without the eyes connected the tool just answers "unavailable". Parameters: `eyes` (default true),
+`eye_names` (must match `names:` of the eye_asset_file loaded by eye_display), `eye_topics`.
+
+    # eye_display (jsk_3rdparty) built and sourced in another workspace, firmware flashed
+    ros2 launch g1_chat chat.launch.py eye_display:=true port_right:=/dev/ttyACM0 port_left:=/dev/ttyACM1
+    # or run eye_display separately: ros2 launch eye_display demo_dual.launch.py ...
+
+The eye firmware runs on ROS domain 0 unless built with `-DEYE_ROS_DOMAIN_ID=<id>`; the chat node
+must use the same `ROS_DOMAIN_ID`, otherwise the eyes never change.

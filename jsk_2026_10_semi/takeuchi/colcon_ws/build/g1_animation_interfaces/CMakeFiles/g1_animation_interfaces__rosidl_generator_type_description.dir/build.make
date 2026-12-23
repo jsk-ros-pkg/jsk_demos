@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_animation_interfaces
+CMAKE_SOURCE_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/src/g1_animation_interfaces
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces
+CMAKE_BINARY_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces
 
 # Utility rule file for g1_animation_interfaces__rosidl_generator_type_description.
 
@@ -71,8 +71,8 @@ CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description: rosidl_ge
 rosidl_generator_type_description/g1_animation_interfaces/action/Animate.json: /opt/ros/jazzy/lib/rosidl_generator_type_description/rosidl_generator_type_description
 rosidl_generator_type_description/g1_animation_interfaces/action/Animate.json: /opt/ros/jazzy/lib/python3.12/site-packages/rosidl_generator_type_description/__init__.py
 rosidl_generator_type_description/g1_animation_interfaces/action/Animate.json: rosidl_adapter/g1_animation_interfaces/action/Animate.idl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating type hashes for ROS interfaces"
-	/usr/bin/python3 /opt/ros/jazzy/lib/rosidl_generator_type_description/rosidl_generator_type_description --generator-arguments-file /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_type_description__arguments.json
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating type hashes for ROS interfaces"
+	/usr/bin/python3 /opt/ros/jazzy/lib/rosidl_generator_type_description/rosidl_generator_type_description --generator-arguments-file /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_type_description__arguments.json
 
 g1_animation_interfaces__rosidl_generator_type_description: CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description
 g1_animation_interfaces__rosidl_generator_type_description: rosidl_generator_type_description/g1_animation_interfaces/action/Animate.json
@@ -88,6 +88,6 @@ CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description.dir/clean:
 .PHONY : CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description.dir/clean
 
 CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description.dir/depend:
-	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/src/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/src/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/g1_animation_interfaces__rosidl_generator_type_description.dir/depend
 

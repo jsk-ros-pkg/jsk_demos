@@ -9,8 +9,13 @@
   srv  ~/start_gather       std_srvs/Trigger  (re)start the gather in `gather_file`
   srv  ~/stop_gather        std_srvs/Trigger
   srv  ~/reset              std_srvs/Trigger  clear the history
+  sub  ~image_topic         sensor_msgs/CompressedImage (default
+                            /head_camera/d435/color/image_raw/compressed); the latest frame is
+                            sent to Gemini while working on a gather item with `image: true`
   act  /g1_animation/animate  g1_animation_interfaces/Animate (client, called by Gemini
                             function calling: play_animation; see animation.py)
+  pub  /right|left/eye_display/eye_status  std_msgs/String (eye_display expression, set by
+                            Gemini function calling: set_eye_expression; see eyes.py)
 
 Chat: heard text -> Gemini -> reply on /robotsound_jp, one turn at a time.
 Things said while the robot is thinking are merged into the next turn, and
@@ -48,6 +53,7 @@ from std_srvs.srv import Trigger
 import yaml
 
 from .animation import ANIMATION_PROMPT, NAMES, Animator
+from .eyes import DEFAULT_NAMES as EYE_NAMES, DEFAULT_TOPICS as EYE_TOPICS, Eyes
 from .gather import EXTRACT_SYSTEM, GatherSession
 
 SYSTEM_PROMPT = (
@@ -101,9 +107,16 @@ class ChatNode(Node):
         self.speaker = d("speaker", "").value  # voicevox speaker (arg2); "" = server default
         if self.speech_mode not in ("action", "topic"):
             raise ValueError(f"speech_mode must be action or topic, got {self.speech_mode!r}")
+        # camera image for gather items with `image: true` ("" = disabled)
+        image_topic = d("image_topic", "/head_camera/d435/color/image_raw/compressed").value
+        self.image_max_age = d("image_max_age", 3.0).value  # s; older frames are not used
         # let Gemini call play_animation (g1_animation action server)
         use_animation = d("animation", True).value
         animation_action = d("animation_action", "/g1_animation/animate").value
+        # let Gemini call set_eye_expression (eye_display eye_status topics)
+        use_eyes = d("eyes", True).value
+        eye_names = d("eye_names", EYE_NAMES).value  # = names: of the eye_asset_file
+        eye_topics = d("eye_topics", EYE_TOPICS).value
         # speech input: "speech_to_text" (SpeechRecognitionCandidates on /speech_to_text),
         # "final" (std_msgs/String on speech/final) or "partial" (speech/partial, from stt.py)
         self.speech_source = d("speech_source", "speech_to_text").value
@@ -121,6 +134,7 @@ class ChatNode(Node):
             self.animator = Animator(self, animation_action)
         elif use_animation:
             self.get_logger().warn("g1_animation not found: replies come without gestures")
+        self.eyes = Eyes(self, eye_names, eye_topics) if use_eyes else None
         self.history = []
         self.mute_until = 0.0
         self.last_activity = time.monotonic()
@@ -136,6 +150,13 @@ class ChatNode(Node):
         self.speech_client = ActionClient(self, SoundRequestAction, speech_action)
         self.speech_done = threading.Event()  # set while no speech goal is active
         self.speech_done.set()
+        self.last_image = None  # (monotonic time, jpeg/png bytes, mime type)
+        if image_topic:
+            from sensor_msgs.msg import CompressedImage
+
+            self.create_subscription(
+                CompressedImage, image_topic, self.on_image, 1, callback_group=cb
+            )
         self.pub_result = self.create_publisher(String, "~/gather_result", 10)
         if self.console:
             self.speech_topic = None  # console mode needs no mic / speech input
@@ -194,6 +215,32 @@ class ChatNode(Node):
             return res
 
         return handler
+
+    def on_image(self, msg):
+        fmt = msg.format.lower()
+        mime = "image/png" if "png" in fmt else "image/jpeg"
+        self.last_image = (time.monotonic(), bytes(msg.data), mime)
+
+    def image_part(self):
+        """Latest camera frame as a Gemini Part, or None if missing / too old."""
+        from google.genai import types
+
+        img = self.last_image
+        if img is None or time.monotonic() - img[0] > self.image_max_age:
+            self.get_logger().warn("no recent camera image: asking without it")
+            return None
+        return types.Part.from_bytes(data=img[1], mime_type=img[2])
+
+    def with_image(self, contents, part):
+        """contents with `part` added to the last user turn (history stays image-free)."""
+        if part is None or not contents:
+            return contents
+        from google.genai import types
+
+        last = contents[-1]
+        return contents[:-1] + [
+            types.Content(role=last.role, parts=list(last.parts) + [part])
+        ]
 
     def on_speech(self, msg):
         if not msg.transcript:
@@ -370,6 +417,8 @@ class ChatNode(Node):
         parts = [self.system_prompt]
         if self.animator is not None:
             parts.append(ANIMATION_PROMPT)
+        if self.eyes is not None:
+            parts.append(self.eyes.prompt)
         if self.gather is not None:
             parts.append(self.gather.prompt_section())
         return "\n\n".join(parts)
@@ -381,17 +430,20 @@ class ChatNode(Node):
         self.history.append(types.Content(role="user", parts=[types.Part(text=user)]))
         session = self.gather
         closing = False
+        image = None
         if session is not None:
             if not internal:
-                session.user_turns += 1
+                session.note_user_turn()
                 self.extract(session)
             closing = session.complete()
+            if session.wants_image():
+                image = self.image_part()
         # callables are executed by the SDK (automatic function calling) and the
         # model then continues with its spoken reply
-        tools = [self.animator.tool] if self.animator is not None else None
+        tools = [t.tool for t in (self.animator, self.eyes) if t is not None] or None
         res = self.client.models.generate_content(
             model=self.model,
-            contents=self.history,
+            contents=self.with_image(self.history, image),
             config=types.GenerateContentConfig(
                 system_instruction=self.system(), tools=tools
             ),
@@ -449,11 +501,21 @@ class ChatNode(Node):
             response_mime_type="application/json",
             response_json_schema=session.extraction_schema(),
         )
+        contents = [
+            types.Content(
+                role="user",
+                parts=[
+                    types.Part(
+                        text=session.extraction_prompt(history_text(self.history))
+                    )
+                ],
+            )
+        ]
+        if session.wants_image():
+            contents = self.with_image(contents, self.image_part())
         try:
             r = self.client.models.generate_content(
-                model=self.model,
-                config=cfg,
-                contents=session.extraction_prompt(history_text(self.history)),
+                model=self.model, config=cfg, contents=contents
             )
             out = json.loads(r.text)
         except Exception as e:

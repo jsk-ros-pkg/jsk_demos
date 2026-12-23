@@ -2,7 +2,7 @@
 # ament_cmake_core/cmake/uninstall_target/ament_cmake_uninstall_target.cmake.in
 
 function(ament_cmake_uninstall_target_remove_empty_directories path)
-  set(install_space "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces")
+  set(install_space "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/install/g1_animation_interfaces")
   if(install_space STREQUAL "")
     message(FATAL_ERROR "The CMAKE_INSTALL_PREFIX variable must not be empty")
   endif()
@@ -29,7 +29,7 @@ function(ament_cmake_uninstall_target_remove_empty_directories path)
 endfunction()
 
 # uninstall files installed using the standard install() function
-set(install_manifest "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/install_manifest.txt")
+set(install_manifest "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/install_manifest.txt")
 if(NOT EXISTS "${install_manifest}")
   message(FATAL_ERROR "Cannot find install manifest: ${install_manifest}")
 endif()
@@ -55,6 +55,3 @@ endforeach()
 message(STATUS "Execute custom uninstall script")
 
 # begin of custom uninstall code
-
-# uninstall files installed using the symlink install functions
-include("/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/ament_cmake_symlink_install/ament_cmake_symlink_install_uninstall_script.cmake")

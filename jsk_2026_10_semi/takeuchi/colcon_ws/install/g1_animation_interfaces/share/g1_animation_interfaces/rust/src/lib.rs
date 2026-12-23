@@ -1,1 +1,11 @@
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs
+#![allow(non_camel_case_types)]
+#![allow(clippy::derive_partial_eq_without_eq)]
+#![allow(clippy::upper_case_acronyms)]
+
+#[path = "action.rs"]
+mod action_idiomatic;
+pub mod action {
+    pub use super::action_idiomatic::*;
+    pub mod rmw;
+}
+

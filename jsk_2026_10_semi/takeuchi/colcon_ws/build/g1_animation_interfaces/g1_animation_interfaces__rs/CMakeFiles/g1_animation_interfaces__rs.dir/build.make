@@ -53,22 +53,22 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_animation_interfaces
+CMAKE_SOURCE_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/src/g1_animation_interfaces
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces
+CMAKE_BINARY_DIR = /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces
 
 # Utility rule file for g1_animation_interfaces__rs.
 
 # Include any custom commands dependencies for this target.
-include /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/compiler_depend.make
+include /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/compiler_depend.make
 
 # Include the progress variables for this target.
-include /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/progress.make
+include /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/progress.make
 
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/build.rs
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/Cargo.toml
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/build.rs
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/Cargo.toml
 
 rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs: /opt/ros/jazzy/lib/rosidl_generator_rs/rosidl_generator_rs
 rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs: /opt/ros/jazzy/lib/python3.12/site-packages/rosidl_generator_rs/__init__.py
@@ -94,8 +94,8 @@ rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs: /opt/ros/jazzy/shar
 rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/action_msgs/msg/GoalStatusArray.idl
 rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/action_msgs/srv/CancelGoal.idl
 rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/unique_identifier_msgs/msg/UUID.idl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating Rust code for ROS interfaces"
-	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs && /usr/bin/python3 /opt/ros/jazzy/share/rosidl_generator_rs/cmake/../../../lib/rosidl_generator_rs/rosidl_generator_rs --generator-arguments-file /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_rs__arguments.json --typesupport-impls "rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c;rosidl_typesupport_c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating Rust code for ROS interfaces"
+	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs && /usr/bin/python3 /opt/ros/jazzy/share/rosidl_generator_rs/cmake/../../../lib/rosidl_generator_rs/rosidl_generator_rs --generator-arguments-file /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_rs__arguments.json --typesupport-impls "rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c;rosidl_typesupport_c"
 
 rosidl_generator_rs/g1_animation_interfaces/rust/build.rs: rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_rs/g1_animation_interfaces/rust/build.rs
@@ -103,22 +103,22 @@ rosidl_generator_rs/g1_animation_interfaces/rust/build.rs: rosidl_generator_rs/g
 rosidl_generator_rs/g1_animation_interfaces/rust/Cargo.toml: rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_rs/g1_animation_interfaces/rust/Cargo.toml
 
-g1_animation_interfaces__rs: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs
+g1_animation_interfaces__rs: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs
 g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/Cargo.toml
 g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/build.rs
 g1_animation_interfaces__rs: rosidl_generator_rs/g1_animation_interfaces/rust/src/lib.rs
-g1_animation_interfaces__rs: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/build.make
+g1_animation_interfaces__rs: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/build.make
 .PHONY : g1_animation_interfaces__rs
 
 # Rule to build all files generated by this target.
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/build: g1_animation_interfaces__rs
-.PHONY : /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/build
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/build: g1_animation_interfaces__rs
+.PHONY : /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/build
 
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/clean:
-	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs && $(CMAKE_COMMAND) -P CMakeFiles/g1_animation_interfaces__rs.dir/cmake_clean.cmake
-.PHONY : /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/clean
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/clean:
+	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs && $(CMAKE_COMMAND) -P CMakeFiles/g1_animation_interfaces__rs.dir/cmake_clean.cmake
+.PHONY : /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/clean
 
-/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/depend:
-	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/src/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/DependInfo.cmake "--color=$(COLOR)"
-.PHONY : /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/depend
+/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/depend:
+	cd /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/src/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/DependInfo.cmake "--color=$(COLOR)"
+.PHONY : /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/g1_animation_interfaces__rs/CMakeFiles/g1_animation_interfaces__rs.dir/depend
 

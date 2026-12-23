@@ -6,9 +6,9 @@ __pycache__/
 *.pyc
 
 # colcon build artifacts
-colcon_ws/build/
-colcon_ws/install/
-colcon_ws/log/
+takeuchi/colcon_ws/build/*
+takeuchi/colcon_ws/install/*
+takeuchi/colcon_ws/log/*
 
 # Large downloaded models
 vosk-model-*/

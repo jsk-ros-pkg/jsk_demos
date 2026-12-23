@@ -1,0 +1,80 @@
+<launch>
+  <!-- Same arguments and ROS interface as voicevox/voicevox_texttospeech.launch.xml,
+       with HayaKoe (https://github.com/LemonDouble/hayakoe) served by hayakoe_ros/server.py -->
+
+  <arg name="device" default="" />
+  <arg name="launch_sound_play" default="true" />
+  <arg name="sound_play_respawn" default="true"
+       description="Respawn sound_play node or not (default: true)" />
+  <arg name="default_speaker" default="$(env HAYAKOE_DEFAULT_SPEAKER_ID '')"
+       description="Default speaker: style id or (the beginning of) 'speaker-style' such as jvnv-F1-jp-Happy. '' = first style. See `ros2 run hayakoe_ros list_speakers`" />
+  <arg name="speakers" default="$(env HAYAKOE_SPEAKERS jvnv-F1-jp)"
+       description="Comma separated speakers to load: jvnv-F1-jp, jvnv-F2-jp, jvnv-M1-jp, jvnv-M2-jp (7 styles each), tsukuyomi_chan, amitaro_normal, amitaro_runrun, amitaro_yofukashi, amitaro_punsuka, amitaro_sasayaki_a, amitaro_sasayaki_b" />
+  <arg name="host" default="$(env HAYAKOE_TEXTTOSPEECH_URL localhost)" />
+  <arg name="port" default="$(env HAYAKOE_TEXTTOSPEECH_PORT 50022)" />
+  <arg name="cpu_num_threads" default="0"
+       description="CPU threads of the ONNX sessions (0: physical cores)" />
+  <arg name="use_docker" default="false"
+       description="Unused (for voicevox compatibility)" />
+  <arg name="docker_only" default="false"
+       description="Launch only the HayaKoe server without sound_play node (default: false)" />
+  <arg name="remote_only" default="false"
+       description="Connect to remote server without starting local server (default: false)" />
+  <arg name="output_type" default="wav"
+       description="wav: play the speech with sound_play (robotsound_jp action). audio: publish it as raw PCM on audio (audio_common_msgs/AudioData) for e.g. audio_play (format:=wave), for SoundRequest on robotsound_jp. Both also speak text (std_msgs/String) on robotsound_jp/text (default: wav)" />
+  <arg name="sample_rate" default="16000"
+       description="Sample rate of the audio topic (output_type:=audio)" />
+  <arg name="volume_scale" default="1.0"
+       description="Volume of the audio topic (output_type:=audio)" />
+  <arg name="use_gpu" default="false"
+       description="Use CUDA (needs `ros2 run hayakoe_ros setup_venv --gpu`) (default: false)" />
+
+  <node name="hayakoe_server"
+        pkg="hayakoe_ros" exec="run_hayakoe_server"
+        args="--host 0.0.0.0 --port $(var port) --speakers $(var speakers) --use_gpu $(var use_gpu) --cpu_num_threads $(var cpu_num_threads) --"
+        respawn="$(var sound_play_respawn)"
+        output="screen"
+        unless="$(eval &quot;'$(var remote_only)' == 'true' or '$(var host)' not in ('localhost', '127.0.0.1')&quot;)" />
+
+  <node name="sound_play_jp"
+        pkg="sound_play" exec="soundplay_node.py"
+        respawn="$(var sound_play_respawn)"
+        output="screen"
+        if="$(eval &quot;'$(var launch_sound_play)' == 'true' and '$(var docker_only)' != 'true' and '$(var output_type)' == 'wav'&quot;)" >
+    <remap from="robotsound" to="robotsound_jp"/>
+    <remap from="sound_play" to="robotsound_jp"/>
+    <param name="device" value="$(var device)" />
+    <env name="HAYAKOE_DEFAULT_SPEAKER_ID" value="$(var default_speaker)" />
+    <env name="HAYAKOE_TEXTTOSPEECH_URL" value="$(var host)" />
+    <env name="HAYAKOE_TEXTTOSPEECH_PORT" value="$(var port)" />
+    <!-- sound_play runs `text2wave` from PATH -->
+    <env name="PATH" value="$(find-pkg-prefix hayakoe_ros)/lib/hayakoe_ros:$(env PATH)" />
+    <env name="PYTHONIOENCODING" value="utf-8" />
+  </node>
+
+  <node name="text_to_sound_request_jp"
+        pkg="hayakoe_ros" exec="text_to_sound_request"
+        respawn="$(var sound_play_respawn)"
+        output="screen"
+        if="$(eval &quot;'$(var launch_sound_play)' == 'true' and '$(var docker_only)' != 'true' and '$(var output_type)' == 'wav'&quot;)" >
+    <remap from="text" to="robotsound_jp/text"/>
+    <remap from="robotsound" to="robotsound_jp"/>
+  </node>
+
+  <node name="hayakoe_audio"
+        pkg="hayakoe_ros" exec="request_synthesis"
+        args="--output-type audio"
+        respawn="$(var sound_play_respawn)"
+        output="screen"
+        if="$(eval &quot;'$(var docker_only)' != 'true' and '$(var output_type)' == 'audio'&quot;)" >
+    <remap from="text" to="robotsound_jp/text"/>
+    <remap from="robotsound" to="robotsound_jp"/>
+    <param name="speaker" value="$(var default_speaker)" type="str" />
+    <param name="sample_rate" value="$(var sample_rate)" type="int" />
+    <param name="volume_scale" value="$(var volume_scale)" type="float" />
+    <env name="HAYAKOE_DEFAULT_SPEAKER_ID" value="$(var default_speaker)" />
+    <env name="HAYAKOE_TEXTTOSPEECH_URL" value="$(var host)" />
+    <env name="HAYAKOE_TEXTTOSPEECH_PORT" value="$(var port)" />
+    <env name="PYTHONIOENCODING" value="utf-8" />
+  </node>
+</launch>

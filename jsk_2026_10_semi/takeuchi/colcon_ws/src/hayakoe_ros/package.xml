@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>hayakoe_ros</name>
+  <version>0.1.0</version>
+  <description>HayaKoe (Style-Bert-VITS2 based fast Japanese TTS) with the same ROS interface as the voicevox package</description>
+  <maintainer email="uamea@example.com">uamea</maintainer>
+  <license>AGPL-3.0-only</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>audio_common_msgs</exec_depend>
+  <exec_depend>sound_play</exec_depend>
+  <exec_depend>sound_play_msgs</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

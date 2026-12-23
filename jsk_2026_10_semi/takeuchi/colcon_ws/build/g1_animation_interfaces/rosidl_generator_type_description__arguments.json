@@ -1,8 +1,8 @@
 {
   "package_name": "g1_animation_interfaces",
-  "output_dir": "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_type_description/g1_animation_interfaces",
+  "output_dir": "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/rosidl_generator_type_description/g1_animation_interfaces",
   "idl_tuples": [
-    "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces/rosidl_adapter/g1_animation_interfaces:action/Animate.idl"
+    "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/takeuchi/colcon_ws/build/g1_animation_interfaces/rosidl_adapter/g1_animation_interfaces:action/Animate.idl"
   ],
   "include_paths": [
     "service_msgs:/opt/ros/jazzy/share/service_msgs",

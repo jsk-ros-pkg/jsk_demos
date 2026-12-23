@@ -4,9 +4,9 @@
 
 #include <string.h>
 
+#include "g1_animation_interfaces/action/detail/animate__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
 #include "g1_animation_interfaces/action/detail/animate__functions.h"
-#include "g1_animation_interfaces/action/detail/animate__type_support.h"
 #include "g1_animation_interfaces/action/detail/animate__struct.h"
 
 #ifdef __cplusplus
