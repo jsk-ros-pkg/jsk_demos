@@ -16,7 +16,7 @@ class RealRobotConfig:
     get_camera: bool = True
     show_debug: bool = False
     get_rosbag: bool = False
-    sim: bool = True
+    sim: bool = False
     debug_mode: bool = False
     speak_mode: bool = False
     debug_camera_id: int = 0   
@@ -41,13 +41,13 @@ class SequenceStep:
     (StepType.WAIT,1.0),
     ]
     BAG_LEVEL = 1.5
-    GIFT_LEVEL = 1.5
+    GIFT_LEVEL = 2.0
     GRASP_SEQUENCE = [
         (StepType.HAND, "right", "open"),
         (StepType.HAND, "left", "open"),
         (StepType.ARM, Pose.bag_approach(1.5)),
         (StepType.WAIT, 1.0),
-        (StepType.ARM, Pose.bag_catch(1.5)),
+        (StepType.ARM, Pose.bag_reach(1.5)),
         (StepType.WAIT, 1.0),
         (StepType.ARM, Pose.bag_catch(1.5)),
         (StepType.WAIT, 1.0),
@@ -55,13 +55,13 @@ class SequenceStep:
         (StepType.WAIT, 1.0),
         (StepType.ARM, Pose.bag_down()),
         (StepType.WAIT, 1.0),
-        (StepType.BASE, 0.6, 1.0),
+        (StepType.BASE, 0.6, 1.4),
         (StepType.WAIT, 1.0),
-        (StepType.ARM, Pose.gift_approach(min(max(1.0,1.5),2.0))),
+        (StepType.ARM, Pose.gift_approach(2.0)),
         (StepType.WAIT, 1.0),
-        (StepType.ARM, Pose.gift_sweep(min(max(1.0,1.5),2.0))),
+        (StepType.ARM, Pose.gift_sweep(2.0)),
         (StepType.WAIT, 1.0),
-        (StepType.ARM, Pose.gift_drop(min(max(1.0,1.5),2.0))),
+        (StepType.ARM, Pose.gift_drop(2.0)),
         (StepType.WAIT, 1.0),
         (StepType.ARM, 0),
         (StepType.HAND, "right", "close"),
@@ -70,33 +70,13 @@ class SequenceStep:
     STABLE_SEQUENCE = [
         (StepType.HAND, "right", "close"),
         (StepType.HAND, "left", "close"),
+        (StepType.WAIT, 1.0),
         (StepType.ARM, 0),
     ]
     ARM_CHECK_SEQUENCE = []
-    GIFT_LEVEL = 1.5
     ARM_CHECK_SEQUENCE.append((StepType.HAND, "right", "open"))
     ARM_CHECK_SEQUENCE.append((StepType.HAND, "left", "open"))
-    for level in [1.0, 1.5, 2.0, 2.5, 3.0]:
-        ARM_CHECK_SEQUENCE.extend([
-            (StepType.ARM, Pose.bag_approach(level)),
-            (StepType.WAIT, 1.0),
-            (StepType.ARM, Pose.bag_catch(level)),
-            (StepType.WAIT, 1.0),
-            (StepType.ARM, Pose.bag_catch(level)),
-            (StepType.WAIT, 1.0),
-            (StepType.BASE, -0.6, 1.0),
-            (StepType.WAIT, 1.0),
-            (StepType.ARM, Pose.bag_down()),
-            (StepType.WAIT, 1.0),
-            (StepType.BASE, 0.6, 1.0),
-            (StepType.WAIT, 1.0),
-            (StepType.ARM, Pose.gift_approach(min(max(1.0,level),2.0))),
-            (StepType.WAIT, 1.0),
-            (StepType.ARM, Pose.gift_sweep(min(max(1.0,level),2.0))),
-            (StepType.WAIT, 1.0),
-            (StepType.ARM, Pose.gift_drop(min(max(1.0,level),2.0))),
-            (StepType.WAIT, 1.0),
-        ])
+    ARM_CHECK_SEQUENCE.append((StepType.WAIT,1.0))
     ARM_CHECK_SEQUENCE.append((StepType.HAND, "right", "close"))
     ARM_CHECK_SEQUENCE.append((StepType.HAND, "left", "close"))
     ARM_CHECK_SEQUENCE.append((StepType.ARM, 0))
@@ -115,9 +95,9 @@ class RobotStatus(Enum):
 
 @dataclass
 class StatusParameter:
-    align_pixel: int = 40
+    align_pixel: int = 50
     approarch_distance: float = 0.9
-    target_distance: float = 0.3
+    target_distance: float = 0.9
     # 追加
     approach_hysteresis: float = 0.2
     align_hysteresis_pixel: int = 5
@@ -148,8 +128,8 @@ class RecogRobotConfig:
     camera_image_topic: str='/head_camera/d435/color/image_raw/compressed'
     camera_depth_topic: str='/head_camera/d435/depth/image_rect_raw/compressedDepth'
     recog_interval: float = 0.5
-    depth_min_distance: float = 100 #[mm]
-    depth_max_distance: float = 3000 #[mm]
+    depth_min_distance: float = 10 #[mm]
+    depth_max_distance: float = 30000 #[mm]
     pixel_smoothing_threshold: int = 60
     pixel_average_count: int = 10
     tracker: str = 'botsort.yaml'

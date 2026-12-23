@@ -98,6 +98,10 @@ class GiftTaskNode(Node):
                 raise RuntimeError("Webカメラを開けません")
 
         #self.speaker.speak("こんにちは")
+        self.last_valid_bag_distance = None
+        self.last_valid_bag_time = None
+        self.bag_retreat_count = 0
+        self.bag_retreat_limit = 2
 
     def get_depth_image(self, msg):
         if "16UC1" not in msg.format or "rvl" in msg.format.lower():
@@ -303,8 +307,10 @@ class GiftTaskNode(Node):
         pixel_x = self.recognition_data.pixel_average
         # Depth取得失敗
         if bag_distance is None:
-            self.show_log("Depthによる距離計測に失敗しました","error")
+            self.show_log("Depthによる距離計測に失敗しました","warn")
             return
+        else:
+            self.show_log("Depthで距離がとれています")
         # ③ NEAR_APPROACH用カウンタ
         if self.status in (RobotStatus.NEAR_APPROACH,RobotStatus.FINAL_APPROACH):
             self.near_approach_count += 1
@@ -340,15 +346,9 @@ class GiftTaskNode(Node):
             self.change_status(RobotStatus.APPROACH)
             return
         # ⑨ 近距離準備
-        if not self.can_go_table:
-            self.change_status(RobotStatus.NEAR_APPROACH)
-            return
-        # ⑩ 最終接近・把持判定
-        bag_at_target = 0.5 <= bag_distance <= 0.7
-        if bag_at_target:
-            self.change_status(RobotStatus.GRASP)
-        else:
-            self.change_status(RobotStatus.FINAL_APPROACH)
+        # ⑨ 近距離準備
+        self.change_status(RobotStatus.NEAR_APPROACH)
+        return
 
     def emergency_stop(self, reason):
         if self.status == RobotStatus.ERROR:
@@ -407,19 +407,57 @@ class GiftTaskNode(Node):
         if self.recognition_data == None and self.status not in (RobotStatus.GRASP,RobotStatus.DONE):
             self.show_log("画像認識結果がないのでstatus変化はおきません","warn")
             return
-        self.status_changer()
+
+
         if self.status == RobotStatus.ERROR:
             self.base_controller.stop()
             return
         self.status_log()
-        if self.recognition_data.bag_position != None or self.recognition_data.bag_position == -1.0:
+        bag_position = None
+
+        if self.status != RobotStatus.GRASP and not (
+            self.status == RobotStatus.NEAR_APPROACH
+            and self.near_sequence_started
+        ):
             bag_position = self.recognition_data.bag_position
-        else:
-            if self.has_ever_near_count >10:
-                bag_position = 0.3
-            else:
-                self.status = RobotStatus.DONE
-                return
+            # 正常な距離を取得できた場合
+            if bag_position is not None and bag_position > 0.0:
+                self.last_valid_bag_distance = bag_position
+                self.last_valid_bag_time = time.monotonic()
+                self.bag_retreat_count = 0
+
+            # Bagを見失った、またはDepth取得失敗
+            elif bag_position is None or bag_position == -1.0:
+                was_close = (
+                    self.last_valid_bag_distance is not None
+                    and self.last_valid_bag_distance <= 0.7
+                    and self.last_valid_bag_time is not None
+                    and time.monotonic() - self.last_valid_bag_time <= 8.0
+                )
+                # 近距離で見失った場合のみ後退
+                if (
+                    was_close
+                    and self.bag_retreat_count < self.bag_retreat_limit
+                ):
+                    self.bag_retreat_count += 1
+                    self.show_log(
+                        f"近距離でBagを見失ったため後退します "
+                        f"({self.bag_retreat_count}/{self.bag_retreat_limit})",
+                        "warn"
+                    )
+                    self.change_status(RobotStatus.APPROACH)
+                    self.base_controller.move(
+                        -BaseRobotConfig.walk_speed,
+                        0.0, 0.0, 0.0, 0.0, 0.0
+                    )
+                    return
+                # Depth取得失敗の場合は停止して再認識
+                if bag_position is None:
+                    self.base_controller.stop()
+                    return
+                # Bag未検出の場合は既存の状態遷移に任せる
+            
+        self.status_changer()
 
         if self.status == RobotStatus.SEARCH:
             self.base_controller.move(0.0, 0.0, 0.0, 0.0, 0.0, rz = BaseRobotConfig.rotate_speed if self.recognition_data.last_see_direction - self.image_info_msg.width/2 < 0 else -1.0 * BaseRobotConfig.rotate_speed)
@@ -459,8 +497,9 @@ class GiftTaskNode(Node):
                 if self.sequence.finished:
                     self.near_sequence_finished = True
             if self.near_sequence_finished:
-                self.can_go_table = True
-                self.control_phase = "RECOGNIZE"
+                self.base_controller.stop()
+                self.change_status(RobotStatus.GRASP)
+                return
         elif self.status == RobotStatus.GRASP:
             self.sequence.update()
             if self.sequence.finished:

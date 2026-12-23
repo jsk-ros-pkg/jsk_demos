@@ -130,14 +130,18 @@ class SequenceManager:
                 self.next_step()
             return
         elif step_type == StepType.FIND_GIFT:
+            if not self.started:
+                self.start_find_gift()
+                self.started = True
+
             result = self.update_find_gift()
+
             if result == "FINISHED":
-                # 既存の次ステップへの遷移処理
                 self.next_step()
             elif result == "FAILED":
-                self.failed = True
-            elif result == "RUNNING":
-                return
+                self.fail("Giftへの自動接近に失敗しました")
+
+            return
 
     def next_step(self):
         self.index += 1

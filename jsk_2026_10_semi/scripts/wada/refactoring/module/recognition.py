@@ -60,6 +60,65 @@ class Recognition:
             cv2.createTrackbar("Gift Distance (cm)","YOLO Detection",200, 300,lambda x: None)
             cv2.createTrackbar("Bag Distance (cm)","YOLO Detection",200, 300,lambda x: None)
 
+                # ========================================
+        # RGB-Depth Alignment
+        # ========================================
+
+        # RGB camera intrinsics
+        self.color_fx = 614.822021484375
+        self.color_fy = 614.960205078125
+        self.color_cx = 330.6995849609375
+        self.color_cy = 236.18003845214844
+
+        self.color_width = 640
+        self.color_height = 480
+
+        # Depth camera intrinsics
+        self.depth_fx = 386.47991943359375
+        self.depth_fy = 386.47991943359375
+        self.depth_cx = 324.8201904296875
+        self.depth_cy = 239.56777954101562
+
+        self.depth_width = 640
+        self.depth_height = 480
+
+        # Depth -> Color extrinsics
+        # RealSenseのrotationはcolumn-major
+        self.depth_to_color_R = np.array([
+            0.9998694658279419,
+            0.004123973660171032,
+            -0.015622174367308617,
+            -0.0040751309134066105,
+            0.9999867081642151,
+            0.003157049650326371,
+            0.015634985640645027,
+            -0.0030929751228541136,
+            0.9998729825019836
+        ], dtype=np.float32).reshape(3, 3, order="F")
+
+        self.depth_to_color_t = np.array([
+            0.014946024864912033,
+            0.00030992229585535824,
+            0.0003218703786842525
+        ], dtype=np.float32)
+
+        # 逆投影用の係数を事前計算
+        u, v = np.meshgrid(
+            np.arange(self.depth_width, dtype=np.float32),
+            np.arange(self.depth_height, dtype=np.float32)
+        )
+
+        self.depth_ray_x = (
+            u - self.depth_cx
+        ) / self.depth_fx
+
+        self.depth_ray_y = (
+            v - self.depth_cy
+        ) / self.depth_fy
+
+        # Alignmentのデバッグ表示
+        self.show_aligned_depth = True
+
     def get_debug_distance(self, name):
         value = cv2.getTrackbarPos(f"{name} Distance (cm)","YOLO Detection")
         return value / 100.0
@@ -77,6 +136,122 @@ class Recognition:
         self.show_log("depth画像とimage画像のサイズが一致することを確認しました")
         self.can_get_distance = True
         return True
+
+    def align_depth_to_color(self, depth):
+
+        if depth.shape != (
+            self.depth_height,
+            self.depth_width
+        ):
+            self.show_log(
+                f"Depth画像サイズが想定と異なります: "
+                f"{depth.shape}",
+                "warn"
+            )
+            return None
+
+        # ========================================
+        # 1. 有効なDepth画素を抽出
+        # ========================================
+
+        valid = np.isfinite(depth) & (depth > 0)
+
+        if not np.any(valid):
+            return np.zeros(
+                (self.color_height, self.color_width),
+                dtype=np.float32
+            )
+
+        z = depth[valid]
+
+        # ========================================
+        # 2. Depth画像から3次元座標に逆投影
+        # ========================================
+
+        x = self.depth_ray_x[valid] * z
+        y = self.depth_ray_y[valid] * z
+
+        points_depth = np.stack(
+            (x, y, z),
+            axis=0
+        )
+
+        # ========================================
+        # 3. RGBカメラ座標系に変換
+        # ========================================
+
+        points_color = (
+            self.depth_to_color_R @ points_depth
+            + self.depth_to_color_t[:, None]
+        )
+
+        xc = points_color[0]
+        yc = points_color[1]
+        zc = points_color[2]
+
+        valid_z = zc > 0
+
+        xc = xc[valid_z]
+        yc = yc[valid_z]
+        zc = zc[valid_z]
+
+        # ========================================
+        # 4. RGB画像上に再投影
+        # ======================================== 0.85
+
+        uc = self.color_fx * xc / zc + self.color_cx
+        vc = self.color_fy * yc / zc + self.color_cy
+
+        # ========================================
+        # 5. RGB画像の範囲内にある点のみ使用
+        # ========================================
+
+        inside = (
+            (uc >= 0)
+            & (uc < self.color_width - 1)
+            & (vc >= 0)
+            & (vc < self.color_height - 1)
+        )
+
+        uc = uc[inside]
+        vc = vc[inside]
+        zc = zc[inside]
+
+        # ========================================
+        # 6. RGB座標系のDepth画像を生成
+        # ========================================
+
+        aligned = np.full(
+            self.color_width * self.color_height,
+            np.inf,
+            dtype=np.float32
+        )
+
+        u0 = np.floor(uc).astype(np.int32)
+        v0 = np.floor(vc).astype(np.int32)
+
+        # 近傍4画素に投影して欠損を抑制
+        for du, dv in (
+            (0, 0),
+            (1, 0),
+            (0, 1),
+            (1, 1)
+        ):
+            indices = (
+                (v0 + dv) * self.color_width
+                + (u0 + du)
+            )
+
+            # 同じ画素に複数の点が投影された場合、
+            # 最も手前のDepthを採用
+            np.minimum.at(aligned, indices, zc)
+
+        aligned[np.isinf(aligned)] = 0.0
+
+        return aligned.reshape(
+            self.color_height,
+            self.color_width
+        )
 
 
     #画像認識して、どこにgiftオブジェクトがあるか
@@ -131,17 +306,64 @@ class Recognition:
         self.pixel_average = 0.0
 
     def get_depth_image(self):
+
         msg = self.camera_depth_msg
+
         if msg is None:
             return None
-        if msg.encoding != "16UC1":
-            self.show_log(f"未対応のencoding: {msg.encoding}","warn")
-            return None
-        dtype = np.dtype(">u2" if msg.is_bigendian else "<u2")
-        depth = np.ndarray(shape=(msg.height, msg.width),dtype=dtype,buffer=bytes(msg.data),strides=(msg.step, 2))
-        # mm -> m
-        return depth.astype(np.float32) / 1000.0
 
+        if msg.encoding != "16UC1":
+            self.show_log(
+                f"未対応のencoding: {msg.encoding}",
+                "warn"
+            )
+            return None
+
+        dtype = np.dtype(
+            ">u2" if msg.is_bigendian else "<u2"
+        )
+
+        depth = np.ndarray(
+            shape=(msg.height, msg.width),
+            dtype=dtype,
+            buffer=bytes(msg.data),
+            strides=(msg.step, 2)
+        )
+
+        # mm -> m
+        depth = depth.astype(np.float32) / 1000.0
+
+        # ========================================
+        # RGB座標系への位置合わせ
+        # ========================================
+
+        aligned_depth = self.align_depth_to_color(depth)
+
+        if aligned_depth is None:
+            return None
+
+        # ========================================
+        # デバッグ表示
+        # ========================================
+
+        if self.show_aligned_depth:
+
+            depth_vis = np.clip(
+                aligned_depth / 3.0 * 255,
+                0,
+                255
+            ).astype(np.uint8)
+
+            depth_vis = cv2.applyColorMap(
+                depth_vis,
+                cv2.COLORMAP_JET
+            )
+
+            depth_vis[aligned_depth == 0] = (0, 0, 0)
+
+            cv2.imshow("Aligned Depth", depth_vis)
+
+        return aligned_depth
     # 画像のあるpixelにおける距離を求める
     def get_depth(self, x, y):
         if self.camera_depth_msg is None:
@@ -179,6 +401,33 @@ class Recognition:
         depth = self.get_depth_image()
         if depth is None:
             return None
+        # ここから追加
+        if self.show_aligned_depth and image is not None:
+
+            depth_vis = np.clip(
+                depth / 3.0 * 255,
+                0,
+                255
+            ).astype(np.uint8)
+
+            depth_vis = cv2.applyColorMap(
+                depth_vis,
+                cv2.COLORMAP_JET
+            )
+
+            valid = depth > 0
+
+            overlay = image.copy()
+
+            blended = cv2.addWeighted(
+                image, 0.5,
+                depth_vis, 0.5,
+                0
+            )
+
+            overlay[valid] = blended[valid]
+
+            cv2.imshow("RGB-Depth Overlay", overlay)
         height, width = depth.shape
         #1. Depth参照領域を決定
         ratio = self.depth_roi_ratio
