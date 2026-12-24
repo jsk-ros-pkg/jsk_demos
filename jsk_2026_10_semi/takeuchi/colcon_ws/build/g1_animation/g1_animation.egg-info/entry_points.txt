@@ -1,0 +1,3 @@
+[console_scripts]
+animate = g1_animation.server:cli
+animation_server = g1_animation.server:main

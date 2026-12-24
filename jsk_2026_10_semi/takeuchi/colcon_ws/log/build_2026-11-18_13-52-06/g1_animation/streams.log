@@ -1,0 +1,27 @@
+[0.847s] Invoking command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation': AMENT_PREFIX_PATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/python3.12/site-packages:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/build --no-deps symlink_data
+[1.052s] running develop
+[1.187s] running egg_info
+[1.188s] creating g1_animation.egg-info
+[1.200s] writing g1_animation.egg-info/PKG-INFO
+[1.200s] writing dependency_links to g1_animation.egg-info/dependency_links.txt
+[1.201s] writing entry points to g1_animation.egg-info/entry_points.txt
+[1.201s] writing requirements to g1_animation.egg-info/requires.txt
+[1.201s] writing top-level names to g1_animation.egg-info/top_level.txt
+[1.201s] writing manifest file 'g1_animation.egg-info/SOURCES.txt'
+[1.227s] reading manifest file 'g1_animation.egg-info/SOURCES.txt'
+[1.228s] writing manifest file 'g1_animation.egg-info/SOURCES.txt'
+[1.241s] running build_ext
+[1.241s] Creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/python3.12/site-packages/g1-animation.egg-link (link to .)
+[1.241s] Installing animate script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/g1_animation
+[1.241s] Installing animation_server script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/g1_animation
+[1.241s] 
+[1.242s] Installed /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation
+[1.242s] running symlink_data
+[1.242s] creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index
+[1.242s] creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index/resource_index
+[1.242s] creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index/resource_index/packages
+[1.242s] symbolically linking /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/resource/g1_animation -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/ament_index/resource_index/packages
+[1.242s] symbolically linking /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/package.xml -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/g1_animation
+[1.242s] creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/g1_animation/launch
+[1.242s] symbolically linking /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/launch/animation.launch.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/share/g1_animation/launch
+[1.262s] Invoked command in '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation' returned '0': AMENT_PREFIX_PATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation/lib/python3.12/site-packages:/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation/build --no-deps symlink_data

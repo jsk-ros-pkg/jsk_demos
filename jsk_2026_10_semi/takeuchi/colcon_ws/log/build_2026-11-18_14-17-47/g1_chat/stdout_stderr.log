@@ -1,0 +1,16 @@
+running develop
+running egg_info
+writing g1_chat.egg-info/PKG-INFO
+writing dependency_links to g1_chat.egg-info/dependency_links.txt
+writing entry points to g1_chat.egg-info/entry_points.txt
+writing requirements to g1_chat.egg-info/requires.txt
+writing top-level names to g1_chat.egg-info/top_level.txt
+reading manifest file 'g1_chat.egg-info/SOURCES.txt'
+writing manifest file 'g1_chat.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1-chat.egg-link (link to .)
+Installing chat_cli script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/g1_chat
+Installing chat_node script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/g1_chat
+
+Installed /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat
+running symlink_data

@@ -1,0 +1,201 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rosidl_default_generators: 1.6.1 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rosidl_adapter: 4.6.9 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+-- Found ament_cmake_ros: 0.12.2 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+-- Found PythonExtra: /usr/bin/python3  
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (2.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_animation_interfaces
+[  2%] Generating Rust code for ROS interfaces
+[  5%] Generating type hashes for ROS interfaces
+[  5%] Built target ament_cmake_python_symlink_g1_animation_interfaces
+running egg_info
+creating g1_animation_interfaces.egg-info
+writing g1_animation_interfaces.egg-info/PKG-INFO
+writing dependency_links to g1_animation_interfaces.egg-info/dependency_links.txt
+writing top-level names to g1_animation_interfaces.egg-info/top_level.txt
+writing manifest file 'g1_animation_interfaces.egg-info/SOURCES.txt'
+[  5%] Built target g1_animation_interfaces__rs
+[  5%] Built target g1_animation_interfaces__rosidl_generator_type_description
+[  8%] Generating C code for ROS interfaces
+[ 11%] Generating C++ code for ROS interfaces
+reading manifest file 'g1_animation_interfaces.egg-info/SOURCES.txt'
+writing manifest file 'g1_animation_interfaces.egg-info/SOURCES.txt'
+[ 11%] Built target ament_cmake_python_build_g1_animation_interfaces_egg
+[ 11%] Built target g1_animation_interfaces__cpp
+[ 14%] Building C object CMakeFiles/g1_animation_interfaces__rosidl_generator_c.dir/rosidl_generator_c/g1_animation_interfaces/action/detail/animate__functions.c.o
+[ 20%] Building C object CMakeFiles/g1_animation_interfaces__rosidl_generator_c.dir/rosidl_generator_c/g1_animation_interfaces/action/detail/animate__description.c.o
+[ 20%] Building C object CMakeFiles/g1_animation_interfaces__rosidl_generator_c.dir/rosidl_generator_c/g1_animation_interfaces/action/detail/animate__type_support.c.o
+[ 22%] Linking C shared library libg1_animation_interfaces__rosidl_generator_c.so
+[ 22%] Built target g1_animation_interfaces__rosidl_generator_c
+[ 28%] Generating C type support for eProsima Fast-RTPS
+[ 28%] Generating C type support dispatch for ROS interfaces
+[ 31%] Generating C++ type support dispatch for ROS interfaces
+[ 37%] Generating C++ type support for eProsima Fast-RTPS
+[ 37%] Generating C introspection for ROS interfaces
+[ 40%] Generating C++ introspection for ROS interfaces
+[ 42%] Building CXX object CMakeFiles/g1_animation_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/g1_animation_interfaces/action/animate__type_support.cpp.o
+[ 45%] Building CXX object CMakeFiles/g1_animation_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/g1_animation_interfaces/action/animate__type_support.cpp.o
+[ 48%] Linking CXX shared library libg1_animation_interfaces__rosidl_typesupport_c.so
+[ 48%] Built target g1_animation_interfaces__rosidl_typesupport_c
+[ 51%] Building CXX object CMakeFiles/g1_animation_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/g1_animation_interfaces/action/detail/animate__type_support.cpp.o
+[ 54%] Building CXX object CMakeFiles/g1_animation_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/g1_animation_interfaces/action/detail/animate__type_support_c.cpp.o
+[ 57%] Building C object CMakeFiles/g1_animation_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/g1_animation_interfaces/action/detail/animate__type_support.c.o
+[ 60%] Linking C shared library libg1_animation_interfaces__rosidl_typesupport_introspection_c.so
+[ 60%] Built target g1_animation_interfaces__rosidl_typesupport_introspection_c
+[ 62%] Building CXX object CMakeFiles/g1_animation_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/g1_animation_interfaces/action/detail/dds_fastrtps/animate__type_support.cpp.o
+[ 65%] Linking CXX shared library libg1_animation_interfaces__rosidl_typesupport_fastrtps_c.so
+[ 65%] Built target g1_animation_interfaces__rosidl_typesupport_fastrtps_c
+[ 68%] Linking CXX shared library libg1_animation_interfaces__rosidl_typesupport_introspection_cpp.so
+[ 68%] Built target g1_animation_interfaces__rosidl_typesupport_introspection_cpp
+[ 71%] Linking CXX shared library libg1_animation_interfaces__rosidl_typesupport_cpp.so
+[ 71%] Built target g1_animation_interfaces__rosidl_typesupport_cpp
+[ 74%] Linking CXX shared library libg1_animation_interfaces__rosidl_typesupport_fastrtps_cpp.so
+[ 74%] Built target g1_animation_interfaces__rosidl_typesupport_fastrtps_cpp
+[ 74%] Built target g1_animation_interfaces
+[ 77%] Generating Python code for ROS interfaces
+[ 77%] Built target g1_animation_interfaces__py
+[ 80%] Building C object CMakeFiles/g1_animation_interfaces__rosidl_generator_py.dir/rosidl_generator_py/g1_animation_interfaces/action/_animate_s.c.o
+[ 82%] Linking C shared library libg1_animation_interfaces__rosidl_generator_py.so
+[ 82%] Built target g1_animation_interfaces__rosidl_generator_py
+[ 85%] Building C object CMakeFiles/g1_animation_interfaces_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/g1_animation_interfaces/_g1_animation_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 91%] Building C object CMakeFiles/g1_animation_interfaces_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/g1_animation_interfaces/_g1_animation_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 91%] Building C object CMakeFiles/g1_animation_interfaces_s__rosidl_typesupport_c.dir/rosidl_generator_py/g1_animation_interfaces/_g1_animation_interfaces_s.ep.rosidl_typesupport_c.c.o
+[ 94%] Linking C shared module rosidl_generator_py/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_fastrtps_c.so
+[ 97%] Linking C shared module rosidl_generator_py/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_c.so
+[ 97%] Built target g1_animation_interfaces_s__rosidl_typesupport_fastrtps_c
+[ 97%] Built target g1_animation_interfaces_s__rosidl_typesupport_c
+[100%] Linking C shared module rosidl_generator_py/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_introspection_c.so
+[100%] Built target g1_animation_interfaces_s__rosidl_typesupport_introspection_c
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/ament_index/resource_index/rosidl_interfaces/g1_animation_interfaces
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/action/Animate.json
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/animate.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__functions.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__struct.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__type_support.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/msg/rosidl_generator_c__visibility_control.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/library_path.sh
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/library_path.dsv
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__rosidl_typesupport_introspection_c.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/animate.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__builder.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__struct.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__traits.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__type_support.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/include/g1_animation_interfaces/g1_animation_interfaces/action/detail/animate__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/pythonpath.sh
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/pythonpath.dsv
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces-0.1.0-py3.12.egg-info/PKG-INFO
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces-0.1.0-py3.12.egg-info/SOURCES.txt
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces-0.1.0-py3.12.egg-info/dependency_links.txt
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces-0.1.0-py3.12.egg-info/top_level.txt
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/__init__.py
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/_g1_animation_interfaces_s.ep.rosidl_typesupport_c.c
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/_g1_animation_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/_g1_animation_interfaces_s.ep.rosidl_typesupport_introspection_c.c
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/action/__init__.py
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/action/_animate.py
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/action/_animate_s.c
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_c.so
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_fastrtps_c.so
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_introspection_c.so
+-- Up-to-date symlink: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_fastrtps_c.so
+-- Up-to-date symlink: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_introspection_c.so
+-- Up-to-date symlink: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/g1_animation_interfaces_s__rosidl_typesupport_c.so
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/rust/Cargo.toml
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/rust/build.rs
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/rust/src/action.rs
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/rust/src/action/rmw.rs
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/rust/src/lib.rs
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/action/Animate.idl
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/action/Animate.action
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/ament_index/resource_index/package_run_dependencies/g1_animation_interfaces
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/ament_index/resource_index/parent_prefix_path/g1_animation_interfaces
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/ament_prefix_path.sh
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/ament_prefix_path.dsv
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/path.sh
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/environment/path.dsv
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/local_setup.bash
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/local_setup.sh
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/local_setup.zsh
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/local_setup.dsv
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/package.dsv
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/ament_index/resource_index/packages/g1_animation_interfaces
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/rosidl_cmake-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/ament_cmake_export_targets-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/rosidl_cmake_aggregate_target-extras.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfacesConfig.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfacesConfig-version.cmake
+-- Symlinking: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/package.xml
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_generator_c.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_generator_c.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_fastrtps_c.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_fastrtps_c.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_introspection_c.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_introspection_c.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_c.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_c.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_fastrtps_cpp.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_introspection_cpp.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_introspection_cpp.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_cpp.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_typesupport_cpp.so" to ""
+Listing '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces'...
+Compiling '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/__init__.py'...
+Listing '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/action'...
+Compiling '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/action/__init__.py'...
+Compiling '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/python3.12/site-packages/g1_animation_interfaces/action/_animate.py'...
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_generator_py.so
+-- Set non-toolchain portion of runtime path of "/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/lib/libg1_animation_interfaces__rosidl_generator_py.so" to ""
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_generator_cExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_generator_cExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_typesupport_fastrtps_cExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_introspection_cExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_introspection_cExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_cExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_cExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_generator_cppExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_introspection_cppExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_cppExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/g1_animation_interfaces__rosidl_typesupport_cppExport-noconfig.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_generator_pyExport.cmake
+-- Installing: /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_animation_interfaces/share/g1_animation_interfaces/cmake/export_g1_animation_interfaces__rosidl_generator_pyExport-noconfig.cmake

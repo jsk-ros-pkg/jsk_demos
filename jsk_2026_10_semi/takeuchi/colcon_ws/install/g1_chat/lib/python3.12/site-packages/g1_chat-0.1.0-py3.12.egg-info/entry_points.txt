@@ -1,0 +1,3 @@
+[console_scripts]
+chat_cli = g1_chat.chat_node:cli
+chat_node = g1_chat.chat_node:main

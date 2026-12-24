@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# colcon build artifacts
+takeuchi/colcon_ws/build/*
+takeuchi/colcon_ws/install/*
+takeuchi/colcon_ws/log/*
+
+# Large downloaded models
+vosk-model-*/

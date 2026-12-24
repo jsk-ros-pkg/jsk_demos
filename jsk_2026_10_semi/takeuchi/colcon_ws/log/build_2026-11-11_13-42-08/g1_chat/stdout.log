@@ -1,0 +1,33 @@
+running egg_info
+writing ../../build/g1_chat/g1_chat.egg-info/PKG-INFO
+writing dependency_links to ../../build/g1_chat/g1_chat.egg-info/dependency_links.txt
+writing entry points to ../../build/g1_chat/g1_chat.egg-info/entry_points.txt
+writing requirements to ../../build/g1_chat/g1_chat.egg-info/requires.txt
+writing top-level names to ../../build/g1_chat/g1_chat.egg-info/top_level.txt
+reading manifest file '../../build/g1_chat/g1_chat.egg-info/SOURCES.txt'
+writing manifest file '../../build/g1_chat/g1_chat.egg-info/SOURCES.txt'
+running build
+running build_py
+copying g1_chat/gather.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat
+copying g1_chat/schema.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat
+copying g1_chat/chat_node.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat
+running install
+running install_lib
+copying /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat/gather.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat
+copying /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat/schema.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat
+copying /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/build/lib/g1_chat/chat_node.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat
+byte-compiling /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat/gather.py to gather.cpython-312.pyc
+byte-compiling /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat/schema.py to schema.cpython-312.pyc
+byte-compiling /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat/chat_node.py to chat_node.cpython-312.pyc
+running install_data
+copying package.xml -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat
+copying launch/chat.launch.py -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/launch
+creating /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/config
+copying config/gather.yaml -> /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/share/g1_chat/config
+running install_egg_info
+removing '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat-0.1.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/g1_chat/g1_chat.egg-info to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/python3.12/site-packages/g1_chat-0.1.0-py3.12.egg-info
+running install_scripts
+Installing chat_cli script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/g1_chat
+Installing chat_node script to /home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/install/g1_chat/lib/g1_chat
+writing list of installed files to '/home/mech-user/semi/jsk_demos/jsk_2026_10_semi/colcon_ws/build/g1_chat/install.log'

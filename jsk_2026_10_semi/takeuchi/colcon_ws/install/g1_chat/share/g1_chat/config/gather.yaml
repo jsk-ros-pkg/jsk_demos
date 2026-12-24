@@ -1,0 +1,74 @@
+# Example conversation goal: a list of items the robot works through, in order, while chatting.
+# Each item has a `type`:
+#   question  ask the user for a value. Done when a valid value is given (checked against `schema`).
+#   chat      free small talk about a topic. Done when `done_when` holds (judged by Gemini),
+#             but not before `min_turns` user turns on it, and forced after `max_turns`.
+#   instruct  the robot tells the user to do something. Done when `done_when` holds
+#             (e.g. the user agrees / is seen doing it with `image: true`).
+# Common keys: name, description, instruction (hints on how to do it), required (default true),
+#              image (attach the camera image while on this item), done_when.
+# Answers of `question` items are published on /chat/gather_result; chat/instruct items only
+# appear in its "status" as done.
+context: お茶会に係る執事として、来場者と雑談しながら情報を聞き出します。
+robot_starts: true
+opening_instruction: お茶会への歓迎の挨拶をして、軽く話しかけてください。
+closing_instruction: お礼を言って、一緒に会場へ向かいましょうと案内してください。
+timeout_sec: 300
+nudge_sec: 15        # user silent this long -> the robot speaks again (0 = never)
+max_turns: 0         # 0 = no limit (user turns in total)
+items:
+  - name: user_name
+    type: question
+    description: お客様のお名前
+    schema: {type: string}
+
+  - name: weather_chat
+    type: chat
+    description: 今日の天気や、ここまでの道のりの話
+    done_when: 天気や道のりについて、お客様が何か一言以上返して軽く盛り上がった
+    min_turns: 1
+    max_turns: 3         # 3往復したら次へ進む
+  #
+  # - name: need_umbrella
+  #   type: question
+  #   description: 傘は自分で持つかどうか？
+  #   schema: {type: boolean}
+  #   image: true          # カメラ画像を添えて質問する(傘を持っているか見える)
+  #   instruction: 画像で傘を持っていそうか確認し、持っていれば「お持ちですね」と確認、見当たらなければ尋ねる。
+  #
+  # - name: hand_wash
+  #   type: instruct
+  #   description: 入口左手の消毒液で手を消毒してもらうようお願いする
+  #   done_when: お客様が了解した、または消毒したと言った
+  #   image: true          # 画像で消毒している様子が見えたら done
+  #
+  - name: drink
+    type: question
+    description: 飲みたいお茶の種類(緑茶・紅茶・コーヒー・その他など)
+    schema: {type: string}
+    instruction: 好みがなければ、いくつか具体的に提案して選んでもらう。本日のおすすめは中国から取り寄せたプーエル茶
+
+  - name: snack
+    type: question
+    description: 食べたいお茶菓子の種類
+    schema: {type: string}
+    instruction: 今日はいちごケーキは残念ながら切らしている。和菓子がおすすめで、寅屋の羊羹がある。マーマレードなどもおいている。
+  #
+  # - name: need_omiyage
+  #   type: question
+  #   description: 今日来ていただいたお土産がある。必要かどうか聞く。
+  #   schema: {type: boolean}
+  #   instruction: 帰り際にまた自分に取りに来てもらう。千葉県産の伝説のこんにゃくゼリーです。
+
+  - name: leaving_time
+    type: question
+    description: 本日帰る時間(24時間表記の時)
+    schema: {type: integer, minimum: 0, maximum: 24}
+    instruction: 夜遅すぎないほうが良いかも？
+
+  - name: last_chat
+    type: chat
+    description: 最後に、お客さんの最近合った出来事について聞く。
+    done_when: お客様と適度に盛り上がった、または席に向かった
+    min_turns: 1
+    max_turns: 3         # 3往復したら次へ進む
